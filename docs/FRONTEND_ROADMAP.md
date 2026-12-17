@@ -29,11 +29,11 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 | Pesanan Saya (Pembeli) | `/pesanan` | FR-06 | Tier 1 | `25:4977` | UI + Mock | Belum |
 | Detail Pesanan + Ulasan + Peta | `/pesanan/[id]` | FR-06, FR-07, FR-08 | Tier 1 | `25:4993`, `62:1309`, `62:1509` | UI + Mock | Belum |
 | Pesanan Masuk (Penjual) | `/penjual/pesanan` | FR-06 | Tier 1 | `25:5238`, `62:1726` | UI + Mock | Belum |
-| Dasbor Penjual | `/penjual/dasbor` | FR-09 | Tier 2 | `25:5066` | Belum | Belum |
-| Notifikasi | `/notifikasi` | FR-11 | Tier 2 | `63:1312` | Belum | Belum |
-| Laporan Saya & Form Lapor | `/laporan` + Modal | FR-12 | Tier 2 | `62:1509` | Belum | Belum |
-| Panel Pembayaran Sandbox | Di `/pesanan/[id]` | FR-07 | Tier 2 | `62:1612` | Belum | Belum |
-| Pola Responsif Seluler | Semua rute | NFR-06 | Tier 2 | `66:1506` | Belum | N/A |
+| Dasbor Penjual | `/penjual/dasbor` | FR-09 | Tier 2 | `25:5066` | UI + Mock | Belum |
+| Notifikasi | `/notifikasi` | FR-11 | Tier 2 | `63:1312` | UI + Mock | Belum |
+| Laporan Saya & Form Lapor | `/laporan` + Modal | FR-12 | Tier 2 | `62:1509` | UI + Mock | Belum |
+| Panel Pembayaran Sandbox | Di `/pesanan/[id]` | FR-07 | Tier 2 | `62:1612` | UI + Mock | Belum |
+| Pola Responsif Seluler | Semua rute | NFR-06 | Tier 2 | `66:1506` | UI Selesai | N/A |
 
 ---
 
@@ -121,13 +121,13 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 ---
 
-### Fase 4 — Tier 2: Pelengkap (`Should`) & Polish Responsif Mobile
+### Fase 4 — Tier 2: Pelengkap (`Should`) & Polish Responsif Mobile *(Selesai — UI + Mock)*
 **Tujuan**: Melengkapi nilai tambah prototipe sesuai seluruh wireframe Figma.
-- [ ] **Dasbor Penjual (`/penjual/dasbor`)** — Figma `25:5066` (`FR-09`): Tabel *Pesanan perlu direspons*, *Persediaan produk*, dan kartu *Rekap penjualan*.
-- [ ] **Notifikasi (`/notifikasi`)** — Figma `63:1312` (`FR-11`): Tab *Semua* / *Belum Dibaca*, *Tandai Semua Dibaca*, klik item langsung navigasi ke objek terkait, plus badge angka di Navbar.
-- [ ] **Pelaporan Ketidaksesuaian (`/laporan` & Modal Lapor)** — Figma `62:1509` (`FR-12`): Form lapor dari Detail Pesanan / Detail Produk (pilih jenis masalah, uraian, upload bukti) + daftar status laporan pembeli.
-- [ ] **Panel Pembayaran Sandbox (di `/pesanan/[id]`)** — Figma `62:1612` (`FR-07`): Pilih metode bayar, status `menunggu` / `berhasil` / `gagal` / `kedaluwarsa`, riwayat percobaan, dan tombol *Coba Pembayaran Baru*.
-- [ ] **Audit Responsif Mobile (`360px`–`430px`)** — Figma `66:1506` (NFR-06): Drawer filter katalog, galeri mobile, chat split jadi navigasi 2 halaman, tabel responsif/card di HP, target klik ≥ `44×44 px`.
+- [x] **Dasbor Penjual (`/penjual/dasbor`)** — Figma `25:5066` (`FR-09`): Tabel *Pesanan perlu direspons*, *Persediaan produk*, dan kartu *Rekap penjualan*.
+- [x] **Notifikasi (`/notifikasi`)** — Figma `63:1312` (`FR-11`): Tab *Semua* / *Belum Dibaca*, *Tandai Semua Dibaca*, klik item langsung navigasi ke objek terkait, plus badge angka di Navbar.
+- [x] **Pelaporan Ketidaksesuaian (`/laporan` & Modal Lapor)** — Figma `62:1509` (`FR-12`): Form lapor dari Detail Pesanan / Detail Produk (pilih jenis masalah, uraian, upload bukti) + daftar status laporan pembeli.
+- [x] **Panel Pembayaran Sandbox (di `/pesanan/[id]`)** — Figma `62:1612` (`FR-07`): Pilih metode bayar, status `menunggu` / `berhasil` / `gagal` / `kedaluwarsa`, riwayat percobaan, dan tombol *Coba Pembayaran Baru*.
+- [x] **Audit Responsif Mobile (`360px`–`430px`)** — Figma `66:1506` (NFR-06): Drawer filter katalog, galeri mobile, chat split jadi navigasi 2 halaman, tabel responsif/card di HP, target klik ≥ `44×44 px`.
 
 ---
 

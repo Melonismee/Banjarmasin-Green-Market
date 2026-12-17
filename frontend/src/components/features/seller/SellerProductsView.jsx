@@ -195,6 +195,7 @@ export default function SellerProductsView() {
                       </p>
 
                       <p className="text-sm tabular-nums text-ink-secondary">
+                        <span className="text-ink-muted md:hidden">Stok: </span>
                         {formatAngka(product.stok)} {product.satuan}
                       </p>
 
@@ -207,7 +208,7 @@ export default function SellerProductsView() {
                       <div className="flex flex-wrap items-center gap-2 md:justify-end">
                         <Link
                           href={`/penjual/produk/${product.id_produk}/edit`}
-                          className="inline-flex min-h-9 items-center justify-center rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+                          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle md:min-h-9 md:px-3 md:py-1.5"
                         >
                           Edit
                         </Link>
@@ -215,7 +216,7 @@ export default function SellerProductsView() {
                           <button
                             type="button"
                             onClick={() => setDeactivateTarget(product)}
-                            className="inline-flex min-h-9 items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-status-danger-bg hover:text-status-danger-text"
+                            className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-status-danger-bg hover:text-status-danger-text md:min-h-9 md:px-2.5 md:py-1.5"
                           >
                             Nonaktifkan
                           </button>

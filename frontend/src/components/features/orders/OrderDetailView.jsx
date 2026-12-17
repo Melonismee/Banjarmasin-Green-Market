@@ -25,6 +25,7 @@ import { formatAngka, formatRupiah, formatTanggalWITA, resolveMediaUrl } from '@
 import { LeafletMapView } from '@/components/map';
 import OrderStepper from '@/components/features/orders/OrderStepper';
 import ReviewModal from '@/components/features/orders/ReviewModal';
+import SandboxPaymentPanel from '@/components/features/orders/SandboxPaymentPanel';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -344,8 +345,8 @@ export default function OrderDetailView({ orderId }) {
 
               {order.status_pesanan === 'disepakati' && isBuyer && !order.sudah_lunas && (
                 <Alert tone="info">
-                  Pesanan sudah disepakati penjual. Silakan koordinasikan serah terima sesuai jadwal di atas (panel
-                  pembayaran sandbox akan dilengkapi di tahap berikutnya).
+                  Pesanan sudah disepakati penjual. Silakan selesaikan pembayaran sandbox di bawah atau koordinasikan
+                  serah terima sesuai jadwal.
                 </Alert>
               )}
 
@@ -367,6 +368,17 @@ export default function OrderDetailView({ orderId }) {
               )}
             </div>
           </Card>
+
+          <SandboxPaymentPanel
+            order={order}
+            isBuyer={isBuyer}
+            onUpdated={async () => {
+              await Promise.all([
+                invalidateOrderQueries(),
+                queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] }),
+              ]);
+            }}
+          />
 
           <Card padding="md" subtle className="space-y-1.5 text-xs text-ink-secondary">
             <p className="font-semibold text-ink-primary">Kontak pihak terkait</p>

@@ -148,4 +148,89 @@ export const sellerService = {
       },
     };
   },
+
+  async getDashboard({ bulan, tahun } = {}) {
+    if (!isMockApiEnabled()) {
+      return apiRequest('/seller/dashboard', {
+        query: { bulan: bulan || undefined, tahun: tahun || undefined },
+      });
+    }
+
+    await mockDelay(150);
+    const db = getMockDb();
+    const user = getCurrentMockUser(db);
+    const profil = user.profil_penjual;
+
+    if (!profil || profil.status_verifikasi !== 'terverifikasi') {
+      throw new ApiError('Dasbor penjual hanya tersedia untuk mitra yang sudah terverifikasi.', { status: 403 });
+    }
+
+    const now = new Date();
+    const targetMonth = Number(bulan) || now.getMonth() + 1;
+    const targetYear = Number(tahun) || now.getFullYear();
+
+    const sellerOrders = db.pesanan.filter((o) => Number(o.id_penjual) === Number(profil.id_penjual));
+    const sellerProducts = db.produk.filter((p) => Number(p.id_penjual) === Number(profil.id_penjual));
+
+    const pesananPerluDirespons = sellerOrders
+      .filter((o) => ['diajukan', 'disepakati'].includes(o.status_pesanan))
+      .sort((a, b) => new Date(a.dibuat_pada) - new Date(b.dibuat_pada))
+      .map((o) => {
+        const buyer = db.pengguna.find((u) => Number(u.id_pengguna) === Number(o.id_pembeli));
+        const firstProduct = db.produk.find((p) => Number(p.id_produk) === Number(o.items?.[0]?.id_produk));
+        return {
+          id_pesanan: o.id_pesanan,
+          kode_pesanan: o.kode_pesanan,
+          nama_pembeli: buyer?.nama || 'Pembeli',
+          ringkasan_item: firstProduct
+            ? `${firstProduct.nama_produk}${o.items.length > 1 ? ` +${o.items.length - 1} lainnya` : ''}`
+            : `${o.items?.length || 0} item`,
+          status_pesanan: o.status_pesanan,
+          total_harga: o.total_harga,
+          dibuat_pada: o.dibuat_pada,
+        };
+      });
+
+    const persediaanProduk = sellerProducts
+      .slice()
+      .sort((a, b) => Number(a.stok) - Number(b.stok))
+      .map((p) => ({
+        id_produk: p.id_produk,
+        nama_produk: p.nama_produk,
+        harga: p.harga,
+        satuan: p.satuan,
+        stok: p.stok,
+        status_tayang: p.status_tayang,
+        catatan_verifikasi: p.catatan_verifikasi,
+      }));
+
+    const completedOrders = sellerOrders.filter((o) => {
+      if (o.status_pesanan !== 'selesai') return false;
+      const dt = new Date(o.diperbarui_pada || o.dibuat_pada);
+      if (Number(bulan) && dt.getMonth() + 1 !== targetMonth) return false;
+      if (Number(tahun) && dt.getFullYear() !== targetYear) return false;
+      return true;
+    });
+
+    const totalPenjualanSelesai = completedOrders.reduce((sum, o) => sum + Number(o.total_harga || 0), 0);
+    const jumlahProdukTayang = sellerProducts.filter((p) => p.status_tayang === 'tayang').length;
+
+    return {
+      success: true,
+      message: 'Ringkasan dasbor penjual berhasil dimuat.',
+      data: {
+        profil_penjual: profil,
+        pesanan_perlu_direspons: pesananPerluDirespons,
+        persediaan_produk: persediaanProduk,
+        rekap_penjualan: {
+          periode: `${targetYear}-${String(targetMonth).padStart(2, '0')}`,
+          bulan: targetMonth,
+          tahun: targetYear,
+          total_penjualan_selesai: totalPenjualanSelesai,
+          jumlah_pesanan_selesai: completedOrders.length,
+          jumlah_produk_tayang: jumlahProdukTayang,
+        },
+      },
+    };
+  },
 };

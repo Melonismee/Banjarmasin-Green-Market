@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
 import { Menu, X, Sprout, LogOut, User } from 'lucide-react';
 import { useAuth } from '@/components/providers/AppProviders';
+import { notificationService } from '@/services/notification.service';
 
 function getNavItems(user) {
   if (!user) {
@@ -52,6 +54,15 @@ export default function Navbar({ unreadCount = 0 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const drawerRef = useRef(null);
 
+  const unreadQuery = useQuery({
+    queryKey: ['unread-notifications-count', user?.id_pengguna],
+    queryFn: () => notificationService.getUnreadCount(),
+    enabled: Boolean(isAuthenticated && user && user.peran !== 'admin'),
+    refetchInterval: 15000,
+  });
+
+  const liveUnreadCount = unreadCount || unreadQuery.data?.data?.unread_count || 0;
+
   const navItems = getNavItems(user);
   const brandHref = user?.peran === 'admin' ? '/admin' : '/';
 
@@ -81,12 +92,12 @@ export default function Navbar({ unreadCount = 0 }) {
       <div className="mx-auto flex h-[72px] max-w-[1296px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href={brandHref}
-          className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink-primary transition-colors hover:text-brand-ink"
+          className="inline-flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-ink-primary transition-colors hover:text-brand-ink sm:text-base"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-primary-soft text-brand-primary">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary-soft text-brand-primary">
             <Sprout className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
           </span>
-          <span>Banjarmasin Green Market</span>
+          <span className="truncate">Banjarmasin Green Market</span>
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
@@ -104,9 +115,9 @@ export default function Navbar({ unreadCount = 0 }) {
                 ].join(' ')}
               >
                 <span>{item.label}</span>
-                {item.href === '/notifikasi' && unreadCount > 0 && (
+                {item.href === '/notifikasi' && liveUnreadCount > 0 && (
                   <span className="rounded-md bg-brand-primary px-1.5 py-0.5 text-xs font-medium tabular-nums text-white">
-                    {unreadCount}
+                    {liveUnreadCount}
                   </span>
                 )}
               </Link>
@@ -154,9 +165,17 @@ export default function Navbar({ unreadCount = 0 }) {
           onClick={() => setDrawerOpen(true)}
           aria-label="Buka menu navigasi"
           aria-expanded={drawerOpen}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-default text-ink-primary transition-colors hover:bg-surface-subtle lg:hidden"
+          className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-default text-ink-primary transition-colors hover:bg-surface-subtle lg:hidden"
         >
           <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+          {liveUnreadCount > 0 && (
+            <span
+              aria-label={`${liveUnreadCount} notifikasi belum dibaca`}
+              className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-semibold tabular-nums text-white"
+            >
+              {liveUnreadCount > 9 ? '9+' : liveUnreadCount}
+            </span>
+          )}
         </button>
       </div>
 
@@ -208,15 +227,31 @@ export default function Navbar({ unreadCount = 0 }) {
                       ].join(' ')}
                     >
                       <span>{item.label}</span>
-                      {item.href === '/notifikasi' && unreadCount > 0 && (
+                      {item.href === '/notifikasi' && liveUnreadCount > 0 && (
                         <span className="rounded-md bg-brand-primary px-1.5 py-0.5 text-xs tabular-nums text-white">
-                          {unreadCount}
+                          {liveUnreadCount}
                         </span>
                       )}
                     </Link>
                   </li>
                 );
               })}
+              {isAuthenticated && user?.peran !== 'admin' && (
+                <li>
+                  <Link
+                    href="/laporan"
+                    onClick={() => setDrawerOpen(false)}
+                    className={[
+                      'flex min-h-11 items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
+                      isActiveLink('/laporan')
+                        ? 'bg-brand-primary-soft text-brand-ink'
+                        : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary',
+                    ].join(' ')}
+                  >
+                    <span>Laporan Saya</span>
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 

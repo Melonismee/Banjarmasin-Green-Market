@@ -121,10 +121,10 @@ Seluruh aturan Git sederhana (`git pull`, centang progres `[x]`, dan langsung `g
 ## 7. Checklist Handoff ke Backend & Kesiapan QA / UAS
 
 ### Checklist untuk Frontend (Muhammad Ibnu Sina) Sebelum Handoff
-- [ ] Seluruh 16 halaman wireframe terimplementasi responsif (desktop + mobile) dan berbahasa Indonesia.
-- [ ] Semua payload & struktur data di `frontend/src/services/*.service.js` dan validator Zod sesuai 100% dengan `docs/API_CONTRACT.md`.
-- [ ] Seluruh pemanggilan API melewati `frontend/src/services/*.service.js` dengan mode `NEXT_PUBLIC_USE_MOCK_API`.
-- [ ] Peta Leaflet + OpenStreetMap tampil dengan atribusi OSM dan bekerja baik untuk tampilan titik temu maupun pemilihan koordinat penjual.
+- [x] Seluruh 16 halaman wireframe terimplementasi responsif (desktop + mobile) dan berbahasa Indonesia.
+- [x] Semua payload & struktur data di `frontend/src/services/*.service.js` dan validator Zod sesuai 100% dengan `docs/API_CONTRACT.md`.
+- [x] Seluruh pemanggilan API melewati `frontend/src/services/*.service.js` dengan mode `NEXT_PUBLIC_USE_MOCK_API`.
+- [x] Peta Leaflet + OpenStreetMap tampil dengan atribusi OSM dan bekerja baik untuk tampilan titik temu maupun pemilihan koordinat penjual.
 
 ### Checklist untuk Backend (Achmad Reihan Alfaiz) & Database (Nadya Ramadhani)
 - [ ] 14 tabel PostgreSQL termigrasi beserta constraint `CHECK`, `UNIQUE`, `FK`, dan indeks (`docs/DATABASE.md`).
