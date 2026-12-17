@@ -24,11 +24,11 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 | Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | UI + Mock | Belum |
 | Dasbor Admin | `/admin` | FR-10 | Tier 1 | `25:5298` | UI + Mock | Belum |
 | Verifikasi & Moderasi Admin | `/admin/moderasi` | FR-02, FR-10, FR-12 | Tier 1 | `25:5344`, `61:1208` | UI + Mock | Belum |
-| Chat Pembeli–Penjual | `/chat`, `/chat/[id]` | FR-05 | Tier 1 | `14:31`, `82:1610`, `82:1685` | Belum | Belum |
-| Ajukan Pesanan (1 Penjual) | `/pesanan/ajukan` | FR-06 | Tier 1 | `25:4955`, `81:1675` | Belum | Belum |
-| Pesanan Saya (Pembeli) | `/pesanan` | FR-06 | Tier 1 | `25:4977` | Belum | Belum |
-| Detail Pesanan + Ulasan + Peta | `/pesanan/[id]` | FR-06, FR-07, FR-08 | Tier 1 | `25:4993`, `62:1309`, `62:1509` | Belum | Belum |
-| Pesanan Masuk (Penjual) | `/penjual/pesanan` | FR-06 | Tier 1 | `25:5238`, `62:1726` | Belum | Belum |
+| Chat Pembeli–Penjual | `/chat`, `/chat/[id]` | FR-05 | Tier 1 | `14:31`, `82:1610`, `82:1685` | UI + Mock | Belum |
+| Ajukan Pesanan (1 Penjual) | `/pesanan/ajukan` | FR-06 | Tier 1 | `25:4955`, `81:1675` | UI + Mock | Belum |
+| Pesanan Saya (Pembeli) | `/pesanan` | FR-06 | Tier 1 | `25:4977` | UI + Mock | Belum |
+| Detail Pesanan + Ulasan + Peta | `/pesanan/[id]` | FR-06, FR-07, FR-08 | Tier 1 | `25:4993`, `62:1309`, `62:1509` | UI + Mock | Belum |
+| Pesanan Masuk (Penjual) | `/penjual/pesanan` | FR-06 | Tier 1 | `25:5238`, `62:1726` | UI + Mock | Belum |
 | Dasbor Penjual | `/penjual/dasbor` | FR-09 | Tier 2 | `25:5066` | Belum | Belum |
 | Notifikasi | `/notifikasi` | FR-11 | Tier 2 | `63:1312` | Belum | Belum |
 | Laporan Saya & Form Lapor | `/laporan` + Modal | FR-12 | Tier 2 | `62:1509` | Belum | Belum |
@@ -97,21 +97,21 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 ---
 
-### Fase 3 — Tier 1: Chat, Pemesanan, Peta Titik Temu & Ulasan (`FR-05`, `FR-06`, `FR-08`)
+### Fase 3 — Tier 1: Chat, Pemesanan, Peta Titik Temu & Ulasan (`FR-05`, `FR-06`, `FR-08`) *(Selesai — UI + Mock)*
 **Tujuan**: Menuntaskan alur transaksi utama dari negosiasi sampai ulasan pembeli.
-- [ ] **Halaman Chat (`/chat`, `/chat/[id]`)** — Figma `14:31`, `82:1610`, `82:1685`:
+- [x] **Halaman Chat (`/chat`, `/chat/[id]`)** — Figma `14:31`, `82:1610`, `82:1685`:
   - Daftar percakapan kiri (cari, tombol *Mulai Chat* umum, cuplikan & badge belum dibaca) + ruang pesan kanan.
   - *Product context card* muncul jika chat dimulai dari Detail Produk; dukung *polling* ringan (hook `useChatPolling`) saat terhubung API.
-- [ ] **Halaman Ajukan Pesanan (`/pesanan/ajukan`)** — Figma `25:4955`, `81:1675`:
+- [x] **Halaman Ajukan Pesanan (`/pesanan/ajukan`)** — Figma `25:4955`, `81:1675`:
   - Terikat 1 penjual + modal *Tambah Produk dari Penjual Ini* (hanya produk tayang milik penjual yang sama).
   - Input jumlah dengan validasi stok real-time, kalkulasi subtotal & total, tombol *Kirim Pengajuan*.
-- [ ] **Pesanan Saya (`/pesanan`)** — Figma `25:4977`:
+- [x] **Pesanan Saya (`/pesanan`)** — Figma `25:4977`:
   - Search + tab filter status (`Semua`, `Diajukan`, `Disepakati`, `Diambil / Dikirim`, `Selesai`) + paginasi.
-- [ ] **Detail Pesanan (`/pesanan/[id]`)** — Figma `25:4993`, `62:1309`, `62:1509`:
+- [x] **Detail Pesanan (`/pesanan/[id]`)** — Figma `25:4993`, `62:1309`, `62:1509`:
   - Stepper 4 tahap transaksi, daftar item + harga terkunci, panel **Titik temu & jadwal pengambilan** dengan peta Leaflet + OSM, tombol *Chat Penjual* & *Laporkan Ketidaksesuaian*.
   - Dialog **Konfirmasi Penerimaan** saat status `diambil_dikirim` → berubah `selesai`.
   - Modal **Beri Ulasan** (bintang 1–5 + komentar) per item pesanan setelah `selesai`, dan berubah jadi **Lihat Ulasan** setelah dikirim.
-- [ ] **Pesanan Masuk Penjual (`/penjual/pesanan`)** — Figma `25:5238`, `62:1726`:
+- [x] **Pesanan Masuk Penjual (`/penjual/pesanan`)** — Figma `25:5238`, `62:1726`:
   - Split pane daftar pesanan kiri + panel detail & aksi per status kanan:
     - `diajukan`: Form isi `metode_serah`, `titik_temu`, `jadwal_pengambilan` + tombol *Sepakati Pesanan*.
     - `disepakati`: Tombol *Tandai Diambil / Dikirim*.
