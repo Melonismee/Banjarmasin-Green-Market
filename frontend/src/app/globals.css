@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  /* Aksen Lingkungan & Bumi — Banjarmasin Green Market */
+  --color-brand-primary: #22543d;
+  --color-brand-primary-hover: #1b4332;
+  --color-brand-primary-soft: #e6f0ea;
+  --color-brand-ink: #1e4d37;
+  --color-earth-soil: #7c5332;
+  --color-earth-soft: #f4ede4;
+
+  /* Tangga Netral Hangat (Kertas Daur Ulang & Tanah Kompos) */
+  --color-surface: #ffffff;
+  --color-surface-page: #f6f7f4;
+  --color-surface-subtle: #eef1eb;
+  --color-border-default: #dde3d8;
+  --color-border-strong: #c5cfc0;
+
+  /* Teks (3 Peran) */
+  --color-ink-primary: #1c241e;
+  --color-ink-secondary: #4a564d;
+  --color-ink-muted: #667369;
+
+  /* Semantik Bernuansa Alam */
+  --color-status-success-text: #1e4d37;
+  --color-status-success-bg: #e6f0ea;
+  --color-status-success-border: #b5d1c0;
+  --color-status-info-text: #1f4e5f;
+  --color-status-info-bg: #e5f0f3;
+  --color-status-info-border: #b4d2dc;
+  --color-status-warning-text: #7c4a0e;
+  --color-status-warning-bg: #fbf2e1;
+  --color-status-warning-border: #e8cd9a;
+  --color-status-danger-text: #8b2622;
+  --color-status-danger-bg: #fbeae9;
+  --color-status-danger-border: #e5b7b4;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface-page);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--color-surface-page);
+    color: var(--color-ink-primary);
+  }
+
+  /* Focus ring konsisten dan jelas untuk aksesibilitas keyboard */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  /* Pastikan kontrol form >= 16px pada mobile untuk mencegah zoom otomatis iOS Safari */
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* Native modal <dialog> scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgb(28 36 30 / 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Angka harga & statistik sejajar rapi */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kustomisasi ringan peta Leaflet agar selaras dengan tema kertas organik */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-subtle);
+  z-index: 1;
+}
+
+.leaflet-control-attribution {
+  font-size: 11px !important;
+  background: rgb(255 255 255 / 0.88) !important;
+  color: var(--color-ink-secondary) !important;
+}

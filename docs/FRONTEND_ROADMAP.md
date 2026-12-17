@@ -39,17 +39,17 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 ## 2. Tahapan Kerja Detail (Fase 0 s.d. Fase 5)
 
-### Fase 0 — Fondasi Proyek, Design System & Lapisan Mock/API
+### Fase 0 — Fondasi Proyek, Design System & Lapisan Mock/API *(Selesai)*
 **Tujuan**: Menyiapkan proyek **Next.js (React) + JavaScript** yang rapi, konsisten dengan palet limbah & lingkungan, dan siap beralih mulus dari Mock ke Laravel API.
-- [ ] Inisialisasi **Next.js (React, App Router) + JavaScript + Tailwind CSS v4** di folder `frontend/` (dengan `jsconfig.json` path alias `@/*`).
-- [ ] Pasang dependensi inti: `lucide-react`, `react-hook-form`, `zod`, `@hookform/resolvers`, `@tanstack/react-query`, `leaflet`, `react-leaflet`.
-- [ ] Buat `frontend/.env.example` sesuai [TECH_STACK.md](./TECH_STACK.md) (default `NEXT_PUBLIC_USE_MOCK_API="true"`).
-- [ ] Terapkan palet warna **Limbah Organik & Lingkungan** + style *Clean Organic Utility Marketplace* & font `Plus Jakarta Sans` di `src/app/globals.css` dan `src/app/layout.jsx` ([DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)).
-- [ ] Buat `src/lib/constants.js` (5 kecamatan Banjarmasin, peta label & warna badge untuk 5 siklus status) dan `src/lib/format.js` (`formatRupiah`, `formatTanggalWITA`).
-- [ ] Buat `src/lib/api-client.js` (injeksi Bearer token Sanctum, penanganan error `401`/`403`/`422`/`409`) dan `src/mocks/mock-store.js` (data dummy realistis Banjarmasin persis sesuai [API_CONTRACT.md](./API_CONTRACT.md) & `database/seed_dummy.sql`).
-- [ ] Bangun komponen primitif di `src/components/ui/`: `Button`, `Input`, `Textarea`, `Select`, `Badge`, `Card`, `Modal`, `ConfirmDialog`, `Tabs`, `Pagination`, `Skeleton`, `EmptyState`, `Alert`.
-- [ ] Bangun `src/components/layout/Navbar.jsx` (4 varian: Guest, Pembeli, Penjual, Admin + *mobile drawer*) dan `AuthGuard.jsx`.
-- [ ] Bangun wrapper peta dinamis `src/components/map/LeafletMapView.jsx` & `LeafletMapPicker.jsx` (`ssr: false`, atribusi OSM).
+- [x] Inisialisasi **Next.js (React, App Router) + JavaScript + Tailwind CSS v4** di folder `frontend/` (dengan `jsconfig.json` path alias `@/*`).
+- [x] Pasang dependensi inti: `lucide-react`, `react-hook-form`, `zod`, `@hookform/resolvers`, `@tanstack/react-query`, `leaflet`, `react-leaflet`, `@fontsource/plus-jakarta-sans`.
+- [x] Buat `frontend/.env.example` sesuai [TECH_STACK.md](./TECH_STACK.md) (default `NEXT_PUBLIC_USE_MOCK_API="true"`).
+- [x] Terapkan palet warna **Limbah Organik & Lingkungan** + style *Clean Organic Utility Marketplace* & font `Plus Jakarta Sans` lokal di `src/app/globals.css` dan `src/app/layout.jsx` ([DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)).
+- [x] Buat `src/lib/constants.js` (5 kecamatan Banjarmasin, peta label & warna badge untuk 5 siklus status) dan `src/lib/format.js` (`formatRupiah`, `formatTanggalWITA`).
+- [x] Buat `src/lib/api-client.js` (injeksi Bearer token Sanctum, penanganan error `401`/`403`/`422`/`409`) dan `src/mocks/mock-store.js` (data dummy realistis Banjarmasin persis sesuai [API_CONTRACT.md](./API_CONTRACT.md) & `database/seed_dummy.sql`).
+- [x] Bangun komponen primitif di `src/components/ui/`: `Button`, `Input`, `Textarea`, `Select`, `Badge`, `Card`, `Modal`, `ConfirmDialog`, `Tabs`, `Pagination`, `Skeleton`, `EmptyState`, `Alert`.
+- [x] Bangun `src/components/layout/Navbar.jsx` (4 varian: Guest, Pembeli, Penjual, Admin + *mobile drawer*) dan `AuthGuard.jsx`.
+- [x] Bangun wrapper peta dinamis `src/components/map/LeafletMapView.jsx` & `LeafletMapPicker.jsx` (`ssr: false`, atribusi OSM).
 
 **Definition of Done (Fase 0)**: `npm run dev` dan `npm run build` lolos tanpa error; semua komponen UI dasar tampil bersih; mode mock bisa dipanggil dari `services/`.
 
