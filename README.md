@@ -1,0 +1,83 @@
+# Banjarmasin Green Market — Dokumentasi & Workspace Proyek
+
+**Banjarmasin Green Market** adalah platform marketplace berbasis web (*multi-vendor*) yang mempertemukan **Bank Sampah, Kelompok Swadaya Masyarakat (KSM), dan UMKM pengolah limbah organik** di Kota Banjarmasin dengan pembeli lokal (petani perkotaan, pelaku tanaman hias, peternak/pembudidaya, UMKM, dan warga).
+
+Proyek ini dikembangkan oleh **Kelompok 5 — Program Studi S1 Teknologi Informasi, Fakultas Teknik, Universitas Lambung Mangkurat (ULM)** sebagai kelanjutan terpadu dari Proposal UTS menuju implementasi prototipe dan laporan akhir UAS Mata Kuliah **Manajemen Proyek Teknologi Informasi (MPTI)**.
+
+---
+
+## Mulai Cepat Setelah `git pull` dari GitHub
+
+- **Repositori GitHub Resmi**: `https://github.com/Melonismee/Banjarmasin-Green-Market.git`
+- **Baru bergabung / baru `git pull`?** Baca **[CONTRIBUTING.md](./CONTRIBUTING.md)** (5 menit) untuk aturan branch, cara menjalankan lokal, dan pembagian wilayah folder.
+- **Aturan Wajib Progres**: Setiap satu progres selesai dikerjakan & terverifikasi lokal, **WAJIB centang (`[x]`)** di roadmap terkait lalu **langsung `git commit` & `git push` ke GitHub**.
+- **Frontend (`Muhammad Ibnu Sina`)**: Ikuti checklist tahapan kerja di **[docs/FRONTEND_ROADMAP.md](./docs/FRONTEND_ROADMAP.md)** dan kerjakan di folder `frontend/`.
+- **Backend (`Achmad Reihan Alfaiz`) & Database (`Nadya Ramadhani`)**: Ikuti urutan migrasi & gelombang endpoint di **[docs/BACKEND_HANDOFF.md](./docs/BACKEND_HANDOFF.md)** dan kerjakan di folder `backend/` & `database/`.
+
+---
+
+## Struktur Folder Repositori
+
+```text
+c:\MPTI\
+├── README.md                 # Indeks utama proyek (dokumen ini)
+├── AGENTS.md                 # Aturan otomatis untuk AI Agent & Developer (centang progres + push GitHub)
+├── CONTRIBUTING.md           # Aturan Git, setup lokal setelah git pull, & etika handoff
+├── .gitignore                # Proteksi .env, kredensial, node_modules, vendor, & backup dump
+├── docs/                     # Seluruh spesifikasi produk, desain, DB, API, roadmap & change log
+│   ├── PRD.md
+│   ├── DESIGN_SYSTEM.md
+│   ├── TECH_STACK.md
+│   ├── FOLDER_ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── API_CONTRACT.md
+│   ├── RULES.md
+│   ├── FRONTEND_ROADMAP.md
+│   ├── BACKEND_HANDOFF.md
+│   ├── CHANGE_LOG.md
+│   └── postman/              # Ekspor Postman Collection (tanpa secret/token)
+├── frontend/                 # Aplikasi Next.js (Wilayah Frontend Developer)
+├── backend/                  # Laravel REST API (Wilayah Backend Developer)
+├── database/                 # Skrip DDL PostgreSQL, seed dummy & backup (Wilayah Database Engineer)
+└── konteks/                  # Arsip referensi PDF UTS, Makalah Desain, & Ketentuan UAS (Read-Only)
+```
+
+---
+
+## Indeks Lengkap Dokumentasi
+
+| Dokumen | Fokus Utama | Target Utama Tim |
+| --- | --- | --- |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Cara lanjut kerja setelah `git pull`, aturan branch/PR, menjalankan lokal, & serah terima | Seluruh Tim |
+| [docs/FRONTEND_ROADMAP.md](./docs/FRONTEND_ROADMAP.md) | Tahapan kerja Frontend (Fase 0–5), mapping 32 frame Figma, & tabel status Mock ↔ Live API | Frontend, Backend, PM |
+| [docs/BACKEND_HANDOFF.md](./docs/BACKEND_HANDOFF.md) | Urutan migrasi 14 tabel PostgreSQL, gelombang endpoint Laravel, & cara test integrasi ke FE | Backend & Database Engineer |
+| [docs/PRD.md](./docs/PRD.md) | Konteks masalah, tujuan SMART, scope Tier 1/2/3 UAS, FR-01..FR-13, NFR-01..NFR-08, 15 user flow, traceability | Seluruh Tim |
+| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Token warna Eco-Green, tipografi ramah pemula, komponen UI, & inventaris 32 frame Figma resmi | Frontend & QA |
+| [docs/TECH_STACK.md](./docs/TECH_STACK.md) | Next.js, Laravel, PostgreSQL, Leaflet+OSM, Payment Sandbox, Brevo, VPS, & `.env.example` | Frontend, Backend, DB |
+| [docs/FOLDER_ARCHITECTURE.md](./docs/FOLDER_ARCHITECTURE.md) | Arsitektur folder Next.js App Router & Laravel (*Layered Modular Monolith* 12 modul) | Frontend & Backend |
+| [docs/DATABASE.md](./docs/DATABASE.md) | ERD 14 entitas & 22 relasi PostgreSQL (3NF), kamus data, indeks, rekonsiliasi kolom, & seed | Database & Backend |
+| [docs/API_CONTRACT.md](./docs/API_CONTRACT.md) | Kontrak REST API `/api/v1` (11 modul backend, envelope JSON, error, pagination, webhook) | Frontend & Backend |
+| [docs/RULES.md](./docs/RULES.md) | Matriks RBAC, 5 *state machine*, keamanan/PDP (UU 27/2022, PP 80/2019, Permentan 01/2019), checklist QA | Seluruh Tim |
+| [docs/CHANGE_LOG.md](./docs/CHANGE_LOG.md) | Catatan formal Change Request & penyesuaian terhadap baseline UTS untuk Laporan UAS | PM & Seluruh Tim |
+
+---
+
+## Tim Pengembang (Kelompok 5 — TI ULM)
+
+| Nama | NIM | Peran Proyek | Fokus Deliverable |
+| --- | --- | --- | --- |
+| **Amanda Arva Safaraya** | `2410817220022` | Project Manager | Jadwal, biaya, risiko, Change Log, koordinasi mitra/sponsor, serah terima |
+| **Ahmad Alif Pratama Putra** | `2410817310013` | System Analyst & QA | SRS, alur bisnis, arsitektur, min. 10 test case, UAT, panduan pengguna |
+| **Nadya Ramadhani** | `2410817120019` | Database Engineer | ERD, skema PostgreSQL (`database/`), akses, backup harian & uji pemulihan |
+| **Muhammad Ibnu Sina** | `2410817210024` | Frontend Developer | Wireframe Figma (32 frame), Next.js web app (`frontend/`), integrasi API & peta Leaflet |
+| **Achmad Reihan Alfaiz** | `2410817210019` | Backend Developer | Laravel REST API (`backend/`), Sanctum & RBAC, modul transaksi/chat/notifikasi, payment sandbox |
+
+---
+
+## Baseline Proyek (Acuan UTS → UAS)
+
+- **Durasi Baseline**: 6 bulan / 130 hari kerja (Jalur Kritis CPM: 100 hari kerja, cadangan jadwal 30 hari kerja).
+- **Anggaran Baseline (RAB)**: `Rp200.035.000` (termasuk *contingency* 10% `Rp18.185.000`).
+- **Sponsor & Pembina**: Dinas Lingkungan Hidup (DLH) Kota Banjarmasin & Dinas Koperasi dan UMKM Kota Banjarmasin.
+- **Cakupan Produk Awal**: Produk olahan limbah organik (kompos, pupuk cair/padat, pakan maggot) di wilayah **Kota Banjarmasin**.
+- **Aturan Kelanjutan UAS**: Segala perubahan scope, fitur, teknologi, atau jadwal dibanding baseline UTS wajib dicatat dalam [docs/CHANGE_LOG.md](./docs/CHANGE_LOG.md) tanpa menghapus baseline awal.

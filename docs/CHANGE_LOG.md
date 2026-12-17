@@ -1,0 +1,24 @@
+# Change Log & Change Request — Banjarmasin Green Market
+
+Dokumen ini mencatat seluruh perubahan ruang lingkup, fitur, teknologi, jadwal, atau desain terhadap **Baseline Proposal UTS** (`Rp200.035.000`, 130 hari kerja, 13 FR, 8 NFR) sebagaimana diwajibkan oleh ketentuan **UAS MPTI (Bab B & Bab C.1)**.
+
+> **Aturan UAS**: Jangan pernah menghapus baseline rencana UTS. Setiap penyesuaian selama implementasi harus dicatat di tabel ini lengkap dengan alasan, analisis dampak, keputusan, dan pembaruan baseline.
+
+---
+
+## Daftar Change Request & Penyesuaian
+
+| ID | Tanggal | Pengaju | Uraian Perubahan | Alasan | Analisis Dampak (Scope / Jadwal / Biaya / Risiko) | Keputusan | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **CR-01** | Proposal UTS | Perwakilan Mitra Penjual | Penambahan fitur ekspor laporan penjualan ke format Excel | Mitra ingin mengunduh laporan penjualan untuk evaluasi mandiri | Scope +1 fitur; Jadwal +5 hari kerja (CPM 100→105 hari, cadangan 30→25 hari); SDM +9 hari-orang; Biaya +Rp5.885.000 (menjadi Rp205.920.000) | **Ditunda** ke pengembangan fase berikutnya (anggaran & scope awal tetap) | Ditunda |
+| **CR-02** | Tahap Desain (Makalah 2 → Makalah Desain) | Tim Pengembang (FE & BE) | Mekanisme chat (`FR-05`) menggunakan REST API + *short polling* 3–5 detik alih-alih WebSocket dedicated server | Selaras dengan arsitektur *Layered Modular Monolith* pada 1 VPS (Gambar 2.4), hemat sumber daya server, lebih mudah diuji di Postman & demo UAS | Scope fungsional FR-05 tetap terpenuhi; Jadwal lebih aman; Biaya Rp0; Risiko konfigurasi server berkurang | **Disetujui** *(WebSocket/Laravel Reverb dicadangkan sebagai opsi upgrade)* | Diterapkan |
+| **CR-03** | Persiapan Implementasi | Tim Pengembang (DB, FE, BE) | Penyelarasan skema DB dengan wireframe & Risiko R07: konfirmasi kolom `kecamatan` opsional (`pengguna`), `jenis_usaha`/`kecamatan`/`latitude`/`longitude` (`profil_penjual`), `nomor_pendaftaran` opsional (`produk`), serta `titik_temu` & `jadwal_pengambilan` (`pesanan`) | Menutup perbedaan minor antara Gambar ERD, Kamus Data, dan 32 frame Wireframe Figma agar integrasi peta Leaflet, Profil Saya, & transaksi berjalan utuh | Scope tetap (14 tabel 3NF tetap utuh); Jadwal 0 hari tambahan; Biaya Rp0; Mengurangi risiko rework FE–BE | **Disetujui** | Diterapkan |
+| **CR-04** | Persiapan Demo UAS | Tim Pengembang (PM, FE, BE) | Demonstrasi prototipe UAS dilakukan pada lingkungan lokal/staging menggunakan data dummy, dengan prioritas penuh pada Tier 1 (8 fitur `Must` + `FR-13`) dan Tier 2 (`Should`) bertahap | Mengikuti aturan UAS MPTI Bab B (prototipe tidak harus di server produksi publik & wajib memakai data dummy untuk data sensitif) | Baseline produksi UTS tetap dipertahankan sebagai acuan evaluasi; tidak menambah biaya tunai | **Disetujui** | Aktif |
+
+---
+
+## Template Tambahan (Salin Jika Ada Perubahan Baru Selama Pengerjaan)
+
+```markdown
+| **CR-05** | YYYY-MM-DD | [Nama/Peran] | [Uraian perubahan] | [Alasan] | [Dampak Scope/Jadwal/Biaya/Risiko] | [Disetujui/Ditunda/Ditolak] | [Status] |
+```
