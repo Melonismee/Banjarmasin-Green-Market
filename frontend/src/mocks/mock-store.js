@@ -4,7 +4,7 @@
  * Aktif ketika NEXT_PUBLIC_USE_MOCK_API="true".
  */
 
-const STORAGE_KEY = 'bgm_mock_db_v1';
+const STORAGE_KEY = 'bgm_mock_db_v2';
 
 const daysAgo = (days) => new Date(Date.now() - days * 86400000).toISOString();
 const hoursAgo = (hours) => new Date(Date.now() - hours * 3600000).toISOString();
@@ -171,7 +171,10 @@ export function createInitialMockDb() {
         status_tayang: 'tayang',
         catatan_verifikasi: null,
         dibuat_pada: daysAgo(12),
-        fotos: [{ id_foto: 1, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [
+          { id_foto: 1, url_foto: '/images/products/kompos-matang.jpg', foto_utama: true, urutan: 1 },
+          { id_foto: 101, url_foto: '/images/products/media-tanam.jpg', foto_utama: false, urutan: 2 },
+        ],
       },
       {
         id_produk: 2,
@@ -190,7 +193,7 @@ export function createInitialMockDb() {
         status_tayang: 'tayang',
         catatan_verifikasi: null,
         dibuat_pada: daysAgo(11),
-        fotos: [{ id_foto: 2, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 2, url_foto: '/images/products/kompos-matang.jpg', foto_utama: true, urutan: 1 }],
       },
       {
         id_produk: 3,
@@ -209,7 +212,7 @@ export function createInitialMockDb() {
         status_tayang: 'tayang',
         catatan_verifikasi: null,
         dibuat_pada: daysAgo(10),
-        fotos: [{ id_foto: 3, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 3, url_foto: '/images/products/media-tanam.jpg', foto_utama: true, urutan: 1 }],
       },
       {
         id_produk: 4,
@@ -228,7 +231,7 @@ export function createInitialMockDb() {
         status_tayang: 'tayang',
         catatan_verifikasi: null,
         dibuat_pada: daysAgo(9),
-        fotos: [{ id_foto: 4, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 4, url_foto: '/images/products/pupuk-cair.jpg', foto_utama: true, urutan: 1 }],
       },
       {
         id_produk: 5,
@@ -247,7 +250,7 @@ export function createInitialMockDb() {
         status_tayang: 'tayang',
         catatan_verifikasi: null,
         dibuat_pada: daysAgo(8),
-        fotos: [{ id_foto: 5, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 5, url_foto: '/images/products/pakan-maggot.jpg', foto_utama: true, urutan: 1 }],
       },
       {
         id_produk: 6,
@@ -266,7 +269,7 @@ export function createInitialMockDb() {
         status_tayang: 'tayang',
         catatan_verifikasi: null,
         dibuat_pada: daysAgo(7),
-        fotos: [{ id_foto: 6, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 6, url_foto: '/images/products/pakan-maggot.jpg', foto_utama: true, urutan: 1 }],
       },
       {
         id_produk: 7,
@@ -285,7 +288,7 @@ export function createInitialMockDb() {
         status_tayang: 'menunggu_verifikasi',
         catatan_verifikasi: null,
         dibuat_pada: hoursAgo(12),
-        fotos: [{ id_foto: 7, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 7, url_foto: '/images/products/pupuk-cair.jpg', foto_utama: true, urutan: 1 }],
       },
       {
         id_produk: 8,
@@ -304,7 +307,7 @@ export function createInitialMockDb() {
         status_tayang: 'perlu_perbaikan',
         catatan_verifikasi: 'Mohon tambahkan detail lama fermentasi dan unggah foto close-up tekstur kompos yang lebih terang.',
         dibuat_pada: daysAgo(2),
-        fotos: [{ id_foto: 8, url_foto: '/images/placeholder-product.svg', foto_utama: true, urutan: 1 }],
+        fotos: [{ id_foto: 8, url_foto: '/images/products/kompos-matang.jpg', foto_utama: true, urutan: 1 }],
       },
     ],
 

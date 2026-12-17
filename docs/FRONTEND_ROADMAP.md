@@ -14,11 +14,11 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 | Modul / Halaman | Rute Next.js | FR | Tier UAS | Figma Node | Status FE | Tersambung BE? |
 | --- | --- | --- | :---: | :---: | :---: | :---: |
-| Katalog Produk & Filter | `/` | FR-04 | Tier 1 | `1:2` | Belum | Belum |
-| Detail Produk + Peta + Ulasan | `/produk/[id]` | FR-04, FR-08 | Tier 1 | `6:2` | Belum | Belum |
-| Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | Belum | Belum |
-| Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | Belum | Belum |
-| Panduan Penggunaan | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | Belum | Statis FE |
+| Katalog Produk & Filter | `/` | FR-04 | Tier 1 | `1:2` | UI + Mock | Belum |
+| Detail Produk + Peta + Ulasan | `/produk/[id]` | FR-04, FR-08 | Tier 1 | `6:2` | UI + Mock | Belum |
+| Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | UI + Mock | Belum |
+| Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | UI + Mock | Belum |
+| Panduan Penggunaan | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
 | Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | Belum | Belum |
 | Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | Belum | Belum |
 | Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | Belum | Belum |
@@ -55,21 +55,21 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 ---
 
-### Fase 1 — Tier 1: Katalog Publik, Autentikasi, Profil & Panduan (`FR-04`, `FR-01`, `FR-13`)
+### Fase 1 — Tier 1: Katalog Publik, Autentikasi, Profil & Panduan (`FR-04`, `FR-01`, `FR-13`) *(Selesai — UI + Mock)*
 **Tujuan**: Pengunjung bisa menjelajah katalog produk, login/daftar, mengelola profil, dan membaca panduan.
-- [ ] **Halaman Katalog (`/`)** — Figma `1:2` & `66:1505` (empty state):
-  - Search bar kata kunci, sidebar filter (Jenis produk, 5 Kecamatan Banjarmasin, Rentang harga min–maks, tombol Reset & Terapkan), sort, grid produk 3 kolom + paginasi.
-  - Kartu produk menampilkan foto `4:3`, nama, `Rp harga / satuan`, kecamatan, nama penjual + lencana **Terverifikasi**.
-- [ ] **Halaman Detail Produk (`/produk/[id]`)** — Figma `6:2`:
-  - Galeri foto utama + thumbnail, info harga/stok/penjual terverifikasi, tombol *Ajukan Pesanan*, *Chat Penjual*, *Laporkan Produk*, tombol bagikan tautan WhatsApp.
-  - Bagian bawah: *Informasi produk* (jenis, kondisi, mutu, deskripsi, nomor pendaftaran opsional), peta lokasi pengambilan Leaflet, dan daftar *Ulasan pembeli* + rata-rata rating.
-- [ ] **Halaman Masuk (`/masuk`) & Daftar (`/daftar`)** — Figma `11:2`, `11:27`:
-  - Tab toggle *Masuk* / *Daftar*; tampilkan kartu **Konteks produk asal** saat diarahkan login dari halaman produk (`?redirect=/produk/...`).
+- [x] **Halaman Katalog (`/`)** — Figma `1:2` & `66:1505` (empty state):
+  - Search bar kata kunci, sidebar filter (Jenis produk, 5 Kecamatan Banjarmasin, Rentang harga min–maks, tombol Reset & Terapkan), sort, grid produk 3 kolom + paginasi, plus modal filter mobile.
+  - Kartu produk menampilkan foto `4:3` terkompresi, nama, `Rp harga / satuan`, kecamatan, nama penjual + lencana **Terverifikasi**.
+- [x] **Halaman Detail Produk (`/produk/[id]`)** — Figma `6:2`:
+  - Galeri foto utama + thumbnail, info harga/stok/penjual terverifikasi, tombol *Ajukan Pesanan*, *Chat Penjual*, *Laporkan Produk*, tombol bagikan tautan WhatsApp & salin tautan.
+  - Bagian bawah: *Informasi produk* (jenis, kondisi, mutu, deskripsi, nomor pendaftaran opsional), peta lokasi pengambilan Leaflet + OSM, dan daftar *Ulasan pembeli* + rata-rata rating.
+- [x] **Halaman Masuk (`/masuk`) & Daftar (`/daftar`)** — Figma `11:2`, `11:27`:
+  - Tab toggle *Masuk* / *Daftar*; tampilkan kartu **Konteks produk asal** saat diarahkan login dari halaman produk (`?redirect=...&produk=...`).
   - Validasi Zod Bahasa Indonesia + simpan sesi/token + redirect otomatis sesuai peran (Admin → `/admin`, Penjual → `/penjual/dasbor`, Pembeli → `/`).
-  - *(Mode demo mock)*: Sediakan tombol/catatan akun dummy (Pembeli, Penjual, Admin) saat `NEXT_PUBLIC_USE_MOCK_API=true` agar mudah diuji oleh tim.
-- [ ] **Halaman Profil Saya (`/akun`)** — Figma `14:2`:
-  - Form edit data akun & tombol pintasan **Ajukan Verifikasi Penjual** bagi pembeli yang ingin menjadi mitra.
-- [ ] **Halaman Panduan Penggunaan (`/panduan`)** — Figma `63:1396`, `63:1490`:
+  - *(Mode demo mock)*: Tersedia tombol akun uji cepat (Pembeli, Penjual Terverifikasi, Penjual Menunggu, Admin) saat `NEXT_PUBLIC_USE_MOCK_API=true`.
+- [x] **Halaman Profil Saya (`/akun`)** — Figma `14:2`:
+  - Form edit data akun (`nama`, `no_telepon`, `kecamatan`) & tombol pintasan **Ajukan Verifikasi Penjual** bagi pembeli yang ingin menjadi mitra.
+- [x] **Halaman Panduan Penggunaan (`/panduan`)** — Figma `63:1396`, `63:1490`:
   - Sidebar 4 topik (*Mulai sebagai pembeli*, *Mulai menjual*, *Pembayaran dan pengambilan*, *Melaporkan ketidaksesuaian*) + langkah bernomor + tombol pintasan ke halaman terkait.
 
 **Definition of Done (Fase 1)**: Guest bisa filter katalog, lihat detail + peta, login/register, edit profil, dan buka panduan dengan validasi lengkap.

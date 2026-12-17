@@ -8,4 +8,4 @@ Folder ini merupakan wilayah kerja **Frontend Developer (`Muhammad Ibnu Sina`)**
 3. Pastikan semua tipe DTO & pemanggilan service mengikuti [docs/API_CONTRACT.md](../docs/API_CONTRACT.md).
 4. Aturan kolaborasi & perintah lokal ada di [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-> **Status saat ini**: **Fase 0 Selesai** (Next.js 15 + React 19 + JavaScript + Tailwind CSS v4 + palet Limbah Organik & Lingkungan + mock store + komponen UI dasar + Leaflet wrapper terpasang dan lolos `npm run lint` & `npm run build`). Lanjut ke **Fase 1** di `docs/FRONTEND_ROADMAP.md`.
+> **Status saat ini**: **Fase 0 & Fase 1 Selesai (UI + Mock)** — Katalog (`/`), Detail Produk + Peta + Ulasan (`/produk/[id]`), Masuk/Daftar (`/masuk`, `/daftar`), Profil Saya (`/akun`), dan Panduan Penggunaan (`/panduan`) lolos `npm run lint` & `npm run build`. Lanjut ke **Fase 2** di `docs/FRONTEND_ROADMAP.md`.
