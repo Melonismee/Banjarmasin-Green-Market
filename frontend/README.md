@@ -8,4 +8,4 @@ Folder ini merupakan wilayah kerja **Frontend Developer (`Muhammad Ibnu Sina`)**
 3. Pastikan semua tipe DTO & pemanggilan service mengikuti [docs/API_CONTRACT.md](../docs/API_CONTRACT.md).
 4. Aturan kolaborasi & perintah lokal ada di [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-> **Status saat ini**: **Fase 0 & Fase 1 Selesai (UI + Mock)** — Katalog (`/`), Detail Produk + Peta + Ulasan (`/produk/[id]`), Masuk/Daftar (`/masuk`, `/daftar`), Profil Saya (`/akun`), dan Panduan Penggunaan (`/panduan`) lolos `npm run lint` & `npm run build`. Lanjut ke **Fase 2** di `docs/FRONTEND_ROADMAP.md`.
+> **Status saat ini**: **Fase 0, Fase 1, & Fase 2 Selesai (UI + Mock)** — Katalog (`/`), Detail Produk (`/produk/[id]`), Auth (`/masuk`, `/daftar`), Profil (`/akun`), Panduan (`/panduan`), Verifikasi Penjual (`/penjual/verifikasi`), Kelola Produk (`/penjual/produk`, `/tambah`, `/[id]/edit`), Dasbor Admin (`/admin`), dan Moderasi Admin (`/admin/moderasi`) lolos `npm run lint` & `npm run build`. Lanjut ke **Fase 3** di `docs/FRONTEND_ROADMAP.md`.

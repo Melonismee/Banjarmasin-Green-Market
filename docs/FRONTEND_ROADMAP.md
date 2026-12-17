@@ -19,11 +19,11 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 | Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | UI + Mock | Belum |
 | Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | UI + Mock | Belum |
 | Panduan Penggunaan | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
-| Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | Belum | Belum |
-| Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | Belum | Belum |
-| Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | Belum | Belum |
-| Dasbor Admin | `/admin` | FR-10 | Tier 1 | `25:5298` | Belum | Belum |
-| Verifikasi & Moderasi Admin | `/admin/moderasi` | FR-02, FR-10, FR-12 | Tier 1 | `25:5344`, `61:1208` | Belum | Belum |
+| Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | UI + Mock | Belum |
+| Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | UI + Mock | Belum |
+| Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | UI + Mock | Belum |
+| Dasbor Admin | `/admin` | FR-10 | Tier 1 | `25:5298` | UI + Mock | Belum |
+| Verifikasi & Moderasi Admin | `/admin/moderasi` | FR-02, FR-10, FR-12 | Tier 1 | `25:5344`, `61:1208` | UI + Mock | Belum |
 | Chat Pembeli–Penjual | `/chat`, `/chat/[id]` | FR-05 | Tier 1 | `14:31`, `82:1610`, `82:1685` | Belum | Belum |
 | Ajukan Pesanan (1 Penjual) | `/pesanan/ajukan` | FR-06 | Tier 1 | `25:4955`, `81:1675` | Belum | Belum |
 | Pesanan Saya (Pembeli) | `/pesanan` | FR-06 | Tier 1 | `25:4977` | Belum | Belum |
@@ -76,20 +76,20 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 ---
 
-### Fase 2 — Tier 1: Alur Penjual & Moderasi Admin (`FR-02`, `FR-03`, `FR-10`)
+### Fase 2 — Tier 1: Alur Penjual & Moderasi Admin (`FR-02`, `FR-03`, `FR-10`) *(Selesai — UI + Mock)*
 **Tujuan**: Menuntaskan alur suplai & kepercayaan (*trust*) — daftar mitra, verifikasi admin, upload produk, kurasi admin.
-- [ ] **Pendaftaran & Verifikasi Penjual (`/penjual/verifikasi`)** — Figma `25:5033`, `49:578`:
+- [x] **Pendaftaran & Verifikasi Penjual (`/penjual/verifikasi`)** — Figma `25:5033`, `49:578`:
   - Form identitas mitra (nama usaha, jenis mitra, kecamatan, alamat, *LeafletMapPicker* koordinat, upload dokumen identitas).
   - Panel kanan status verifikasi untuk semua state: `belum_diajukan`, `menunggu`, `ditolak` (tampilkan alasan + tombol ajukan ulang), dan `terverifikasi` (tampilkan tombol ke Dasbor Penjual).
-- [ ] **Produk Saya (`/penjual/produk`)** — Figma `25:5119`, `82:1878`:
+- [x] **Produk Saya (`/penjual/produk`)** — Figma `25:5119`, `82:1878`:
   - Search + filter status (`tayang`, `menunggu_verifikasi`, `perlu_perbaikan`, `ditolak`, `nonaktif`), tabel produk, banner *Catatan admin* untuk produk `perlu_perbaikan`, serta dialog konfirmasi **Nonaktifkan Produk** (menjelaskan riwayat pesanan tetap aman).
-- [ ] **Tambah & Edit Produk (`/penjual/produk/tambah`, `/penjual/produk/[id]/edit`)** — Figma `25:5181`, `55:842`:
+- [x] **Tambah & Edit Produk (`/penjual/produk/tambah`, `/penjual/produk/[id]/edit`)** — Figma `25:5181`, `55:842`:
   - Formulir sederhana 3 kelompok sesuai wireframe (Identitas & Foto Asli min. 1, Harga & Stok, Kondisi/Mutu/Lokasi + Nomor pendaftaran opsional).
   - Preview multi-foto + pilih *Foto Utama* + validasi pesan error ramah pemula (target NFR-01: bisa diisi ≤ 10 menit tanpa bantuan).
-- [ ] **Dasbor Admin (`/admin`)** — Figma `25:5298`:
+- [x] **Dasbor Admin (`/admin`)** — Figma `25:5298`:
   - 3 kartu antrean (*Verifikasi penjual*, *Pemeriksaan produk*, *Laporan pembeli*) lengkap dengan jumlah dan item terlama + tombol aksi langsung ke tab terkait.
   - Ringkasan statistik platform per periode (mitra terverifikasi, produk tayang, transaksi selesai).
-- [ ] **Verifikasi & Moderasi Admin (`/admin/moderasi`)** — Figma `25:5344`, `61:1208`:
+- [x] **Verifikasi & Moderasi Admin (`/admin/moderasi`)** — Figma `25:5344`, `61:1208`:
   - 3 tab: **Penjual**, **Produk**, **Laporan** dengan layout *master-detail split pane*.
   - Aksi: *Setujui / Tolak* penjual (wajib alasan saat tolak), *Setujui & Tayangkan / Minta Perbaikan* produk (wajib catatan), dan *Tandai Ditindaklanjuti / Selesaikan* laporan.
 
