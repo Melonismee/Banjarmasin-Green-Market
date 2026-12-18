@@ -12,7 +12,26 @@ Proyek ini dikembangkan oleh **Kelompok 5 — Program Studi S1 Teknologi Informa
 - **Baru bergabung / baru `git pull`?** Baca **[CONTRIBUTING.md](./CONTRIBUTING.md)** (5 menit) untuk aturan branch, cara menjalankan lokal, dan pembagian wilayah folder.
 - **Aturan Wajib Progres**: Setiap satu progres selesai dikerjakan & terverifikasi lokal, **WAJIB centang (`[x]`)** di roadmap terkait lalu **langsung `git commit` & `git push` ke GitHub**.
 - **Frontend (`Muhammad Ibnu Sina`)**: Ikuti checklist tahapan kerja di **[docs/FRONTEND_ROADMAP.md](./docs/FRONTEND_ROADMAP.md)** dan kerjakan di folder `frontend/`.
-- **Backend (`Achmad Reihan Alfaiz`) & Database (`Nadya Ramadhani`)**: Ikuti urutan migrasi & gelombang endpoint di **[docs/BACKEND_HANDOFF.md](./docs/BACKEND_HANDOFF.md)** dan kerjakan di folder `backend/` & `database/`.
+- **Backend (`Achmad Reihan Alfaiz`) & Database (`Nadya Ramadhani`)**: Ikuti urutan migrasi & gelombang endpoint di **[docs/BACKEND_HANDOFF.md](./docs/BACKEND_HANDOFF.md)** dan gunakan **[Postman Collection](./docs/postman/Banjarmasin_Green_Market.postman_collection.json)** untuk menguji API.
+- **QA & Testing (`Ahmad Alif Pratama Putra`)**: Jalankan 14 skenario uji (`TC-01` s.d. `TC-14`) dan catat hasil pengujian di **[docs/QA_TEST_PLAN.md](./docs/QA_TEST_PLAN.md)**.
+
+---
+
+## Pratinjau Antarmuka (Semua Peran)
+
+Antarmuka dibangun dengan **Next.js (React, App Router) + JavaScript + Tailwind CSS v4** menggunakan palet limbah organik & lingkungan, mendukung seluruh 20 rute aplikasi (Tier 1 & Tier 2) pada desktop maupun layar seluler (`360px`–`430px`).
+
+| Pengunjung / Publik — Katalog & Filter 5 Kecamatan (`/`) | Publik — Detail Produk, Galeri & Ulasan (`/produk/[id]`) |
+| :---: | :---: |
+| ![Katalog Produk Publik](./docs/screenshots/01-katalog-publik.png) | ![Detail Produk](./docs/screenshots/02-detail-produk.png) |
+
+| Pembeli — Detail Pesanan, Peta Titik Temu & Pembayaran Sandbox (`/pesanan/[id]`) | Penjual Terverifikasi — Dasbor Rekap & Persediaan (`/penjual/dasbor`) |
+| :---: | :---: |
+| ![Detail Pesanan dan Pembayaran Sandbox](./docs/screenshots/03-pembeli-pesanan.png) | ![Dasbor Penjual](./docs/screenshots/04-penjual-dasbor.png) |
+
+| Admin — Verifikasi Mitra, Kurasi Produk & Laporan (`/admin/moderasi`) | Tampilan Seluler Responsif (`390px`, NFR-06) |
+| :---: | :---: |
+| ![Verifikasi dan Moderasi Admin](./docs/screenshots/05-admin-moderasi.png) | <img src="./docs/screenshots/06-mobile-katalog.png" alt="Tampilan Katalog Seluler" width="240" /> |
 
 ---
 
@@ -34,8 +53,10 @@ c:\MPTI\
 │   ├── RULES.md
 │   ├── FRONTEND_ROADMAP.md
 │   ├── BACKEND_HANDOFF.md
+│   ├── QA_TEST_PLAN.md       # 14 Test Case QA (TC-01..TC-14), Defect Log & Traceability UAS
 │   ├── CHANGE_LOG.md
-│   └── postman/              # Ekspor Postman Collection (tanpa secret/token)
+│   ├── postman/              # Koleksi Postman siap impor untuk seluruh endpoint /api/v1
+│   └── screenshots/          # Tangkapan layar UI representatif per peran untuk README & laporan
 ├── frontend/                 # Aplikasi Next.js (Wilayah Frontend Developer)
 ├── backend/                  # Laravel REST API (Wilayah Backend Developer)
 ├── database/                 # Skrip DDL PostgreSQL, seed dummy & backup (Wilayah Database Engineer)
@@ -57,6 +78,8 @@ c:\MPTI\
 | [docs/FOLDER_ARCHITECTURE.md](./docs/FOLDER_ARCHITECTURE.md) | Arsitektur folder Next.js App Router & Laravel (*Layered Modular Monolith* 12 modul) | Frontend & Backend |
 | [docs/DATABASE.md](./docs/DATABASE.md) | ERD 14 entitas & 22 relasi PostgreSQL (3NF), kamus data, indeks, rekonsiliasi kolom, & seed | Database & Backend |
 | [docs/API_CONTRACT.md](./docs/API_CONTRACT.md) | Kontrak REST API `/api/v1` (11 modul backend, envelope JSON, error, pagination, webhook) | Frontend & Backend |
+| [docs/postman/](./docs/postman/README.md) | Postman Collection siap impor (`Banjarmasin_Green_Market.postman_collection.json`) untuk uji API | Backend & QA |
+| [docs/QA_TEST_PLAN.md](./docs/QA_TEST_PLAN.md) | 14 Test Case QA (`TC-01`–`TC-14`), checklist UAT/NFR, Defect Log, & matriks keterlacakan UTS → UAS | QA, PM & Seluruh Tim |
 | [docs/RULES.md](./docs/RULES.md) | Matriks RBAC, 5 *state machine*, keamanan/PDP (UU 27/2022, PP 80/2019, Permentan 01/2019), checklist QA | Seluruh Tim |
 | [docs/CHANGE_LOG.md](./docs/CHANGE_LOG.md) | Catatan formal Change Request & penyesuaian terhadap baseline UTS untuk Laporan UAS | PM & Seluruh Tim |
 

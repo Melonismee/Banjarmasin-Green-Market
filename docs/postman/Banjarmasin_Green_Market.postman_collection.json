@@ -1,0 +1,676 @@
+{
+  "info": {
+    "_postman_id": "a7d3e9f0-2b41-4c9a-9e81-bgm2026v1000",
+    "name": "Banjarmasin Green Market — REST API v1",
+    "description": "Koleksi resmi endpoint REST API (/api/v1) Banjarmasin Green Market sesuai docs/API_CONTRACT.md. Gunakan bersama Laravel Backend & PostgreSQL 16 (database/schema.sql + seed_dummy.sql). Jalankan request Login terlebih dahulu agar variabel {{token}} terisi otomatis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "webhook_signature", "value": "demo-sandbox-signature", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "01. Autentikasi & Profil (FR-01)",
+      "item": [
+        {
+          "name": "Register Akun Baru",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Rina Maulida (Uji)\",\n  \"email\": \"rina.uji@demo.bgm.id\",\n  \"no_telepon\": \"081199990001\",\n  \"kecamatan\": \"Banjarmasin Tengah\",\n  \"kata_sandi\": \"password123\"\n}"
+            },
+            "url": "{{base_url}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Pembeli / Penjual / Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pembeli1@demo.bgm.id\",\n  \"kata_sandi\": \"password\"\n}"
+            },
+            "url": "{{base_url}}/auth/login",
+            "description": "Akun uji dari database/seed_dummy.sql (kata_sandi: password):\n- Pembeli: pembeli1@demo.bgm.id\n- Penjual Terverifikasi: bahagia@demo.bgm.id\n- Penjual Menunggu: basirih@demo.bgm.id\n- Admin: admin@demo.bgm.id"
+          }
+        },
+        {
+          "name": "Get Profil Pengguna Aktif (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me"
+          }
+        },
+        {
+          "name": "Update Profil Saya",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso (Demo)\",\n  \"no_telepon\": \"081100000005\",\n  \"kecamatan\": \"Banjarmasin Timur\"\n}"
+            },
+            "url": "{{base_url}}/auth/profile"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Pendaftaran & Verifikasi Penjual (FR-02)",
+      "item": [
+        {
+          "name": "Cek Status Verifikasi Penjual Saya",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/seller/verification"
+          }
+        },
+        {
+          "name": "Ajukan / Ajukan Ulang Verifikasi Penjual",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "nama_usaha", "value": "Bank Sampah Uji Coba Martapura", "type": "text" },
+                { "key": "jenis_usaha", "value": "bank_sampah", "type": "text" },
+                { "key": "kecamatan", "value": "Banjarmasin Timur", "type": "text" },
+                { "key": "alamat", "value": "Jl. A. Yani Km 4,5 Gg. Hijau No. 5, Banjarmasin Timur", "type": "text" },
+                { "key": "deskripsi_usaha", "value": "Pengolahan sampah dapur menjadi kompos padat dan pupuk cair.", "type": "text" },
+                { "key": "latitude", "value": "-3.3245", "type": "text" },
+                { "key": "longitude", "value": "114.6142", "type": "text" },
+                { "key": "dokumen_identitas", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/seller/verification"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Kelola Produk Penjual (FR-03)",
+      "item": [
+        {
+          "name": "Daftar Produk Saya (Penjual)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/seller/products?page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["seller", "products"],
+              "query": [
+                { "key": "q", "value": "", "disabled": true },
+                { "key": "status_tayang", "value": "tayang", "disabled": true },
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Produk Baru (Multipart)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "nama_produk", "value": "Kompos Daun Kering Matang 10 kg", "type": "text" },
+                { "key": "id_kategori", "value": "1", "type": "text" },
+                { "key": "harga", "value": "24000", "type": "text" },
+                { "key": "satuan", "value": "karung", "type": "text" },
+                { "key": "stok", "value": "20", "type": "text" },
+                { "key": "kondisi", "value": "Kering remah, siap tabur", "type": "text" },
+                { "key": "mutu_produk", "value": "Matang fermentasi 45 hari, bebas plastik dan tidak berbau.", "type": "text" },
+                { "key": "deskripsi", "value": "Kompos hasil pengolahan sampah daun organik di Banjarmasin Barat.", "type": "text" },
+                { "key": "kecamatan", "value": "Banjarmasin Barat", "type": "text" },
+                { "key": "alamat_pengambilan", "value": "Jl. Teluk Tiram Darat Gg. Bahagia No. 12", "type": "text" },
+                { "key": "nomor_pendaftaran", "value": "", "type": "text" },
+                { "key": "foto_utama_index", "value": "0", "type": "text" },
+                { "key": "fotos[]", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/seller/products"
+          }
+        },
+        {
+          "name": "Detail Produk Milik Penjual",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/seller/products/1"
+          }
+        },
+        {
+          "name": "Perbarui Produk & Ajukan Ulang",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "nama_produk", "value": "Kompos Kasar Mulsa Kebun 15 kg (Revisi)", "type": "text" },
+                { "key": "harga", "value": "28000", "type": "text" },
+                { "key": "stok", "value": "12", "type": "text" },
+                { "key": "mutu_produk", "value": "Fermentasi 35 hari, kadar air stabil, foto close-up diperjelas.", "type": "text" }
+              ]
+            },
+            "url": "{{base_url}}/seller/products/8"
+          }
+        },
+        {
+          "name": "Nonaktifkan Produk (Soft Deactivate)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/seller/products/2/deactivate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Katalog Publik & Kategori (FR-04)",
+      "item": [
+        {
+          "name": "Daftar Kategori Produk",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/categories"
+          }
+        },
+        {
+          "name": "Katalog Produk Tayang + Filter",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/products?q=kompos&kecamatan=Banjarmasin Barat&sort=terbaru&page=1&per_page=12",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "q", "value": "kompos" },
+                { "key": "id_kategori", "value": "1", "disabled": true },
+                { "key": "kecamatan", "value": "Banjarmasin Barat" },
+                { "key": "min_harga", "value": "10000", "disabled": true },
+                { "key": "max_harga", "value": "50000", "disabled": true },
+                { "key": "id_penjual", "value": "1", "disabled": true },
+                { "key": "sort", "value": "terbaru" },
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "12" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Produk Publik",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/products/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Chat Negosiasi (FR-05)",
+      "item": [
+        {
+          "name": "Daftar Percakapan Saya",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/conversations"
+          }
+        },
+        {
+          "name": "Mulai / Ambil Percakapan (Idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_penjual\": 1,\n  \"id_produk\": 1\n}"
+            },
+            "url": "{{base_url}}/conversations"
+          }
+        },
+        {
+          "name": "Daftar Pesan Percakapan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/conversations/1/messages",
+              "host": ["{{base_url}}"],
+              "path": ["conversations", "1", "messages"],
+              "query": [{ "key": "after_id", "value": "2", "disabled": true }]
+            }
+          }
+        },
+        {
+          "name": "Kirim Pesan Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isi_pesan\": \"Halo Bu, apakah bisa ambil besok jam 09.00 WITA?\"\n}"
+            },
+            "url": "{{base_url}}/conversations/1/messages"
+          }
+        },
+        {
+          "name": "Tandai Pesan Sudah Dibaca",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/conversations/1/read"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Pemesanan & Transaksi (FR-06)",
+      "item": [
+        {
+          "name": "Daftar Pesanan Saya (Pembeli)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/orders?page=1"
+          }
+        },
+        {
+          "name": "Ajukan Pesanan Baru (1 Penjual)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_penjual\": 1,\n  \"catatan\": \"Rencana ambil hari Sabtu pagi sekitar jam 09.00 WITA.\",\n  \"items\": [\n    { \"id_produk\": 1, \"jumlah\": 2 },\n    { \"id_produk\": 2, \"jumlah\": 1 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/orders"
+          }
+        },
+        {
+          "name": "Detail Pesanan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/orders/1"
+          }
+        },
+        {
+          "name": "Konfirmasi Penerimaan (Pembeli -> selesai)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/orders/2/confirm-received"
+          }
+        },
+        {
+          "name": "Batalkan Pesanan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alasan\": \"Jadwal pengambilan berubah.\"\n}"
+            },
+            "url": "{{base_url}}/orders/2/cancel"
+          }
+        },
+        {
+          "name": "Daftar Pesanan Masuk (Penjual)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/seller/orders"
+          }
+        },
+        {
+          "name": "Sepakati Pesanan (Penjual -> disepakati)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metode_serah\": \"ambil_sendiri\",\n  \"titik_temu\": \"Bank Sampah IKM Bahagia, Jl. Teluk Tiram Darat Gg. Bahagia No. 12, Banjarmasin Barat\",\n  \"jadwal_pengambilan\": \"2026-12-20T09:00:00+08:00\",\n  \"catatan\": \"Barang sudah disiapkan, silakan hubungi saat tiba.\"\n}"
+            },
+            "url": "{{base_url}}/seller/orders/2/agree"
+          }
+        },
+        {
+          "name": "Tandai Diambil / Dikirim (Penjual -> diambil_dikirim)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/seller/orders/2/dispatch"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Pembayaran Sandbox & Webhook (FR-07)",
+      "item": [
+        {
+          "name": "Inisiasi Pembayaran Sandbox",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metode_pembayaran\": \"qris\"\n}"
+            },
+            "url": "{{base_url}}/orders/2/payments"
+          }
+        },
+        {
+          "name": "Riwayat Percobaan Pembayaran Pesanan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/orders/2/payments"
+          }
+        },
+        {
+          "name": "Webhook Callback Payment Gateway (Simulasi)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Callback-Signature", "value": "{{webhook_signature}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_transaksi_gateway\": \"SANDBOX-TRX-20261218-0002\",\n  \"status_pembayaran\": \"berhasil\",\n  \"signature_key\": \"{{webhook_signature}}\"\n}"
+            },
+            "url": "{{base_url}}/webhooks/payment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08. Rating & Ulasan (FR-08)",
+      "item": [
+        {
+          "name": "Daftar Ulasan Produk (Publik)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/products/1/reviews"
+          }
+        },
+        {
+          "name": "Kirim Ulasan per Item Pesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"komentar\": \"Komposnya remah, tidak bau, dan sesuai takaran.\"\n}"
+            },
+            "url": "{{base_url}}/order-items/2/review"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09. Dashboard Penjual (FR-09)",
+      "item": [
+        {
+          "name": "Ringkasan Dashboard Penjual",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/seller/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["seller", "dashboard"],
+              "query": [
+                { "key": "bulan", "value": "12", "disabled": true },
+                { "key": "tahun", "value": "2026", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Pelaporan & Moderasi Admin (FR-10, FR-12)",
+      "item": [
+        {
+          "name": "Buat Laporan Ketidaksesuaian (Pembeli)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id_produk", "value": "5", "type": "text" },
+                { "key": "id_pesanan", "value": "", "type": "text" },
+                { "key": "jenis_masalah", "value": "mutu_tidak_sesuai", "type": "text" },
+                { "key": "deskripsi", "value": "Kondisi produk yang diterima berbeda dari keterangan di halaman katalog.", "type": "text" },
+                { "key": "foto_bukti", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/reports"
+          }
+        },
+        {
+          "name": "Daftar Laporan Saya (Pembeli)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/reports"
+          }
+        },
+        {
+          "name": "Dashboard Admin (Antrean & Statistik)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Antrean Verifikasi Penjual (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/verifications?status=menunggu"
+          }
+        },
+        {
+          "name": "Putuskan Verifikasi Penjual (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keputusan\": \"disetujui\",\n  \"catatan\": \"Dokumen identitas dan lokasi usaha valid.\"\n}"
+            },
+            "url": "{{base_url}}/admin/verifications/3"
+          }
+        },
+        {
+          "name": "Antrean Pemeriksaan Produk (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/products?status=menunggu_verifikasi"
+          }
+        },
+        {
+          "name": "Moderasi Produk (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keputusan\": \"tayang\",\n  \"catatan_verifikasi\": \"Informasi mutu lengkap dan foto asli jelas.\"\n}"
+            },
+            "url": "{{base_url}}/admin/products/7/moderate"
+          }
+        },
+        {
+          "name": "Antrean Laporan Pembeli (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/reports?status=terbuka"
+          }
+        },
+        {
+          "name": "Tindak Lanjut Laporan Pembeli (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_laporan\": \"selesai\",\n  \"catatan_admin\": \"Penjual sudah dihubungi dan memperbarui deskripsi produk.\"\n}"
+            },
+            "url": "{{base_url}}/admin/reports/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Notifikasi (FR-11)",
+      "item": [
+        {
+          "name": "Daftar Notifikasi Saya",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/notifications?filter=semua&page=1"
+          }
+        },
+        {
+          "name": "Jumlah Notifikasi Belum Dibaca",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/notifications/unread-count"
+          }
+        },
+        {
+          "name": "Tandai 1 Notifikasi Dibaca",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/notifications/1/read"
+          }
+        },
+        {
+          "name": "Tandai Semua Notifikasi Dibaca",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/notifications/read-all"
+          }
+        }
+      ]
+    }
+  ]
+}
