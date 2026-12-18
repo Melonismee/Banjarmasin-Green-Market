@@ -15,12 +15,14 @@ const VARIANT_CLASSES = {
     'bg-status-danger-text text-white border border-transparent hover:opacity-92 active:scale-[0.99]',
   dangerOutline:
     'bg-surface text-status-danger-text border border-status-danger-border hover:bg-status-danger-bg',
+  'danger-outline':
+    'bg-surface text-status-danger-text border border-status-danger-border hover:bg-status-danger-bg',
 };
 
 const SIZE_CLASSES = {
-  sm: 'min-h-9 px-3 py-1.5 text-sm',
-  md: 'min-h-11 px-4 py-2.5 text-sm',
-  lg: 'min-h-12 px-5 py-3 text-base',
+  sm: 'min-h-9 px-3 py-1.5 text-xs sm:text-sm',
+  md: 'min-h-11 px-4 py-2 text-sm',
+  lg: 'min-h-11 px-5 py-2.5 text-sm sm:text-[15px]',
 };
 
 export default function Button({
@@ -42,7 +44,7 @@ export default function Button({
       type={type}
       disabled={isDisabled}
       className={[
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[background-color,border-color,color,transform,opacity] duration-150',
+        'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-[background-color,border-color,color,transform,opacity] duration-150',
         'disabled:cursor-not-allowed disabled:opacity-55',
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
         SIZE_CLASSES[size] || SIZE_CLASSES.md,
@@ -53,8 +55,14 @@ export default function Button({
         .join(' ')}
       {...props}
     >
-      {loading && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />}
-      <span>{loading ? loadingText : children}</span>
+      {loading ? (
+        <>
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+          <span>{loadingText}</span>
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

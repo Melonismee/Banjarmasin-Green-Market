@@ -193,19 +193,19 @@ export default function ProductDetailView({ productId }) {
                 : 'Akun admin hanya dapat meninjau halaman katalog dan tidak mengajukan pesanan.'}
             </Alert>
           ) : (
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <Button
                 variant="primary"
-                size="lg"
+                size="md"
                 fullWidth
                 disabled={Number(product.stok) <= 0}
                 onClick={handleOrderClick}
               >
-                <ShoppingBag className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <ShoppingBag className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>{Number(product.stok) > 0 ? 'Ajukan Pesanan' : 'Stok sedang habis'}</span>
               </Button>
-              <Button variant="secondary" size="lg" fullWidth onClick={handleChatClick}>
-                <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <Button variant="secondary" size="md" fullWidth onClick={handleChatClick}>
+                <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Chat Penjual</span>
               </Button>
             </div>

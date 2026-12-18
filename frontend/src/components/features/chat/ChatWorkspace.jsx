@@ -461,7 +461,7 @@ export default function ChatWorkspace({ initialConversationId = null }) {
                 onSubmit={handleSendMessage}
                 className="border-t border-border-default bg-surface px-4 py-3 sm:px-5"
               >
-                <div className="flex items-end gap-2.5">
+                <div className="flex items-center gap-2.5">
                   <div className="flex-1">
                     <label htmlFor="chat-composer" className="sr-only">
                       Tulis pesan
@@ -473,17 +473,18 @@ export default function ChatWorkspace({ initialConversationId = null }) {
                       onChange={(e) => setMessageText(e.target.value)}
                       onKeyDown={handleComposerKeyDown}
                       placeholder="Tulis pesan untuk menanyakan stok, mutu, atau jadwal pengambilan..."
-                      className="max-h-32 min-h-[44px] w-full resize-none rounded-xl border border-border-default bg-surface-page px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-brand-primary focus:bg-surface focus:outline-none"
+                      className="block max-h-32 min-h-[44px] w-full resize-none rounded-xl border border-border-default bg-surface-page px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-brand-primary focus:bg-surface focus:outline-none"
                     />
                   </div>
                   <Button
                     type="submit"
                     variant="primary"
+                    size="md"
                     loading={sending}
                     disabled={!messageText.trim()}
                     aria-label="Kirim pesan"
                   >
-                    <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    <Send className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <span className="hidden sm:inline">Kirim</span>
                   </Button>
                 </div>
