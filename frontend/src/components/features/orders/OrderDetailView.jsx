@@ -188,6 +188,20 @@ export default function OrderDetailView({ orderId }) {
         </div>
       </div>
 
+      {isSeller && !isBuyer && (
+        <Alert tone="info" title="Tampilan informasi pesanan untuk Penjual">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>Untuk menyepakati pesanan atau menandai barang diambil/dikirim, kelola dari menu Pesanan Masuk.</span>
+            <Link
+              href={`/penjual/pesanan?id=${order.id_pesanan}`}
+              className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+            >
+              Buka di Pesanan Masuk
+            </Link>
+          </div>
+        </Alert>
+      )}
+
       {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
 
       {/* Stepper 4 Tahap Transaksi (Wireframe 25:4993) */}

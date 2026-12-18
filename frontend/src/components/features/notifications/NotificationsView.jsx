@@ -35,7 +35,7 @@ function resolveNotificationHref(notif, user) {
   switch (notif.jenis_notifikasi) {
     case 'status_pesanan':
       if (!refId) return isVerifiedSeller ? '/penjual/pesanan' : '/pesanan';
-      if (isVerifiedSeller && notif.judul?.toLowerCase().includes('pesanan baru')) {
+      if (isVerifiedSeller) {
         return `/penjual/pesanan?id=${refId}`;
       }
       return `/pesanan/${refId}`;

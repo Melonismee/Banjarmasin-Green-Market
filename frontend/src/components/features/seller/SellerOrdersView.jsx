@@ -8,8 +8,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   CalendarClock,
+  CheckCircle2,
   ClipboardList,
-  ExternalLink,
+  CreditCard,
   MapPin,
   Search,
   ShieldAlert,
@@ -17,9 +18,15 @@ import {
   User,
 } from 'lucide-react';
 import { orderService } from '@/services/order.service';
+import { METODE_PEMBAYARAN_OPTIONS } from '@/services/payment.service';
 import { agreeOrderSchema } from '@/lib/validators/order.schema';
 import { useAuth } from '@/components/providers/AppProviders';
-import { METODE_SERAH_OPTIONS, STATUS_PESANAN_META, getStatusMeta } from '@/lib/constants';
+import {
+  METODE_SERAH_OPTIONS,
+  STATUS_PEMBAYARAN_META,
+  STATUS_PESANAN_META,
+  getStatusMeta,
+} from '@/lib/constants';
 import { formatAngka, formatRupiah, formatTanggalWITA, resolveMediaUrl } from '@/lib/format';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
@@ -50,6 +57,10 @@ function getDefaultScheduleValue() {
 
 function getMetodeLabel(val) {
   return METODE_SERAH_OPTIONS.find((m) => m.value === val)?.label || val || '-';
+}
+
+function getMetodeBayarLabel(val) {
+  return METODE_PEMBAYARAN_OPTIONS.find((m) => m.value === val)?.label || val || '-';
 }
 
 export default function SellerOrdersView() {
@@ -298,7 +309,14 @@ export default function SellerOrdersView() {
                     {order.items?.length > 1 ? ` +${order.items.length - 1} lainnya` : ''}
                   </p>
                   <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border-default/80 pt-2 text-xs">
-                    <span className="text-ink-muted">{formatTanggalWITA(order.dibuat_pada)}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-ink-muted">{formatTanggalWITA(order.dibuat_pada)}</span>
+                      {order.sudah_lunas ? (
+                        <span className="font-medium text-brand-ink">· Lunas</span>
+                      ) : order.status_pesanan === 'disepakati' ? (
+                        <span className="text-status-warning-text">· Belum bayar</span>
+                      ) : null}
+                    </div>
                     <span className="font-semibold tabular-nums text-ink-primary">
                       {formatRupiah(order.total_harga)}
                     </span>
@@ -320,18 +338,19 @@ export default function SellerOrdersView() {
                     <Badge tone={getStatusMeta(STATUS_PESANAN_META, selectedOrder.status_pesanan).tone} dot>
                       {getStatusMeta(STATUS_PESANAN_META, selectedOrder.status_pesanan).label}
                     </Badge>
+                    {(selectedOrder.pembayaran?.length > 0 ||
+                      ['disepakati', 'diambil_dikirim', 'selesai'].includes(selectedOrder.status_pesanan)) && (
+                      <Badge
+                        tone={getStatusMeta(STATUS_PEMBAYARAN_META, selectedOrder.status_pembayaran_terakhir).tone}
+                      >
+                        {getStatusMeta(STATUS_PEMBAYARAN_META, selectedOrder.status_pembayaran_terakhir).label}
+                      </Badge>
+                    )}
                   </div>
                   <p className="mt-1 text-xs text-ink-secondary">
                     Diajukan {formatTanggalWITA(selectedOrder.dibuat_pada, { includeTime: true })}
                   </p>
                 </div>
-                <Link
-                  href={`/pesanan/${selectedOrder.id_pesanan}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline"
-                >
-                  <span>Lihat halaman detail</span>
-                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                </Link>
               </div>
 
               {/* Info Pembeli */}
@@ -383,6 +402,56 @@ export default function SellerOrdersView() {
                   </div>
                 </div>
               </div>
+
+              {/* Informasi Status Pembayaran untuk Penjual (FR-07) */}
+              {(selectedOrder.pembayaran?.length > 0 ||
+                ['disepakati', 'diambil_dikirim', 'selesai'].includes(selectedOrder.status_pesanan)) && (
+                <div className="space-y-3 rounded-xl border border-border-default bg-surface-page/75 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                      <CreditCard className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Status pembayaran pembeli</span>
+                    </p>
+                    <Badge
+                      tone={getStatusMeta(STATUS_PEMBAYARAN_META, selectedOrder.status_pembayaran_terakhir).tone}
+                      dot
+                    >
+                      {getStatusMeta(STATUS_PEMBAYARAN_META, selectedOrder.status_pembayaran_terakhir).label}
+                    </Badge>
+                  </div>
+
+                  {selectedOrder.sudah_lunas ? (
+                    (() => {
+                      const paid = selectedOrder.pembayaran.find((p) => p.status_pembayaran === 'berhasil');
+                      return (
+                        <div className="flex items-start gap-2.5 rounded-lg border border-status-success-border bg-status-success-bg/70 p-3 text-xs text-status-success-text">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                          <div className="space-y-0.5">
+                            <p className="font-semibold">
+                              Pembeli sudah melunasi pembayaran ({formatRupiah(paid?.jumlah_bayar ?? selectedOrder.total_harga)})
+                            </p>
+                            {paid && (
+                              <p className="opacity-90">
+                                {getMetodeBayarLabel(paid.metode_pembayaran)} · Ref {paid.id_transaksi_gateway} ·{' '}
+                                {formatTanggalWITA(paid.dibayar_pada || paid.dibuat_pada, { includeTime: true })}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })()
+                  ) : selectedOrder.status_pembayaran_terakhir === 'menunggu' ? (
+                    <p className="text-xs leading-relaxed text-status-warning-text">
+                      Pembeli sudah memulai transaksi pembayaran sandbox dan masih menunggu konfirmasi gateway.
+                    </p>
+                  ) : (
+                    <p className="text-xs leading-relaxed text-ink-secondary">
+                      Pembeli belum melunasi pembayaran melalui sandbox. Pastikan pembayaran sudah beres atau disepakati
+                      sebelum menandai barang diambil/dikirim.
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Panel Aksi Berdasarkan Status (Wireframe 62:1726) */}
               {selectedOrder.status_pesanan === 'diajukan' && (
