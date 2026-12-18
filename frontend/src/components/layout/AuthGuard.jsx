@@ -12,16 +12,16 @@ export default function AuthGuard({
   allowedRoles = null,
   requireVerifiedSeller = false,
 }) {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading, isLoggingOut } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!isLoading && !isAuthenticated && !isLoggingOut) {
       const nextParam = encodeURIComponent(pathname || '/');
       router.replace(`/masuk?redirect=${nextParam}`);
     }
-  }, [isLoading, isAuthenticated, pathname, router]);
+  }, [isLoading, isAuthenticated, isLoggingOut, pathname, router]);
 
   if (isLoading || !isAuthenticated) {
     return (

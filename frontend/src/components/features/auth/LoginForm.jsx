@@ -10,6 +10,7 @@ import { loginSchema } from '@/lib/validators/auth.schema';
 import { authService } from '@/services/auth.service';
 import { catalogService } from '@/services/catalog.service';
 import { isMockApiEnabled } from '@/lib/api-client';
+import { resolvePostAuthRedirect } from '@/lib/auth-storage';
 import { useAuth } from '@/components/providers/AppProviders';
 import AuthTabs from '@/components/features/auth/AuthTabs';
 import Card from '@/components/ui/Card';
@@ -62,20 +63,7 @@ export default function LoginForm() {
       const res = await authService.login(values);
       const { token, user } = res.data;
       setSession(token, user);
-
-      if (redirectTo && redirectTo.startsWith('/')) {
-        router.replace(redirectTo);
-        return;
-      }
-      if (user.peran === 'admin') {
-        router.replace('/admin');
-        return;
-      }
-      if (user.peran === 'penjual' && user.profil_penjual?.status_verifikasi === 'terverifikasi') {
-        router.replace('/penjual/dasbor');
-        return;
-      }
-      router.replace('/');
+      router.replace(resolvePostAuthRedirect(redirectTo, user));
     } catch (err) {
       setServerError(err?.message || 'Gagal masuk. Periksa kembali email dan kata sandi Anda.');
     }

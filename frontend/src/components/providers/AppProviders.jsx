@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { authStorage } from '@/lib/auth-storage';
 import { authService } from '@/services/auth.service';
 
@@ -16,9 +16,11 @@ export function useAuth() {
 }
 
 function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const hydrate = useCallback(async () => {
     const savedToken = authStorage.getToken();
@@ -55,13 +57,19 @@ function AuthProvider({ children }) {
     hydrate();
   }, [hydrate]);
 
-  const setSession = useCallback((nextToken, nextUser) => {
-    authStorage.setSession(nextToken, nextUser);
-    setToken(nextToken);
-    setUser(nextUser);
-  }, []);
+  const setSession = useCallback(
+    (nextToken, nextUser) => {
+      setIsLoggingOut(false);
+      authStorage.setSession(nextToken, nextUser);
+      setToken(nextToken);
+      setUser(nextUser);
+      queryClient.clear();
+    },
+    [queryClient],
+  );
 
   const logout = useCallback(async () => {
+    setIsLoggingOut(true);
     try {
       await authService.logout();
     } catch {
@@ -70,20 +78,23 @@ function AuthProvider({ children }) {
       authStorage.clearSession();
       setToken(null);
       setUser(null);
+      queryClient.clear();
+      setTimeout(() => setIsLoggingOut(false), 300);
     }
-  }, []);
+  }, [queryClient]);
 
   const value = useMemo(
     () => ({
       user,
       token,
       isLoading,
+      isLoggingOut,
       isAuthenticated: Boolean(token && user),
       setSession,
       refreshUser: hydrate,
       logout,
     }),
-    [user, token, isLoading, setSession, hydrate, logout],
+    [user, token, isLoading, isLoggingOut, setSession, hydrate, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

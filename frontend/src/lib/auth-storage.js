@@ -45,3 +45,50 @@ export const authStorage = {
     }
   },
 };
+
+export function getDefaultHomeForUser(user) {
+  if (!user) return '/';
+  if (user.peran === 'admin') return '/admin';
+  if (user.peran === 'penjual' && user.profil_penjual?.status_verifikasi === 'terverifikasi') {
+    return '/penjual/dasbor';
+  }
+  return '/';
+}
+
+export function resolvePostAuthRedirect(redirectTo, user) {
+  const fallback = getDefaultHomeForUser(user);
+  if (!redirectTo || !redirectTo.startsWith('/') || redirectTo.startsWith('//')) {
+    return fallback;
+  }
+
+  const pathname = redirectTo.split('?')[0];
+  const isAdmin = user?.peran === 'admin';
+  const isVerifiedSeller =
+    user?.peran === 'penjual' && user?.profil_penjual?.status_verifikasi === 'terverifikasi';
+
+  if (pathname === '/masuk' || pathname === '/daftar') {
+    return fallback;
+  }
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return isAdmin ? redirectTo : fallback;
+  }
+  if (pathname === '/penjual/verifikasi') {
+    return !isAdmin ? redirectTo : fallback;
+  }
+  if (pathname === '/penjual' || pathname.startsWith('/penjual/')) {
+    return isVerifiedSeller ? redirectTo : fallback;
+  }
+  if (
+    pathname === '/pesanan' ||
+    pathname.startsWith('/pesanan/') ||
+    pathname === '/chat' ||
+    pathname.startsWith('/chat/') ||
+    pathname === '/laporan' ||
+    pathname.startsWith('/laporan/') ||
+    pathname === '/notifikasi'
+  ) {
+    return !isAdmin ? redirectTo : fallback;
+  }
+
+  return redirectTo;
+}

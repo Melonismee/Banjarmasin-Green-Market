@@ -79,7 +79,7 @@ export default function Navbar({ unreadCount = 0 }) {
   const handleLogout = async () => {
     setDrawerOpen(false);
     await logout();
-    router.push('/');
+    router.replace('/');
   };
 
   const isActiveLink = (href) => {

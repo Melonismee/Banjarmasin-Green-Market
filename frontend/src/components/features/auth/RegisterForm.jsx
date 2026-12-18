@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff } from 'lucide-react';
 import { registerSchema } from '@/lib/validators/auth.schema';
 import { authService } from '@/services/auth.service';
+import { resolvePostAuthRedirect } from '@/lib/auth-storage';
 import { useAuth } from '@/components/providers/AppProviders';
 import AuthTabs from '@/components/features/auth/AuthTabs';
 import Card from '@/components/ui/Card';
@@ -48,12 +49,7 @@ export default function RegisterForm() {
       const res = await authService.register(values);
       const { token, user } = res.data;
       setSession(token, user);
-
-      if (redirectTo && redirectTo.startsWith('/')) {
-        router.replace(redirectTo);
-        return;
-      }
-      router.replace('/');
+      router.replace(resolvePostAuthRedirect(redirectTo, user));
     } catch (err) {
       setServerError(err?.message || 'Pendaftaran belum berhasil. Silakan periksa isian Anda.');
     }
