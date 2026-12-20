@@ -1,5 +1,5 @@
 # ==============================================================================
-# Banjarmasin Green Market — Global .gitignore (Monorepo Next.js + Laravel)
+# Banjarmasin Green Market — Global .gitignore (Monorepo Next.js + Bun/Hono)
 # ==============================================================================
 
 # Environment & Secrets (DILARANG KERAS commit kredensial/token/password - UAS MPTI)
@@ -42,25 +42,18 @@ frontend/.vercel/
 frontend/next-env.d.ts
 frontend/*.tsbuildinfo
 
-# Backend (Laravel)
-backend/vendor/
+# Backend (Bun + TypeScript + Hono)
 backend/node_modules/
-backend/public/build/
-backend/public/hot
-backend/public/storage
-backend/storage/*.key
-backend/storage/app/public/products/*
-!backend/storage/app/public/products/.gitkeep
-backend/storage/app/private/verifications/*
-!backend/storage/app/private/verifications/.gitkeep
-backend/storage/app/private/reports/*
-!backend/storage/app/private/reports/.gitkeep
-backend/storage/framework/cache/*
-backend/storage/framework/sessions/*
-backend/storage/framework/views/*
+backend/dist/
+backend/coverage/
+backend/storage/public/products/*
+!backend/storage/public/products/.gitkeep
+backend/storage/private/verifications/*
+!backend/storage/private/verifications/.gitkeep
+backend/storage/private/reports/*
+!backend/storage/private/reports/.gitkeep
 backend/storage/logs/*
 !backend/storage/logs/.gitkeep
-backend/.phpunit.result.cache
 
 # Database Dumps & Local Backups (jangan push dump data sensitif)
 database/backup/*.sql

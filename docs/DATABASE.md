@@ -254,14 +254,25 @@ Saat membaca `Makalah Analisis & Desain` secara rinci, ditemukan beberapa perbed
 
 ## 4. Aturan Integritas Bisnis Wajib di Level Database & Service
 
-1. **Denormalisasi Terkontrol (`status_verifikasi`)**: Setiap kali admin memutuskan `verifikasi_penjual.status` (`disetujui`/`ditolak`), backend **WAJIB** memperbarui `profil_penjual.status_verifikasi` (`terverifikasi`/`ditolak`) di dalam **satu `DB::transaction()`** agar tidak pernah terjadi ketidaksinkronan.
+1. **Denormalisasi Terkontrol (`status_verifikasi`)**: Setiap kali admin memutuskan `verifikasi_penjual.status` (`disetujui`/`ditolak`), backend **WAJIB** memperbarui `profil_penjual.status_verifikasi` (`terverifikasi`/`ditolak`) di dalam **satu `db.transaction()`** (Drizzle ORM) agar tidak pernah terjadi ketidaksinkronan.
 2. **Soft Deactivation Produk**: Produk yang sudah pernah masuk `item_pesanan` **TIDAK BOLEH** di-`DELETE` secara fisik (`ON DELETE RESTRICT`). Gunakan `status_tayang = 'nonaktif'` agar histori transaksi pembeli & penjual tetap utuh.
 3. **Price Snapshot Transaksi**: Saat membuat `pesanan`, backend wajib mengambil harga terkini dari tabel `produk`, menguncinya di `item_pesanan.harga_satuan`, menghitung `subtotal = jumlah * harga_satuan`, dan menjumlahkannya ke `pesanan.total_harga` di sisi server (jangan percaya perhitungan harga dari client).
 4. **Satu Pesanan = Satu Penjual**: Backend wajib memvalidasi bahwa semua `id_produk` di dalam `items[]` saat membuat pesanan memiliki `id_penjual` yang sama, berstatus `tayang`, dan stoknya mencukupi.
-5. **Pengurangan & Pengembalian Stok**: Stok dikurangi secara atomik (`SELECT ... FOR UPDATE` / `lockForUpdate()`) saat pesanan dibuat atau disepakati (tetapkan **saat pesanan dibuat/diajukan** agar stok tidak *oversell*, dan kembalikan otomatis jika pesanan diubah ke `dibatalkan`).
-6. **Validasi 1 Ulasan per Item Selesai**: Selain constraint `UNIQUE(id_item)`, backend wajib memeriksa bahwa `pesanan.id_pembeli === auth()->id()` dan `pesanan.status_pesanan === 'selesai'`.
+5. **Pengurangan & Pengembalian Stok**: Stok dikurangi secara atomik (`SELECT ... FOR UPDATE` / `.for('update')` di Drizzle ORM) saat pesanan dibuat atau disepakati (tetapkan **saat pesanan dibuat/diajukan** agar stok tidak *oversell*, dan kembalikan otomatis jika pesanan diubah ke `dibatalkan`).
+6. **Validasi 1 Ulasan per Item Selesai**: Selain constraint `UNIQUE(id_item)`, backend wajib memeriksa bahwa `pesanan.id_pembeli === currentUser.id_pengguna` dan `pesanan.status_pesanan === 'selesai'`.
 7. **Minimal 1 Foto Asli Produk**: Backend wajib memvalidasi minimal 1 baris `foto_produk` saat produk diajukan (`menunggu_verifikasi`), dan tepat 1 foto bertanda `foto_utama = true`.
-8. **Tabel Tambahan Laravel Sanctum**: Selain 14 tabel domain di atas, Laravel Sanctum akan membuat tabel sistem `personal_access_tokens` (standar framework untuk token autentikasi).
+8. **Tabel Tambahan Token Autentikasi (`personal_access_tokens`)**: Selain 14 tabel domain di atas, backend Bun + Hono menggunakan 1 tabel sistem `personal_access_tokens` untuk menyimpan hash SHA-256 *opaque bearer token* (mendukung *revoke* saat `POST /auth/logout` dan kedaluwarsa token, menggantikan fungsi Laravel Sanctum):
+   ```sql
+   CREATE TABLE personal_access_tokens (
+       id_token        BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       id_pengguna     BIGINT NOT NULL REFERENCES pengguna(id_pengguna) ON DELETE CASCADE,
+       nama_token      VARCHAR(100) NOT NULL DEFAULT 'web',
+       token_hash      CHAR(64) NOT NULL UNIQUE, -- SHA-256 hex dari plain token
+       terakhir_dipakai TIMESTAMPTZ NULL,
+       kedaluwarsa_pada TIMESTAMPTZ NULL,
+       dibuat_pada     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+   );
+   ```
 
 ---
 

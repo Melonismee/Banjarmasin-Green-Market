@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a7d3e9f0-2b41-4c9a-9e81-bgm2026v1000",
     "name": "Banjarmasin Green Market — REST API v1",
-    "description": "Koleksi resmi endpoint REST API (/api/v1) Banjarmasin Green Market sesuai docs/API_CONTRACT.md. Gunakan bersama Laravel Backend & PostgreSQL 16 (database/schema.sql + seed_dummy.sql). Jalankan request Login terlebih dahulu agar variabel {{token}} terisi otomatis.",
+    "description": "Koleksi resmi endpoint REST API (/api/v1) Banjarmasin Green Market sesuai docs/API_CONTRACT.md. Gunakan bersama Backend Bun + Hono & PostgreSQL 16 (database/schema.sql + seed_dummy.sql). Jalankan request Login terlebih dahulu agar variabel {{token}} terisi otomatis.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

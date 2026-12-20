@@ -10,13 +10,13 @@ Dokumen ini merangkum **aturan wajib (non-negotiable rules)** untuk seluruh tim 
    - Frontend tidak boleh mengarang nama field JSON di luar `API_CONTRACT.md`.
    - Backend tidak boleh mengubah struktur respons atau nama kolom tanpa memperbarui `API_CONTRACT.md` dan menginformasikan Frontend.
 2. **Backend Wajib Mengembalikan Pesan Error dalam Bahasa Indonesia**:
-   - Sesuai NFR-01, pesan validasi Laravel (`422`) dan pesan error bisnis (`403`/`409`) harus langsung ramah dibaca pengguna awam (contoh: *"Stok produk tidak mencukupi. Tersisa 5 karung."* — bukan *"Insufficient stock"*).
-3. **CORS & Sanctum**:
-   - Konfigurasikan `config/cors.php` Laravel agar mengizinkan origin Frontend (`http://localhost:3000` saat lokal, dan domain resmi/staging saat deploy) dengan header `Authorization` dan `Accept`.
+   - Sesuai NFR-01, pesan validasi Zod (`422`) dan pesan error bisnis (`403`/`409`) harus langsung ramah dibaca pengguna awam (contoh: *"Stok produk tidak mencukupi. Tersisa 5 karung."* — bukan *"Insufficient stock"*).
+3. **CORS & Autentikasi Token**:
+   - Konfigurasikan middleware CORS Hono (`hono/cors`) agar mengizinkan origin Frontend (`http://localhost:3000` saat lokal, dan domain resmi/staging saat deploy) dengan header `Authorization`, `Content-Type`, dan `Accept`.
 4. **Otorisasi & Validasi Ganda**:
-   - Frontend memvalidasi input untuk UX cepat (Zod), tetapi **Backend WAJIB melakukan validasi penuh ulang** di `FormRequest` dan `Service` (termasuk hitung ulang `subtotal` & `total_harga` dari database, cek stok, dan cek kepemilikan data).
+   - Frontend memvalidasi input untuk UX cepat (Zod), tetapi **Backend WAJIB melakukan validasi penuh ulang** di skema Zod backend dan layer `Service` (termasuk hitung ulang `subtotal` & `total_harga` dari database, cek stok, dan cek kepemilikan data).
 5. **Dokumentasi OpenAPI Aktif (NFR-07)**:
-   - Backend menyediakan endpoint dokumentasi OpenAPI (via Scramble/L5-Swagger) dan mengekspor **Postman Collection** ke `docs/postman/` agar QA dan Frontend mudah memverifikasi setiap endpoint.
+   - Backend menyediakan endpoint dokumentasi OpenAPI 3.0 (via `@hono/zod-openapi` + Scalar/Swagger UI) dan mengekspor **Postman Collection** ke `docs/postman/` agar QA dan Frontend mudah memverifikasi setiap endpoint.
 
 ---
 
@@ -34,7 +34,7 @@ Dokumen ini merangkum **aturan wajib (non-negotiable rules)** untuk seluruh tim 
 | Dashboard Penjual & Pesanan Masuk | Tidak | Tidak | **Ditolak (403)** | Ya (milik sendiri) | Tidak |
 | Dashboard Admin, Verifikasi Penjual, Kurasi Produk, Moderasi Laporan | Tidak | Tidak | Tidak | Tidak | Ya |
 
-> **Aturan Akun Ditangguhkan**: Jika `pengguna.status_akun === 'ditangguhkan'`, middleware `EnsureAccountIsActive` wajib menolak login dan seluruh request terproteksi dengan status `403`.
+> **Aturan Akun Ditangguhkan**: Jika `pengguna.status_akun === 'ditangguhkan'`, middleware `active-account.middleware.ts` (`requireActiveAccount`) wajib menolak login dan seluruh request terproteksi dengan status `403`.
 
 ---
 
@@ -87,7 +87,7 @@ diajukan ──(Penjual sepakati + isi titik temu & jadwal)──► disepakati
 | --- | --- | --- | --- | --- |
 | **Foto Produk** | `image/jpeg`, `image/png`, `image/webp` | 5 MB per file (maks. 5 foto/produk) | Validasi MIME asli, resize lebar maks. `1200px`, kompres ke WebP/JPEG kualitas ~80% | Publik (`/storage/products/...`) |
 | **Foto Bukti Laporan** | `image/jpeg`, `image/png`, `image/webp` | 5 MB | Resize lebar maks. `1200px`, kompres otomatis | Terbatas (pelapor & admin) |
-| **Dokumen Identitas Penjual** | `image/jpeg`, `image/png`, `application/pdf` | 5 MB | Simpan di disk privat (`storage/app/private/verifications/`) | **HANYA** pemilik & admin (via signed/authenticated endpoint, jangan di folder publik!) |
+| **Dokumen Identitas Penjual** | `image/jpeg`, `image/png`, `application/pdf` | 5 MB | Simpan di disk privat (`backend/storage/private/verifications/`) | **HANYA** pemilik & admin (via signed/authenticated endpoint, jangan di folder publik!) |
 
 > **Kepatuhan UU No. 27/2022 (PDP)**: Dokumen identitas mitra adalah data pribadi/sensitif — jangan pernah menaruhnya di URL publik yang bisa ditebak tanpa autentikasi.
 
@@ -96,12 +96,12 @@ diajukan ──(Penjual sepakati + isi titik temu & jadwal)──► disepakati
 ## 5. Keamanan, Privasi & Kepatuhan Hukum (NFR-04 & NFR-05)
 
 1. **DILARANG KERAS Commit Kredensial**:
-   - Jangan pernah menaruh `.env`, password DB, API key Midtrans/Xendit, API key Brevo, atau token Sanctum di dalam kode, repositori Git, tangkapan layar laporan, maupun slide PPT UAS.
+   - Jangan pernah menaruh `.env`, password DB, API key Midtrans/Xendit, API key Brevo, atau bearer token di dalam kode, repositori Git, tangkapan layar laporan, maupun slide PPT UAS.
    - Selalu gunakan `.env.example` dengan nilai kosong/placeholder.
 2. **Data Uji / Dummy Wajib untuk Demo UAS**:
    - Sesuai panduan UAS MPTI (*"Gunakan data uji/dummy bila sistem melibatkan data pribadi atau data sensitif"*), seluruh akun, nomor telepon, dan dokumen identitas pada demo UAS wajib memakai data fiktif/dummy.
 3. **Hashing & Proteksi Pembayaran**:
-   - Kata sandi wajib di-hash (bcrypt/Argon2 bawaan Laravel `Hash::make`).
+   - Kata sandi wajib di-hash (bcrypt/Argon2id via `Bun.password.hash()`).
    - Platform **tidak boleh** meminta, mencatat, atau menyimpan nomor kartu kredit/debit/CVV. Semua transaksi diarahkan ke *hosted page* / *snap* Payment Gateway mode sandbox.
 4. **Kepatuhan Permentan No. 01/2019 (Risiko R07)**:
    - Kolom `nomor_pendaftaran` pada produk disediakan sebagai field **opsional** beserta teks bantuan *"Bila relevan (untuk produk pupuk organik terdaftar)"* sembari menunggu konfirmasi regulasi skala kecil bersama dinas terkait.
@@ -128,7 +128,7 @@ Seluruh aturan Git sederhana (`git pull`, centang progres `[x]`, dan langsung `g
 
 ### Checklist untuk Backend (Achmad Reihan Alfaiz) & Database (Nadya Ramadhani)
 - [ ] 14 tabel PostgreSQL termigrasi beserta constraint `CHECK`, `UNIQUE`, `FK`, dan indeks (`docs/DATABASE.md`).
-- [ ] `DummyMarketplaceSeeder` berjalan mulus dengan 1 perintah (`php artisan migrate:fresh --seed`).
+- [ ] `seed_dummy.sql` (atau runner `bun run db:seed`) berjalan mulus dan mengisi seluruh data uji.
 - [ ] Seluruh endpoint prioritas **Must** (`FR-01` s.d. `FR-06`, `FR-08`, `FR-10`) lulus uji Postman & terhubung dengan Frontend (`NEXT_PUBLIC_USE_MOCK_API=false`).
 - [ ] Endpoint prioritas **Should** (`FR-07` payment sandbox, `FR-09` dashboard penjual, `FR-11` notifikasi, `FR-12` laporan) lulus uji integrasi.
 - [ ] Skrip backup harian (`pg_dump` + media) dan hasil uji pemulihan (*restore test*) terdokumentasi.

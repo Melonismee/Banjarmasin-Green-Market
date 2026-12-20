@@ -2,7 +2,7 @@
 
 Dokumen ini disiapkan sebagai panduan kerja **QA & Testing (`Ahmad Alif Pratama Putra`)** serta bahan langsung **Bab IV & V Laporan Akhir UAS MPTI** (memenuhi syarat minimal 10 *test case* terdokumentasi, *defect log*, uji UAT/nonfungsional, dan matriks keterlacakan UTS → UAS).
 
-> **Catatan Data Uji**: Seluruh pengujian wajib memakai **data dummy** dari `frontend/src/mocks/mock-store.js` (mode mock) atau `database/seed_dummy.sql` (mode integrasi API Laravel). Jangan mencantumkan data pribadi nyata pada tangkapan layar laporan.
+> **Catatan Data Uji**: Seluruh pengujian wajib memakai **data dummy** dari `frontend/src/mocks/mock-store.js` (mode mock) atau `database/seed_dummy.sql` (mode integrasi API Bun + Hono). Jangan mencantumkan data pribadi nyata pada tangkapan layar laporan.
 
 ---
 
@@ -21,7 +21,7 @@ Dokumen ini disiapkan sebagai panduan kerja **QA & Testing (`Ahmad Alif Pratama 
 
 ## 2. Daftar Test Case Fungsional (`TC-01` s.d. `TC-14`)
 
-*Isi kolom **Hasil Aktual**, **Status (`Lulus`/`Gagal`)**, dan **Bukti** saat pengujian pada mode integrasi Backend Laravel selesai dijalankan.*
+*Isi kolom **Hasil Aktual**, **Status (`Lulus`/`Gagal`)**, dan **Bukti** saat pengujian pada mode integrasi Backend Bun + Hono selesai dijalankan.*
 
 | ID | Modul / FR | Skenario Uji | Prasyarat & Input Uji | Hasil yang Diharapkan (*Expected*) | Hasil Aktual (*Actual*) | Status (Mock FE) | Status (Integrasi BE) |
 | --- | --- | --- | --- | --- | --- | :---: | :---: |

@@ -40,13 +40,13 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 ## 2. Tahapan Kerja Detail (Fase 0 s.d. Fase 5)
 
 ### Fase 0 — Fondasi Proyek, Design System & Lapisan Mock/API *(Selesai)*
-**Tujuan**: Menyiapkan proyek **Next.js (React) + JavaScript** yang rapi, konsisten dengan palet limbah & lingkungan, dan siap beralih mulus dari Mock ke Laravel API.
+**Tujuan**: Menyiapkan proyek **Next.js (React) + JavaScript** yang rapi, konsisten dengan palet limbah & lingkungan, dan siap beralih mulus dari Mock ke Bun + Hono API.
 - [x] Inisialisasi **Next.js (React, App Router) + JavaScript + Tailwind CSS v4** di folder `frontend/` (dengan `jsconfig.json` path alias `@/*`).
 - [x] Pasang dependensi inti: `lucide-react`, `react-hook-form`, `zod`, `@hookform/resolvers`, `@tanstack/react-query`, `leaflet`, `react-leaflet`, `@fontsource/plus-jakarta-sans`.
 - [x] Buat `frontend/.env.example` sesuai [TECH_STACK.md](./TECH_STACK.md) (default `NEXT_PUBLIC_USE_MOCK_API="true"`).
 - [x] Terapkan palet warna **Limbah Organik & Lingkungan** + style *Clean Organic Utility Marketplace* & font `Plus Jakarta Sans` lokal di `src/app/globals.css` dan `src/app/layout.jsx` ([DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)).
 - [x] Buat `src/lib/constants.js` (5 kecamatan Banjarmasin, peta label & warna badge untuk 5 siklus status) dan `src/lib/format.js` (`formatRupiah`, `formatTanggalWITA`).
-- [x] Buat `src/lib/api-client.js` (injeksi Bearer token Sanctum, penanganan error `401`/`403`/`422`/`409`) dan `src/mocks/mock-store.js` (data dummy realistis Banjarmasin persis sesuai [API_CONTRACT.md](./API_CONTRACT.md) & `database/seed_dummy.sql`).
+- [x] Buat `src/lib/api-client.js` (injeksi Bearer token, penanganan error `401`/`403`/`422`/`409`) dan `src/mocks/mock-store.js` (data dummy realistis Banjarmasin persis sesuai [API_CONTRACT.md](./API_CONTRACT.md) & `database/seed_dummy.sql`).
 - [x] Bangun komponen primitif di `src/components/ui/`: `Button`, `Input`, `Textarea`, `Select`, `Badge`, `Card`, `Modal`, `ConfirmDialog`, `Tabs`, `Pagination`, `Skeleton`, `EmptyState`, `Alert`.
 - [x] Bangun `src/components/layout/Navbar.jsx` (4 varian: Guest, Pembeli, Penjual, Admin + *mobile drawer*) dan `AuthGuard.jsx`.
 - [x] Bangun wrapper peta dinamis `src/components/map/LeafletMapView.jsx` & `LeafletMapPicker.jsx` (`ssr: false`, atribusi OSM).
@@ -131,8 +131,8 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 ---
 
-### Fase 5 — Integrasi Backend Laravel, Uji Performa & Handoff UAS
-**Tujuan**: Menghubungkan Frontend ke Laravel API milik Backend, memastikan performa 4G, dan mendukung pengujian QA/UAT.
+### Fase 5 — Integrasi Backend Bun + Hono, Uji Performa & Handoff UAS
+**Tujuan**: Menghubungkan Frontend ke Bun + Hono API milik Backend, memastikan performa 4G, dan mendukung pengujian QA/UAT.
 - [ ] Matikan mode mock (`NEXT_PUBLIC_USE_MOCK_API=false`) secara bertahap seiring endpoint Backend selesai (mulai dari Gelombang 1: Auth → Verifikasi → Produk → Katalog → Chat → Pesanan → Ulasan → Admin).
 - [ ] Verifikasi error handling `401` (session expired → redirect `/masuk`), `403`, `409`, dan `422` (tampil inline Bahasa Indonesia).
 - [ ] Uji kecepatan muat halaman utama (Lighthouse / Chrome DevTools throttling **Fast 4G**) agar memenuhi **NFR-02 (≤ 3 detik)**.

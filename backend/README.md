@@ -1,4 +1,4 @@
-# Backend — Banjarmasin Green Market (Laravel REST API)
+# Backend — Banjarmasin Green Market (Bun + Hono REST API)
 
 Folder ini merupakan wilayah kerja **Backend Developer (`Achmad Reihan Alfaiz`)**.
 
@@ -8,4 +8,4 @@ Folder ini merupakan wilayah kerja **Backend Developer (`Achmad Reihan Alfaiz`)*
 3. Seluruh endpoint, payload request, dan format JSON response wajib mengikuti [docs/API_CONTRACT.md](../docs/API_CONTRACT.md).
 4. Matriks RBAC, 5 *state machine*, dan aturan keamanan/PDP ada di [docs/RULES.md](../docs/RULES.md).
 
-> **Status saat ini**: Folder siap diinisialisasi dengan Laravel 11/12 + Sanctum + PostgreSQL.
+> **Status saat ini**: Folder siap diinisialisasi dengan **Bun + TypeScript + Hono (`@hono/zod-openapi`) + Zod + Drizzle ORM (`postgres.js`) + PostgreSQL 16** (sesuai `CR-05` di [docs/CHANGE_LOG.md](../docs/CHANGE_LOG.md)).

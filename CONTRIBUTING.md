@@ -10,7 +10,7 @@ Dokumen ini sengaja dibuat singkat agar siapa pun di Kelompok 5 bisa langsung la
 
 1. **Kerjakan di folder peran masing-masing** *(anti merge conflict)*:
    - `frontend/` → **Muhammad Ibnu Sina** (Next.js)
-   - `backend/` → **Achmad Reihan Alfaiz** (Laravel API)
+   - `backend/` → **Achmad Reihan Alfaiz** (Bun + Hono API)
    - `database/` → **Nadya Ramadhani** (PostgreSQL DDL, seed, backup)
    - `docs/` → Bersama (update kalau ada ubahan kontrak API/DB)
    - `konteks/` → Arsip PDF UTS/UAS (**jangan diubah**)
@@ -40,7 +40,7 @@ git pull origin main
 
 # 2. Kerjakan 1 progres di folder masing-masing & tes lokal
 #    - FE: npm run lint / npm run build
-#    - BE: php artisan test / cek Postman
+#    - BE: bun test / cek Postman
 
 # 3. Centang [x] di docs/FRONTEND_ROADMAP.md atau docs/BACKEND_HANDOFF.md
 
@@ -78,9 +78,6 @@ npm run dev                         # http://localhost:3000
 ```bash
 cd backend
 Copy-Item .env.example .env         # Mac/Linux: cp .env.example .env
-composer install
-php artisan key:generate
-php artisan storage:link
-php artisan migrate:fresh --seed
-php artisan serve                   # http://localhost:8000/api/v1
+bun install
+bun run dev                         # http://localhost:8000/api/v1
 ```

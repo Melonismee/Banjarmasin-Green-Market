@@ -36,7 +36,7 @@ Pemerintah kota mendorong pengaktifan **435 bank sampah terdaftar**, namun kuran
 ### 2.1 Tujuan SMART
 1. **Specific**: Membangun platform web marketplace *multi-vendor* khusus produk olahan limbah organik Kota Banjarmasin (kompos, pupuk, pakan maggot) mencakup FR-01 hingga FR-13.
 2. **Measurable**: 100% kebutuhan prioritas **Must** lulus UAT; minimal 5 mitra bank sampah/UMKM terverifikasi, 15 produk terverifikasi, dan 10 transaksi selesai pada masa uji coba; CSAT ≥ 80%; uptime ≥ 99%/bulan; muat halaman utama ≤ 3 detik pada jaringan 4G; 8 dari 10 peserta pelatihan mampu memasang produk mandiri ≤ 10 menit.
-3. **Achievable**: Menggunakan stack terbuka tanpa lisensi berbayar (Next.js, Laravel, PostgreSQL, Leaflet + OSM, Let's Encrypt) dengan jalur kritis CPM 100 hari kerja dari kapasitas 130 hari kerja.
+3. **Achievable**: Menggunakan stack terbuka tanpa lisensi berbayar (Next.js, Bun + Hono, PostgreSQL, Leaflet + OSM, Let's Encrypt) dengan jalur kritis CPM 100 hari kerja dari kapasitas 130 hari kerja. *(Backend dialihkan dari baseline UTS Laravel ke Bun via `CR-05`.)*
 4. **Relevant**: Mendukung pengurangan sampah organik dari sumber dan penguatan ekonomi sirkular bank sampah (Permen LHK No. 14 Tahun 2021).
 5. **Time-bound**: Diselesaikan dalam 6 bulan (6 milestone M1–M6) dengan anggaran maksimal Rp200.035.000 (untuk UAS: prototipe fungsional dapat didemonstrasikan pada lingkungan lokal/staging/hosting).
 
@@ -96,7 +96,7 @@ Pemerintah kota mendorong pengaktifan **435 bank sampah terdaftar**, namun kuran
 
 | ID | Kebutuhan Fungsional | Aktor | Prioritas | Modul Terkait | Kriteria Penerimaan (*Acceptance Criteria*) |
 | --- | --- | --- | --- | --- | --- |
-| **FR-01** | Registrasi, login, dan pengelolaan profil pengguna | Pembeli, Penjual, Admin | **Must** | Modul Autentikasi | - Email unik, validasi format email & panjang sandi min. 8 karakter.<br>- Sandi di-hash (bcrypt/Argon2), autentikasi token Laravel Sanctum.<br>- Pengguna dapat memperbarui nama & nomor telepon pada *Profil Saya*. |
+| **FR-01** | Registrasi, login, dan pengelolaan profil pengguna | Pembeli, Penjual, Admin | **Must** | Modul Autentikasi | - Email unik, validasi format email & panjang sandi min. 8 karakter.<br>- Sandi di-hash (bcrypt/Argon2id via `Bun.password`), autentikasi *opaque bearer token* (`personal_access_tokens`).<br>- Pengguna dapat memperbarui nama & nomor telepon pada *Profil Saya*. |
 | **FR-02** | Verifikasi identitas penjual oleh admin & penanda penjual terverifikasi | Penjual, Admin | **Must** | Modul Verifikasi | - Calon penjual mengisi identitas mitra (nama usaha, jenis mitra, kecamatan, alamat, koordinat peta, dokumen identitas).<br>- Status awal `menunggu`; admin dapat menyetujui (`terverifikasi`) atau menolak (`ditolak`) dengan alasan wajib.<br>- Penjual yang ditolak dapat memperbaiki data & mengajukan ulang (riwayat tersimpan).<br>- Lencana **Penjual Terverifikasi** tampil di katalog, detail produk, dan chat. |
 | **FR-03** | Pendaftaran, edit, & penonaktifan produk dengan format wajib | Penjual | **Must** | Modul Produk | - Hanya penjual berstatus `terverifikasi` yang dapat menambah produk.<br>- Field wajib: nama produk, kategori, harga (≥ 0), satuan, stok (≥ 0), kondisi, info mutu, kecamatan, alamat pengambilan, minimal **1 foto asli** (dikompres otomatis).<br>- Field opsional: `nomor_pendaftaran` (Permentan 01/2019).<br>- Produk baru masuk status `menunggu_verifikasi` sebelum tayang.<br>- Produk yang pernah dipesan **tidak dihapus permanen**, melainkan diubah ke `nonaktif`. |
 | **FR-04** | Katalog, pencarian, dan filter produk | Pembeli, Guest | **Must** | Modul Katalog | - Hanya menampilkan produk dengan `status_tayang = 'tayang'`.<br>- Pencarian kata kunci pada nama/deskripsi/jenis produk.<br>- Filter berdasarkan kategori, rentang harga (min–maks), dan kecamatan (5 kecamatan Kota Banjarmasin).<br>- Urutkan (paling relevan, terbaru, harga terendah/tertinggi) & paginasi.<br>- Halaman detail produk menampilkan galeri foto, info mutu, rating/ulasan, status verifikasi penjual, dan tombol *Ajukan Pesanan*, *Chat Penjual*, *Laporkan Produk*, serta tombol bagikan tautan. |
@@ -119,11 +119,11 @@ Pemerintah kota mendorong pengaktifan **435 bank sampah terdaftar**, namun kuran
 | **NFR-01** | Usability | Antarmuka berbahasa Indonesia penuh, alur sederhana untuk pengguna berpendidikan dasar–menengah; ≥ 8/10 penjual baru pasang 1 produk ≤ 10 menit tanpa bantuan | Label formulir eksplisit, contoh isian (*placeholder*), validasi pesan error manusiawi dalam Bahasa Indonesia, CTA jelas, navigasi datar |
 | **NFR-02** | Performance Efficiency | Halaman utama termuat ≤ 3 detik pada jaringan 4G; foto produk dikompres otomatis | Next.js SSR/ISR untuk katalog, `next/image` + WebP/AVIF, kompresi gambar sisi backend (max width/quality), paginasi API, lazy-load Leaflet map |
 | **NFR-03** | Reliability | Ketersediaan ≥ 99%/bulan, pencadangan data harian | Cron job harian (`pg_dump` + rsync media) ke Cloud Storage 200 GB + salinan berkala ke HDD eksternal 1 TB |
-| **NFR-04** | Security | HTTPS (TLS), hashing kata sandi, RBAC ketat, tidak menyimpan data kartu pembayaran | Nginx + Let's Encrypt TLS, Laravel Sanctum token, middleware RBAC (`pembeli`, `penjual`, `admin`), validasi webhook signature, pembayaran via hosted/sandbox gateway |
+| **NFR-04** | Security | HTTPS (TLS), hashing kata sandi, RBAC ketat, tidak menyimpan data kartu pembayaran | Nginx + Let's Encrypt TLS, *opaque bearer token* (`personal_access_tokens`), middleware RBAC Hono (`pembeli`, `penjual`, `admin`), validasi webhook signature, pembayaran via hosted/sandbox gateway |
 | **NFR-05** | Kepatuhan Hukum | Mematuhi UU No. 27/2022 (PDP), PP No. 80/2019 (PMSE), Permentan No. 01/2019 (Pupuk Organik) | Minimasi pengumpulan data pribadi, persetujuan/kebijakan privasi, transparansi identitas penjual, field `nomor_pendaftaran` opsional pada produk pupuk |
 | **NFR-06** | Compatibility | Berjalan lancar di browser modern (Chrome, Safari, Firefox) pada Android, iOS, dan desktop | Desain *mobile-first responsive*, tanpa ketergantungan instalasi aplikasi native |
-| **NFR-07** | Maintainability | Kode modular, dokumentasi API OpenAPI, version control Git | Frontend feature-based + Backend Laravel *Layered Modular Monolith* (12 modul), dokumentasi OpenAPI/Swagger, GitHub repo |
-| **NFR-08** | Kualitas Data | Informasi produk lengkap, foto asli wajib, verifikasi admin sebelum tayang | Validasi ketat di Frontend (Zod) & Backend (Laravel FormRequest), kurasi admin (`status_tayang = 'menunggu_verifikasi'` → `'tayang'`) |
+| **NFR-07** | Maintainability | Kode modular, dokumentasi API OpenAPI, version control Git | Frontend feature-based + Backend Bun + Hono *Layered Modular Monolith* (12 modul), dokumentasi OpenAPI 3.0 (`@hono/zod-openapi` + Scalar/Swagger UI), GitHub repo |
+| **NFR-08** | Kualitas Data | Informasi produk lengkap, foto asli wajib, verifikasi admin sebelum tayang | Validasi ketat di Frontend & Backend menggunakan skema **Zod**, kurasi admin (`status_tayang = 'menunggu_verifikasi'` → `'tayang'`) |
 
 ---
 
@@ -179,7 +179,7 @@ Mengacu pada Gambar 2.21 – 2.36 `Makalah Analisis & Desain` (wireframe Figma K
 
 Dokumen UAS MPTI mensyaratkan tabel keterlacakan: **Kebutuhan UTS → Fitur/Deliverable → Bukti Implementasi → Hasil Pengujian (min. 10 Test Case)**.
 
-| Kode FR | Prioritas | Deliverable FE (Next.js) | Deliverable BE (Laravel API) | Target Test Case QA |
+| Kode FR | Prioritas | Deliverable FE (Next.js) | Deliverable BE (Bun + Hono API) | Target Test Case QA |
 | --- | --- | --- | --- | --- |
 | FR-01 | Must | `/masuk`, `/daftar`, `/akun` | `/api/v1/auth/*`, `/api/v1/profile` | TC-01 (Registrasi & Login), TC-02 (RBAC Guard) |
 | FR-02 | Must | `/penjual/verifikasi`, `/admin/moderasi?tab=penjual` | `/api/v1/seller/verification`, `/api/v1/admin/verifications/*` | TC-03 (Ajukan & Verifikasi Penjual) |

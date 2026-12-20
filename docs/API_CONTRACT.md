@@ -1,6 +1,6 @@
 # Kontrak REST API (OpenAPI-Ready) — Banjarmasin Green Market
 
-Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Developer (`Muhammad Ibnu Sina`)** dan **Backend Developer (`Achmad Reihan Alfaiz`)**. Frontend membangun `services/*.service.js`, skema Zod, dan data mock persis mengikuti struktur JSON di bawah ini, sehingga saat Backend Laravel siap, integrasi dapat langsung berjalan tanpa merombak komponen UI.
+Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Developer (`Muhammad Ibnu Sina`)** dan **Backend Developer (`Achmad Reihan Alfaiz`)**. Frontend membangun `services/*.service.js`, skema Zod, dan data mock persis mengikuti struktur JSON di bawah ini, sehingga saat Backend Bun + Hono siap, integrasi dapat langsung berjalan tanpa merombak komponen UI.
 
 ---
 
@@ -8,8 +8,8 @@ Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Develo
 
 - **Base URL**: `{APP_URL}/api/v1` (contoh lokal: `http://localhost:8000/api/v1`)
 - **Format Data**: JSON (`Content-Type: application/json`, `Accept: application/json`), kecuali endpoint unggah berkas menggunakan `multipart/form-data`.
-- **Konvensi Penamaan Field JSON**: `snake_case` (selaras 1:1 dengan kolom PostgreSQL pada `DATABASE.md` sehingga meminimalkan transformasi di Laravel Resource).
-- **Autentikasi**: Header `Authorization: Bearer <sanctum_token>`.
+- **Konvensi Penamaan Field JSON**: `snake_case` (selaras 1:1 dengan kolom PostgreSQL pada `DATABASE.md` sehingga meminimalkan transformasi di response formatter backend).
+- **Autentikasi**: Header `Authorization: Bearer <token>` (opaque bearer token yang diverifikasi melalui hash SHA-256 pada tabel `personal_access_tokens`).
 - **Format Tanggal/Waktu**: ISO-8601 dengan zona waktu (`TIMESTAMPTZ`, mis. `2026-11-01T08:30:00+08:00` atau UTC `Z`). Frontend memformat tampilan ke WITA (`Asia/Makassar`).
 - **Format Harga & Stok**: Numerik/number di JSON (mis. `25000`, `12.5`), diformat ke `Rp 25.000` di Frontend.
 
@@ -69,8 +69,8 @@ Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Develo
 | Method | Endpoint | Akses | Keterangan |
 | --- | --- | --- | --- |
 | `POST` | `/auth/register` | Guest | Registrasi akun (`nama`, `email`, `kata_sandi`, `no_telepon` opsional; default `peran = 'pembeli'`) |
-| `POST` | `/auth/login` | Guest | Login dengan `email` & `kata_sandi`, mengembalikan `token` Sanctum + profil `user` |
-| `POST` | `/auth/logout` | Auth | Menghapus token aktif Sanctum |
+| `POST` | `/auth/login` | Guest | Login dengan `email` & `kata_sandi`, mengembalikan opaque `token` + profil `user` |
+| `POST` | `/auth/logout` | Auth | Menghapus/mencabut token aktif di tabel `personal_access_tokens` |
 | `GET` | `/auth/me` | Auth | Mengambil profil pengguna aktif + `profil_penjual` (jika ada) |
 | `PUT` | `/profile` | Auth | Memperbarui `nama`, `no_telepon`, `kecamatan` opsional (dan ganti kata sandi opsional) |
 
@@ -80,7 +80,7 @@ Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Develo
   "success": true,
   "message": "Login berhasil.",
   "data": {
-    "token": "1|laravel_sanctum_plain_text_token",
+    "token": "bgm_opaque_plain_text_token_example",
     "user": {
       "id_pengguna": 2,
       "nama": "Siti Aminah",
@@ -122,7 +122,7 @@ Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Develo
 | `GET` | `/seller/products` | Penjual Terverifikasi | Daftar produk milik penjual sendiri. Query: `q`, `status_tayang`, `page`, `per_page` |
 | `POST` | `/seller/products` | Penjual Terverifikasi | `multipart/form-data`: `nama_produk`, `id_kategori`, `deskripsi`, `harga`, `satuan`, `stok`, `kondisi`, `mutu_produk`, `nomor_pendaftaran` (opsional), `kecamatan`, `alamat_pengambilan`, `fotos[]` (min. 1 file, maks. 5 file), `foto_utama_index` (default `0`). Status awal: `menunggu_verifikasi`. |
 | `GET` | `/seller/products/{id}` | Penjual Terverifikasi (pemilik) | Detail produk milik sendiri beserta `catatan_verifikasi` |
-| `POST` / `PUT` | `/seller/products/{id}` | Penjual Terverifikasi (pemilik) | Edit data/stok/foto produk (*gunakan `POST` + `_method=PUT` untuk multipart*). Jika produk sebelumnya `perlu_perbaikan` atau `ditolak`, status kembali ke `menunggu_verifikasi`. |
+| `PUT` / `POST` | `/seller/products/{id}` | Penjual Terverifikasi (pemilik) | Edit data/stok/foto produk (*mendukung `PUT` langsung atau `POST` + `_method=PUT` untuk multipart kompatibel*). Jika produk sebelumnya `perlu_perbaikan` atau `ditolak`, status kembali ke `menunggu_verifikasi`. |
 | `PATCH` | `/seller/products/{id}/deactivate` | Penjual Terverifikasi (pemilik) | Mengubah `status_tayang` menjadi `nonaktif` (soft deactivation; riwayat pesanan tetap aman). |
 
 ---

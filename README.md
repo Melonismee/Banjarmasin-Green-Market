@@ -58,7 +58,7 @@ c:\MPTI\
 │   ├── postman/              # Koleksi Postman siap impor untuk seluruh endpoint /api/v1
 │   └── screenshots/          # Tangkapan layar UI representatif per peran untuk README & laporan
 ├── frontend/                 # Aplikasi Next.js (Wilayah Frontend Developer)
-├── backend/                  # Laravel REST API (Wilayah Backend Developer)
+├── backend/                  # Bun + Hono REST API (Wilayah Backend Developer)
 ├── database/                 # Skrip DDL PostgreSQL, seed dummy & backup (Wilayah Database Engineer)
 └── konteks/                  # Arsip referensi PDF UTS, Makalah Desain, & Ketentuan UAS (Read-Only)
 ```
@@ -71,11 +71,11 @@ c:\MPTI\
 | --- | --- | --- |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Cara lanjut kerja setelah `git pull`, aturan branch/PR, menjalankan lokal, & serah terima | Seluruh Tim |
 | [docs/FRONTEND_ROADMAP.md](./docs/FRONTEND_ROADMAP.md) | Tahapan kerja Frontend (Fase 0–5), mapping 32 frame Figma, & tabel status Mock ↔ Live API | Frontend, Backend, PM |
-| [docs/BACKEND_HANDOFF.md](./docs/BACKEND_HANDOFF.md) | Urutan migrasi 14 tabel PostgreSQL, gelombang endpoint Laravel, & cara test integrasi ke FE | Backend & Database Engineer |
+| [docs/BACKEND_HANDOFF.md](./docs/BACKEND_HANDOFF.md) | Urutan skema 14 tabel PostgreSQL, gelombang endpoint Bun + Hono, & cara test integrasi ke FE | Backend & Database Engineer |
 | [docs/PRD.md](./docs/PRD.md) | Konteks masalah, tujuan SMART, scope Tier 1/2/3 UAS, FR-01..FR-13, NFR-01..NFR-08, 15 user flow, traceability | Seluruh Tim |
 | [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Token warna Eco-Green, tipografi ramah pemula, komponen UI, & inventaris 32 frame Figma resmi | Frontend & QA |
-| [docs/TECH_STACK.md](./docs/TECH_STACK.md) | Next.js, Laravel, PostgreSQL, Leaflet+OSM, Payment Sandbox, Brevo, VPS, & `.env.example` | Frontend, Backend, DB |
-| [docs/FOLDER_ARCHITECTURE.md](./docs/FOLDER_ARCHITECTURE.md) | Arsitektur folder Next.js App Router & Laravel (*Layered Modular Monolith* 12 modul) | Frontend & Backend |
+| [docs/TECH_STACK.md](./docs/TECH_STACK.md) | Next.js, Bun + Hono, PostgreSQL, Leaflet+OSM, Payment Sandbox, Brevo, VPS, & `.env.example` | Frontend, Backend, DB |
+| [docs/FOLDER_ARCHITECTURE.md](./docs/FOLDER_ARCHITECTURE.md) | Arsitektur folder Next.js App Router & Bun + Hono (*Layered Modular Monolith* 12 modul) | Frontend & Backend |
 | [docs/DATABASE.md](./docs/DATABASE.md) | ERD 14 entitas & 22 relasi PostgreSQL (3NF), kamus data, indeks, rekonsiliasi kolom, & seed | Database & Backend |
 | [docs/API_CONTRACT.md](./docs/API_CONTRACT.md) | Kontrak REST API `/api/v1` (11 modul backend, envelope JSON, error, pagination, webhook) | Frontend & Backend |
 | [docs/postman/](./docs/postman/README.md) | Postman Collection siap impor (`Banjarmasin_Green_Market.postman_collection.json`) untuk uji API | Backend & QA |
@@ -93,7 +93,7 @@ c:\MPTI\
 | **Ahmad Alif Pratama Putra** | `2410817310013` | System Analyst & QA | SRS, alur bisnis, arsitektur, min. 10 test case, UAT, panduan pengguna |
 | **Nadya Ramadhani** | `2410817120019` | Database Engineer | ERD, skema PostgreSQL (`database/`), akses, backup harian & uji pemulihan |
 | **Muhammad Ibnu Sina** | `2410817210024` | Frontend Developer | Wireframe Figma (32 frame), Next.js web app (`frontend/`), integrasi API & peta Leaflet |
-| **Achmad Reihan Alfaiz** | `2410817210019` | Backend Developer | Laravel REST API (`backend/`), Sanctum & RBAC, modul transaksi/chat/notifikasi, payment sandbox |
+| **Achmad Reihan Alfaiz** | `2410817210019` | Backend Developer | Bun + Hono REST API (`backend/`), Bearer Token & RBAC, modul transaksi/chat/notifikasi, payment sandbox |
 
 ---
 

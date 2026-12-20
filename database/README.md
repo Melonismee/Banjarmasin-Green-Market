@@ -1,6 +1,6 @@
 # Database — Banjarmasin Green Market (PostgreSQL 16)
 
-Folder ini merupakan wilayah kerja **Database Engineer (`Nadya Ramadhani`)** dan menjadi acuan langsung untuk migrasi Laravel oleh **Backend Developer (`Achmad Reihan Alfaiz`)**.
+Folder ini merupakan wilayah kerja **Database Engineer (`Nadya Ramadhani`)** dan menjadi acuan langsung untuk skema Drizzle ORM oleh **Backend Developer (`Achmad Reihan Alfaiz`)**.
 
 ## Isi Folder
 - **[schema.sql](./schema.sql)** — DDL lengkap PostgreSQL 16 untuk **14 entitas (3NF)**, constraint `PK`/`FK`/`UNIQUE`/`CHECK`, partial unique index foto utama, dan **14 indeks performa** sesuai [docs/DATABASE.md](../docs/DATABASE.md).
