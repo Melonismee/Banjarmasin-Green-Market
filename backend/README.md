@@ -17,4 +17,4 @@ bun run typecheck             # Cek tipe TypeScript
 bun test                      # Jalankan unit test fondasi
 ```
 
-> **Status saat ini**: **Fondasi + Modul 1 (Autentikasi & Profil `FR-01`) selesai** (`POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /profile`; lolos `bun run typecheck` & `bun test` 14/14). Siap lanjut **Modul 2 (Verifikasi Penjual `FR-02`)** & uji integrasi PostgreSQL lokal.
+> **Status saat ini**: **Fondasi + Modul 1 (`FR-01`) + Modul 2 (`FR-02`) selesai** (`POST /auth/*`, `PUT /profile`, `GET/POST /seller/verification`, `GET /verifications/:id/document`; `database/schema.sql` sudah memuat `personal_access_tokens` & `seed_dummy.sql` kompatibel `Bun.password`; lolos `bun run typecheck` & `bun test` 17/17). Siap lanjut **Modul 10a (Admin Verifikasi & Dasbor)** atau **Modul 4 (Katalog Publik)**.

@@ -20,8 +20,8 @@ Seluruh keputusan desain & kontrak sudah disiapkan sebelumnya:
 ## 2. Langkah 1 — Setup Database (`Nadya Ramadhani`)
 
 Artefak dasar database **sudah disiapkan** di folder `database/`:
-- [x] `database/schema.sql` — DDL PostgreSQL 16 lengkap (14 tabel 3NF, constraint, & indeks performa).
-- [x] `database/seed_dummy.sql` — Data dummy realistis Kota Banjarmasin siap demo & UAT.
+- [x] `database/schema.sql` — DDL PostgreSQL 16 lengkap (14 tabel 3NF + tabel sistem `personal_access_tokens`, constraint, & indeks performa).
+- [x] `database/seed_dummy.sql` — Data dummy realistis Kota Banjarmasin siap demo & UAT *(hash bcrypt `$2y$10$` kompatibel dengan `Bun.password`)*.
 - [x] `database/backup/backup_daily.sh` — Skrip backup harian (`pg_dump` + `rsync` + `rclone`).
 
 Langkah yang masih perlu dijalankan di mesin lokal/server:
@@ -62,7 +62,7 @@ Kerjakan berdasarkan **Gelombang** agar sesuai prioritas demo UAS (Tier 1 dulu b
 ### Gelombang 1 — Endpoint Tier 1 (Wajib Penuh untuk Demo UAS)
 Kerjakan berurutan agar bisa langsung diintegrasikan per modul dengan Frontend:
 - [x] **Modul 1 — Autentikasi (`FR-01`)**: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /profile` *(password via `Bun.password`, opaque token SHA-256; lolos `bun test` — siap uji integrasi DB lokal)*.
-- [ ] **Modul 2 — Verifikasi Penjual (`FR-02`)**: `GET /seller/verification`, `POST /seller/verification` *(simpan dokumen di disk private `backend/storage/private/verifications/`!)*.
+- [x] **Modul 2 — Verifikasi Penjual (`FR-02`)**: `GET /seller/verification`, `POST /seller/verification` *(simpan dokumen di disk private `backend/storage/private/verifications/`!)*, & `GET /verifications/{id}/document` *(khusus pemilik & admin, lolos `bun test`)*.
 - [ ] **Modul 10a — Admin Verifikasi & Kurasi (`FR-02`, `FR-10`)**: `GET /admin/dashboard`, `GET /admin/verifications`, `PATCH /admin/verifications/{id}` *(sinkronkan `profil_penjual.status_verifikasi` dalam `db.transaction()`)*.
 - [ ] **Modul 3 — Produk Penjual (`FR-03`)**: `GET/POST/PUT /seller/products`, `PATCH /seller/products/{id}/deactivate`, plus kompresi gambar WebP/JPEG via `image-optimization.service.ts` (`sharp`) & `PATCH /admin/products/{id}/moderate`.
 - [ ] **Modul 4 — Katalog Publik (`FR-04`)**: `GET /categories`, `GET /products` (filter `q`, `id_kategori`, `kecamatan`, `min_harga`, `max_harga`, `sort`, paginasi), `GET /products/{id}`.

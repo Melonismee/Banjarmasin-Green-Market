@@ -23,12 +23,12 @@ INSERT INTO kategori_produk (nama_kategori, deskripsi) VALUES
 -- 2. PENGGUNA DUMMY (1 Admin, 3 Penjual, 2 Pembeli)
 -- -----------------------------------------------------------------------------
 INSERT INTO pengguna (nama, email, no_telepon, kecamatan, kata_sandi_hash, peran, status_akun) VALUES
-    ('Admin Pengelola BGM', 'admin@demo.bgm.id', '081100000001', 'Banjarmasin Tengah', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'aktif'),
-    ('Siti Aminah (Demo)', 'bahagia@demo.bgm.id', '081100000002', 'Banjarmasin Barat', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'penjual', 'aktif'),
-    ('Rahmat Hidayat (Demo)', 'sungaiandai@demo.bgm.id', '081100000003', 'Banjarmasin Utara', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'penjual', 'aktif'),
-    ('Norhayati (Demo)', 'basirih@demo.bgm.id', '081100000004', 'Banjarmasin Selatan', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'penjual', 'aktif'),
-    ('Budi Santoso (Demo)', 'pembeli1@demo.bgm.id', '081100000005', 'Banjarmasin Timur', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pembeli', 'aktif'),
-    ('Dewi Lestari (Demo)', 'pembeli2@demo.bgm.id', '081100000006', 'Banjarmasin Tengah', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pembeli', 'aktif');
+    ('Admin Pengelola BGM', 'admin@demo.bgm.id', '081100000001', 'Banjarmasin Tengah', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'aktif'),
+    ('Siti Aminah (Demo)', 'bahagia@demo.bgm.id', '081100000002', 'Banjarmasin Barat', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'penjual', 'aktif'),
+    ('Rahmat Hidayat (Demo)', 'sungaiandai@demo.bgm.id', '081100000003', 'Banjarmasin Utara', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'penjual', 'aktif'),
+    ('Norhayati (Demo)', 'basirih@demo.bgm.id', '081100000004', 'Banjarmasin Selatan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'penjual', 'aktif'),
+    ('Budi Santoso (Demo)', 'pembeli1@demo.bgm.id', '081100000005', 'Banjarmasin Timur', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pembeli', 'aktif'),
+    ('Dewi Lestari (Demo)', 'pembeli2@demo.bgm.id', '081100000006', 'Banjarmasin Tengah', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pembeli', 'aktif');
 
 -- -----------------------------------------------------------------------------
 -- 3. PROFIL PENJUAL (2 Terverifikasi, 1 Menunggu Verifikasi)

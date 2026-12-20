@@ -4,7 +4,8 @@
 -- Acuan       : docs/DATABASE.md & Makalah Analisis & Desain (14 Entitas, 22 Relasi)
 -- Penanggung  : Database Engineer (Nadya Ramadhani) & Backend (Achmad Reihan Alfaiz)
 -- Catatan     : Jalankan pada database kosong `banjarmasin_green_market`.
---               Untuk tabel `personal_access_tokens`, gunakan migrasi bawaan Laravel Sanctum.
+--               Termasuk tabel sistem `personal_access_tokens` untuk autentikasi
+--               opaque bearer token (SHA-256) pada backend Bun + Hono (CR-05).
 -- =============================================================================
 
 BEGIN;
@@ -69,6 +70,19 @@ CREATE TABLE verifikasi_penjual (
 );
 
 COMMENT ON TABLE verifikasi_penjual IS 'Riwayat pengajuan dan keputusan verifikasi identitas penjual — FR-02.';
+
+CREATE TABLE personal_access_tokens (
+    id_token         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_pengguna      BIGINT NOT NULL
+                     REFERENCES pengguna(id_pengguna) ON DELETE CASCADE,
+    nama_token       VARCHAR(100) NOT NULL DEFAULT 'web',
+    token_hash       CHAR(64) NOT NULL UNIQUE,
+    terakhir_dipakai TIMESTAMPTZ NULL,
+    kedaluwarsa_pada TIMESTAMPTZ NULL,
+    dibuat_pada      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+COMMENT ON TABLE personal_access_tokens IS 'Tabel sistem penyimpanan hash SHA-256 opaque bearer token untuk autentikasi API (pengganti Sanctum, CR-05).';
 
 -- -----------------------------------------------------------------------------
 -- 2. DOMAIN KATALOG PRODUK
@@ -293,6 +307,9 @@ COMMENT ON TABLE laporan_ketidaksesuaian IS 'Laporan ketidaksesuaian produk oleh
 -- -----------------------------------------------------------------------------
 -- 6. INDEKS PERFORMA (NFR-02: MUAT HALAMAN <= 3 DETIK PADA 4G)
 -- -----------------------------------------------------------------------------
+
+-- Autentikasi & Token
+CREATE INDEX idx_personal_access_tokens_pengguna ON personal_access_tokens (id_pengguna);
 
 -- Katalog & Produk
 CREATE INDEX idx_produk_katalog ON produk (status_tayang, id_kategori, kecamatan, harga);

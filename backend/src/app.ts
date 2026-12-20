@@ -10,10 +10,15 @@ import { AppError } from './lib/app-error';
 import { getMimeTypeFromPath, resolveSafePath } from './lib/storage';
 import { formatZodErrors } from './lib/validation';
 import { createAuthRoutes, type AuthRoutesDeps } from './routes/auth.routes';
+import {
+  createSellerVerificationRoutes,
+  type SellerVerificationRoutesDeps,
+} from './routes/seller-verification.routes';
 import type { AppEnv } from './types/hono';
 
 export interface AppDeps {
   auth?: AuthRoutesDeps;
+  sellerVerification?: SellerVerificationRoutesDeps;
 }
 
 export function createApp(deps: AppDeps = {}) {
@@ -99,6 +104,9 @@ export function createApp(deps: AppDeps = {}) {
 
   // Modul 1 — Autentikasi & Profil (FR-01)
   api.route('/', createAuthRoutes(deps.auth));
+
+  // Modul 2 — Verifikasi Penjual (FR-02)
+  api.route('/', createSellerVerificationRoutes(deps.sellerVerification));
 
   app.route('/api/v1', api);
 
