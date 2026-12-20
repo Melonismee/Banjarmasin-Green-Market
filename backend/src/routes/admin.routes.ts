@@ -36,11 +36,8 @@ export function createAdminRoutes(deps: AdminRoutesDeps = {}) {
 
   const router = new Hono<AppEnv>();
 
-  // Seluruh endpoint /admin/* hanya untuk role admin
-  router.use('/admin/*', authMw, requireRole('admin'));
-
   // GET /api/v1/admin/dashboard
-  router.get('/admin/dashboard', async (c) => {
+  router.get('/admin/dashboard', authMw, requireRole('admin'), async (c) => {
     const query = parseWithIndonesianErrors(adminDashboardQuerySchema, {
       periode: c.req.query('periode') || undefined,
       bulan: c.req.query('bulan') || undefined,
@@ -51,7 +48,7 @@ export function createAdminRoutes(deps: AdminRoutesDeps = {}) {
   });
 
   // GET /api/v1/admin/verifications
-  router.get('/admin/verifications', async (c) => {
+  router.get('/admin/verifications', authMw, requireRole('admin'), async (c) => {
     const query = parseWithIndonesianErrors(adminVerificationsQuerySchema, {
       status: c.req.query('status') || undefined,
       q: c.req.query('q') || undefined,
@@ -61,7 +58,7 @@ export function createAdminRoutes(deps: AdminRoutesDeps = {}) {
   });
 
   // PATCH /api/v1/admin/verifications/:id
-  router.patch('/admin/verifications/:id', async (c) => {
+  router.patch('/admin/verifications/:id', authMw, requireRole('admin'), async (c) => {
     const admin = c.get('user');
     if (!admin) throw new UnauthorizedError();
 
@@ -83,7 +80,7 @@ export function createAdminRoutes(deps: AdminRoutesDeps = {}) {
   });
 
   // GET /api/v1/admin/products
-  router.get('/admin/products', async (c) => {
+  router.get('/admin/products', authMw, requireRole('admin'), async (c) => {
     const query = parseWithIndonesianErrors(adminProductsQuerySchema, {
       status: c.req.query('status') || undefined,
       q: c.req.query('q') || undefined,
@@ -93,7 +90,7 @@ export function createAdminRoutes(deps: AdminRoutesDeps = {}) {
   });
 
   // PATCH /api/v1/admin/products/:id/moderate
-  router.patch('/admin/products/:id/moderate', async (c) => {
+  router.patch('/admin/products/:id/moderate', authMw, requireRole('admin'), async (c) => {
     const id = Number(c.req.param('id'));
     if (!Number.isInteger(id) || id <= 0) {
       throw new NotFoundError('Produk tidak ditemukan.');

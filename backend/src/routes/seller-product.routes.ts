@@ -54,12 +54,8 @@ export function createSellerProductRoutes(deps: SellerProductRoutesDeps = {}) {
 
   const router = new Hono<AppEnv>();
 
-  // Seluruh endpoint /seller/products* hanya untuk penjual terverifikasi
-  router.use('/seller/products', authMw, requireVerifiedSeller);
-  router.use('/seller/products/*', authMw, requireVerifiedSeller);
-
   // GET /api/v1/seller/products
-  router.get('/seller/products', async (c) => {
+  router.get('/seller/products', authMw, requireVerifiedSeller, async (c) => {
     const seller = c.get('user')?.profil_penjual;
     if (!seller) throw new UnauthorizedError();
 
@@ -75,7 +71,7 @@ export function createSellerProductRoutes(deps: SellerProductRoutesDeps = {}) {
   });
 
   // POST /api/v1/seller/products
-  router.post('/seller/products', async (c) => {
+  router.post('/seller/products', authMw, requireVerifiedSeller, async (c) => {
     const seller = c.get('user')?.profil_penjual;
     if (!seller) throw new UnauthorizedError();
 
@@ -99,7 +95,7 @@ export function createSellerProductRoutes(deps: SellerProductRoutesDeps = {}) {
   });
 
   // GET /api/v1/seller/products/:id
-  router.get('/seller/products/:id', async (c) => {
+  router.get('/seller/products/:id', authMw, requireVerifiedSeller, async (c) => {
     const seller = c.get('user')?.profil_penjual;
     if (!seller) throw new UnauthorizedError();
 
@@ -137,11 +133,11 @@ export function createSellerProductRoutes(deps: SellerProductRoutesDeps = {}) {
     return okResponse(c, updated, 'Perubahan produk berhasil disimpan dan diajukan.');
   };
 
-  router.put('/seller/products/:id', handleUpdate);
-  router.post('/seller/products/:id', handleUpdate);
+  router.put('/seller/products/:id', authMw, requireVerifiedSeller, handleUpdate);
+  router.post('/seller/products/:id', authMw, requireVerifiedSeller, handleUpdate);
 
   // PATCH /api/v1/seller/products/:id/deactivate (soft deactivation)
-  router.patch('/seller/products/:id/deactivate', async (c) => {
+  router.patch('/seller/products/:id/deactivate', authMw, requireVerifiedSeller, async (c) => {
     const seller = c.get('user')?.profil_penjual;
     if (!seller) throw new UnauthorizedError();
 

@@ -71,10 +71,10 @@ Kerjakan berurutan agar bisa langsung diintegrasikan per modul dengan Frontend:
 - [x] **Modul 8 — Ulasan (`FR-08`)**: `GET /products/{id}/reviews`, `POST /order-items/{id_item}/review` (validasi pesanan `selesai` & cegah duplikasi `409`) *(lolos `bun test`)*.
 
 ### Gelombang 2 — Endpoint Tier 2 (Pelengkap UAS)
-- [ ] **Modul 9 — Dashboard Penjual (`FR-09`)**: `GET /seller/dashboard`.
-- [ ] **Modul 11 — Notifikasi (`FR-11`)**: `GET /notifications`, `GET /notifications/unread-count`, `PATCH /notifications/{id}/read`, `PATCH /notifications/read-all` + pemicu di `notification.service.ts` (email Brevo pakai `MAIL_MODE=log` saat dev lokal).
-- [ ] **Modul 10b — Laporan Ketidaksesuaian (`FR-12`)**: `POST/GET /reports`, `GET /admin/reports`, `PATCH /admin/reports/{id}`.
-- [ ] **Modul 7 — Pembayaran Sandbox (`FR-07`)**: `POST/GET /orders/{id}/payments`, `POST /webhooks/payment` (verifikasi signature key).
+- [x] **Modul 9 — Dashboard Penjual (`FR-09`)**: `GET /seller/dashboard` *(lolos `bun test`)*.
+- [x] **Modul 11 — Notifikasi (`FR-11`)**: `GET /notifications`, `GET /notifications/unread-count`, `PATCH /notifications/{id}/read`, `PATCH /notifications/read-all` *(pemicu in-app otomatis aktif pada transaksi Verifikasi, Kurasi Produk, Chat, Pesanan, Laporan & Pembayaran; email Brevo opsional pakai `MAIL_MODE=log` saat dev lokal)*.
+- [x] **Modul 10b — Laporan Ketidaksesuaian (`FR-12`)**: `POST/GET /reports`, `GET /reports/{id}/evidence` *(disk privat `backend/storage/private/reports/`)*, `GET /admin/reports`, `PATCH /admin/reports/{id}` *(lolos `bun test`)*.
+- [x] **Modul 7 — Pembayaran Sandbox (`FR-07`)**: `POST/GET /orders/{id}/payments`, `POST /webhooks/payment` *(verifikasi signature key constant-time, retry setelah gagal/kedaluwarsa, lolos `bun test`)*.
 
 ---
 

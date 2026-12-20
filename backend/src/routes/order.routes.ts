@@ -43,16 +43,8 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
 
   const router = new Hono<AppEnv>();
 
-  // Buyer & Shared order routes
-  router.use('/orders', authMw);
-  router.use('/orders/*', authMw);
-
-  // Seller order routes
-  router.use('/seller/orders', authMw, requireVerifiedSeller);
-  router.use('/seller/orders/*', authMw, requireVerifiedSeller);
-
   // GET /api/v1/orders
-  router.get('/orders', async (c) => {
+  router.get('/orders', authMw, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -68,7 +60,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // POST /api/v1/orders
-  router.post('/orders', async (c) => {
+  router.post('/orders', authMw, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -79,7 +71,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // GET /api/v1/orders/:id
-  router.get('/orders/:id', async (c) => {
+  router.get('/orders/:id', authMw, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -93,7 +85,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // PATCH /api/v1/orders/:id/confirm-received
-  router.patch('/orders/:id/confirm-received', async (c) => {
+  router.patch('/orders/:id/confirm-received', authMw, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -111,7 +103,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // PATCH /api/v1/orders/:id/cancel
-  router.patch('/orders/:id/cancel', async (c) => {
+  router.patch('/orders/:id/cancel', authMw, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -127,7 +119,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // GET /api/v1/seller/orders
-  router.get('/seller/orders', async (c) => {
+  router.get('/seller/orders', authMw, requireVerifiedSeller, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -151,7 +143,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // PATCH /api/v1/seller/orders/:id/agree
-  router.patch('/seller/orders/:id/agree', async (c) => {
+  router.patch('/seller/orders/:id/agree', authMw, requireVerifiedSeller, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 
@@ -171,7 +163,7 @@ export function createOrderRoutes(deps: OrderRoutesDeps = {}) {
   });
 
   // PATCH /api/v1/seller/orders/:id/dispatch
-  router.patch('/seller/orders/:id/dispatch', async (c) => {
+  router.patch('/seller/orders/:id/dispatch', authMw, requireVerifiedSeller, async (c) => {
     const user = c.get('user');
     if (!user) throw new UnauthorizedError();
 

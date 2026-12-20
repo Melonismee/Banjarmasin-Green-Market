@@ -13,8 +13,18 @@ import { createAdminRoutes, type AdminRoutesDeps } from './routes/admin.routes';
 import { createAuthRoutes, type AuthRoutesDeps } from './routes/auth.routes';
 import { createCatalogRoutes, type CatalogRoutesDeps } from './routes/catalog.routes';
 import { createChatRoutes, type ChatRoutesDeps } from './routes/chat.routes';
+import {
+  createNotificationRoutes,
+  type NotificationRoutesDeps,
+} from './routes/notification.routes';
 import { createOrderRoutes, type OrderRoutesDeps } from './routes/order.routes';
+import { createPaymentRoutes, type PaymentRoutesDeps } from './routes/payment.routes';
+import { createReportRoutes, type ReportRoutesDeps } from './routes/report.routes';
 import { createReviewRoutes, type ReviewRoutesDeps } from './routes/review.routes';
+import {
+  createSellerDashboardRoutes,
+  type SellerDashboardRoutesDeps,
+} from './routes/seller-dashboard.routes';
 import {
   createSellerProductRoutes,
   type SellerProductRoutesDeps,
@@ -29,10 +39,14 @@ export interface AppDeps {
   auth?: AuthRoutesDeps;
   sellerVerification?: SellerVerificationRoutesDeps;
   sellerProduct?: SellerProductRoutesDeps;
+  sellerDashboard?: SellerDashboardRoutesDeps;
   catalog?: CatalogRoutesDeps;
   chat?: ChatRoutesDeps;
   order?: OrderRoutesDeps;
+  payment?: PaymentRoutesDeps;
   review?: ReviewRoutesDeps;
+  report?: ReportRoutesDeps;
+  notification?: NotificationRoutesDeps;
   admin?: AdminRoutesDeps;
 }
 
@@ -135,11 +149,23 @@ export function createApp(deps: AppDeps = {}) {
   // Modul 6 — Pemesanan & Transaksi (FR-06)
   api.route('/', createOrderRoutes(deps.order));
 
+  // Modul 7 — Pembayaran Sandbox & Webhook (FR-07)
+  api.route('/', createPaymentRoutes(deps.payment));
+
   // Modul 8 — Rating & Ulasan (FR-08)
   api.route('/', createReviewRoutes(deps.review));
 
+  // Modul 9 — Dashboard Penjual (FR-09)
+  api.route('/', createSellerDashboardRoutes(deps.sellerDashboard));
+
   // Modul 10a — Admin Verifikasi, Kurasi Produk & Dasbor (FR-02, FR-10)
   api.route('/', createAdminRoutes(deps.admin));
+
+  // Modul 10b — Laporan Ketidaksesuaian (FR-12)
+  api.route('/', createReportRoutes(deps.report));
+
+  // Modul 11 — Notifikasi (FR-11)
+  api.route('/', createNotificationRoutes(deps.notification));
 
   app.route('/api/v1', api);
 
