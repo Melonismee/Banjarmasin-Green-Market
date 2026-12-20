@@ -17,4 +17,4 @@ bun run typecheck             # Cek tipe TypeScript
 bun test                      # Jalankan unit test fondasi
 ```
 
-> **Status saat ini**: **Fondasi + Modul 1 (`FR-01`) + Modul 2 (`FR-02`) selesai** (`POST /auth/*`, `PUT /profile`, `GET/POST /seller/verification`, `GET /verifications/:id/document`; `database/schema.sql` sudah memuat `personal_access_tokens` & `seed_dummy.sql` kompatibel `Bun.password`; lolos `bun run typecheck` & `bun test` 17/17). Siap lanjut **Modul 10a (Admin Verifikasi & Dasbor)** atau **Modul 4 (Katalog Publik)**.
+> **Status saat ini**: **Fondasi + Modul 1 (`FR-01`) + Modul 2 (`FR-02`) + Modul 10a (`FR-02`/`FR-10` Admin Verifikasi, Kurasi Produk & Dasbor) selesai** (lolos `bun run typecheck` & `bun test` 20/20). Siap lanjut **Modul 3 (Kelola Produk Penjual `FR-03`)** & **Modul 4 (Katalog Publik `FR-04`)**.

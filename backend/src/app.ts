@@ -9,6 +9,7 @@ import { errorResponse, okResponse } from './lib/api-response';
 import { AppError } from './lib/app-error';
 import { getMimeTypeFromPath, resolveSafePath } from './lib/storage';
 import { formatZodErrors } from './lib/validation';
+import { createAdminRoutes, type AdminRoutesDeps } from './routes/admin.routes';
 import { createAuthRoutes, type AuthRoutesDeps } from './routes/auth.routes';
 import {
   createSellerVerificationRoutes,
@@ -19,6 +20,7 @@ import type { AppEnv } from './types/hono';
 export interface AppDeps {
   auth?: AuthRoutesDeps;
   sellerVerification?: SellerVerificationRoutesDeps;
+  admin?: AdminRoutesDeps;
 }
 
 export function createApp(deps: AppDeps = {}) {
@@ -107,6 +109,9 @@ export function createApp(deps: AppDeps = {}) {
 
   // Modul 2 — Verifikasi Penjual (FR-02)
   api.route('/', createSellerVerificationRoutes(deps.sellerVerification));
+
+  // Modul 10a — Admin Verifikasi, Kurasi Produk & Dasbor (FR-02, FR-10)
+  api.route('/', createAdminRoutes(deps.admin));
 
   app.route('/api/v1', api);
 
