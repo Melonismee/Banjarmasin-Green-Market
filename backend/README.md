@@ -17,4 +17,4 @@ bun run typecheck             # Cek tipe TypeScript
 bun test                      # Jalankan unit test fondasi
 ```
 
-> **Status saat ini**: **Fondasi Bun + TypeScript + Hono + Zod + Drizzle ORM (`postgres.js`) + `sharp` selesai** (`src/config`, `src/lib`, `src/db/schema` 15 tabel, 4 middleware Auth/RBAC, `/storage/products/*`, `/api/v1/health`, & `tests/foundation.test.ts` — 10/10 lulus). Siap lanjut **Gelombang 1 (Modul 1 — Autentikasi & Profil)**.
+> **Status saat ini**: **Fondasi + Modul 1 (Autentikasi & Profil `FR-01`) selesai** (`POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /profile`; lolos `bun run typecheck` & `bun test` 14/14). Siap lanjut **Modul 2 (Verifikasi Penjual `FR-02`)** & uji integrasi PostgreSQL lokal.

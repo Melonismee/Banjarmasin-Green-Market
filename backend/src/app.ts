@@ -9,9 +9,14 @@ import { errorResponse, okResponse } from './lib/api-response';
 import { AppError } from './lib/app-error';
 import { getMimeTypeFromPath, resolveSafePath } from './lib/storage';
 import { formatZodErrors } from './lib/validation';
+import { createAuthRoutes, type AuthRoutesDeps } from './routes/auth.routes';
 import type { AppEnv } from './types/hono';
 
-export function createApp() {
+export interface AppDeps {
+  auth?: AuthRoutesDeps;
+}
+
+export function createApp(deps: AppDeps = {}) {
   const app = new Hono<AppEnv>();
 
   const allowedOrigins = getAllowedOrigins();
@@ -91,6 +96,9 @@ export function createApp() {
       'Koneksi database PostgreSQL aktif.'
     );
   });
+
+  // Modul 1 — Autentikasi & Profil (FR-01)
+  api.route('/', createAuthRoutes(deps.auth));
 
   app.route('/api/v1', api);
 

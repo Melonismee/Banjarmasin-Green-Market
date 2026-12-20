@@ -92,7 +92,7 @@
         {
           "name": "Update Profil Saya",
           "request": {
-            "method": "PATCH",
+            "method": "PUT",
             "header": [
               { "key": "Accept", "value": "application/json" },
               { "key": "Content-Type", "value": "application/json" }
@@ -101,7 +101,7 @@
               "mode": "raw",
               "raw": "{\n  \"nama\": \"Budi Santoso (Demo)\",\n  \"no_telepon\": \"081100000005\",\n  \"kecamatan\": \"Banjarmasin Timur\"\n}"
             },
-            "url": "{{base_url}}/auth/profile"
+            "url": "{{base_url}}/profile"
           }
         },
         {

@@ -61,7 +61,7 @@ Kerjakan berdasarkan **Gelombang** agar sesuai prioritas demo UAS (Tier 1 dulu b
 
 ### Gelombang 1 — Endpoint Tier 1 (Wajib Penuh untuk Demo UAS)
 Kerjakan berurutan agar bisa langsung diintegrasikan per modul dengan Frontend:
-- [ ] **Modul 1 — Autentikasi (`FR-01`)**: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /profile` *(password via `Bun.password`, opaque token SHA-256)*.
+- [x] **Modul 1 — Autentikasi (`FR-01`)**: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /profile` *(password via `Bun.password`, opaque token SHA-256; lolos `bun test` — siap uji integrasi DB lokal)*.
 - [ ] **Modul 2 — Verifikasi Penjual (`FR-02`)**: `GET /seller/verification`, `POST /seller/verification` *(simpan dokumen di disk private `backend/storage/private/verifications/`!)*.
 - [ ] **Modul 10a — Admin Verifikasi & Kurasi (`FR-02`, `FR-10`)**: `GET /admin/dashboard`, `GET /admin/verifications`, `PATCH /admin/verifications/{id}` *(sinkronkan `profil_penjual.status_verifikasi` dalam `db.transaction()`)*.
 - [ ] **Modul 3 — Produk Penjual (`FR-03`)**: `GET/POST/PUT /seller/products`, `PATCH /seller/products/{id}/deactivate`, plus kompresi gambar WebP/JPEG via `image-optimization.service.ts` (`sharp`) & `PATCH /admin/products/{id}/moderate`.
