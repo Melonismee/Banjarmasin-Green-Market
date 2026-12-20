@@ -17,4 +17,4 @@ bun run typecheck             # Cek tipe TypeScript
 bun test                      # Jalankan unit test fondasi
 ```
 
-> **Status saat ini**: **Fondasi + Modul 1 (`FR-01`) + Modul 2 (`FR-02`) + Modul 3 (`FR-03`) + Modul 4 (`FR-04`) + Modul 10a (`FR-02`/`FR-10`) selesai** (lolos `bun run typecheck` & `bun test` 23/23). Siap lanjut **Modul 5 (Chat `FR-05`)**, **Modul 6 (Pesanan `FR-06`)**, & **Modul 8 (Ulasan `FR-08`)**.
+> **Status saat ini**: **Seluruh Gelombang 1 (Tier 1 Demo UAS) Selesai!** (Fondasi + Modul 1 `FR-01` + Modul 2 `FR-02` + Modul 3 `FR-03` + Modul 4 `FR-04` + Modul 5 `FR-05` + Modul 6 `FR-06` + Modul 8 `FR-08` + Modul 10a `FR-02`/`FR-10`; lolos `bun run typecheck` & `bun test` 25/25). Siap lanjut **Gelombang 2 (Tier 2: Modul 9, 11, 10b, 7)** & uji integrasi PostgreSQL 16 lokal.

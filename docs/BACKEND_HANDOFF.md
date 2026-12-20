@@ -66,9 +66,9 @@ Kerjakan berurutan agar bisa langsung diintegrasikan per modul dengan Frontend:
 - [x] **Modul 10a — Admin Verifikasi & Kurasi (`FR-02`, `FR-10`)**: `GET /admin/dashboard`, `GET /admin/verifications`, `PATCH /admin/verifications/{id}` *(sinkronkan `profil_penjual.status_verifikasi` dalam `db.transaction()` + notifikasi)*, `GET /admin/products`, & `PATCH /admin/products/{id}/moderate` *(lolos `bun test`)*.
 - [x] **Modul 3 — Produk Penjual (`FR-03`)**: `GET/POST/PUT /seller/products` *(dukung `POST` + `_method=PUT`)*, `PATCH /seller/products/{id}/deactivate`, plus kompresi gambar WebP via `image-optimization.service.ts` (`sharp`) & `PATCH /admin/products/{id}/moderate` *(lolos `bun test`)*.
 - [x] **Modul 4 — Katalog Publik (`FR-04`)**: `GET /categories`, `GET /products` (filter `q`, `id_kategori`, `kecamatan`, `min_harga`, `max_harga`, `id_penjual`, `sort`, paginasi), `GET /products/{id}` *(lolos `bun test`)*.
-- [ ] **Modul 5 — Chat (`FR-05`)**: `GET/POST /conversations`, `GET/POST /conversations/{id}/messages` (dukung `?after_id=`), `PATCH /conversations/{id}/read`.
-- [ ] **Modul 6 — Pesanan (`FR-06`)**: `POST /orders` (*lock harga satuan + lock stok atomik `FOR UPDATE` + validasi 1 penjual*), `GET /orders`, `GET /orders/{id}`, `GET /seller/orders`, `PATCH /seller/orders/{id}/agree` (titik temu + jadwal), `PATCH /seller/orders/{id}/dispatch`, `PATCH /orders/{id}/confirm-received`, `PATCH /orders/{id}/cancel` (kembalikan stok).
-- [ ] **Modul 8 — Ulasan (`FR-08`)**: `GET /products/{id}/reviews`, `POST /order-items/{id_item}/review` (validasi pesanan `selesai` & cegah duplikasi `409`).
+- [x] **Modul 5 — Chat (`FR-05`)**: `GET/POST /conversations`, `GET/POST /conversations/{id}/messages` (dukung `?after_id=`), `PATCH /conversations/{id}/read` *(lolos `bun test`)*.
+- [x] **Modul 6 — Pesanan (`FR-06`)**: `POST /orders` (*lock harga satuan + lock stok atomik `FOR UPDATE` + validasi 1 penjual*), `GET /orders`, `GET /orders/{id}`, `GET /seller/orders`, `PATCH /seller/orders/{id}/agree` (titik temu + jadwal), `PATCH /seller/orders/{id}/dispatch`, `PATCH /orders/{id}/confirm-received`, `PATCH /orders/{id}/cancel` (kembalikan stok) *(lolos `bun test`)*.
+- [x] **Modul 8 — Ulasan (`FR-08`)**: `GET /products/{id}/reviews`, `POST /order-items/{id_item}/review` (validasi pesanan `selesai` & cegah duplikasi `409`) *(lolos `bun test`)*.
 
 ### Gelombang 2 — Endpoint Tier 2 (Pelengkap UAS)
 - [ ] **Modul 9 — Dashboard Penjual (`FR-09`)**: `GET /seller/dashboard`.

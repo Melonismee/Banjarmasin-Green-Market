@@ -12,6 +12,9 @@ import { formatZodErrors } from './lib/validation';
 import { createAdminRoutes, type AdminRoutesDeps } from './routes/admin.routes';
 import { createAuthRoutes, type AuthRoutesDeps } from './routes/auth.routes';
 import { createCatalogRoutes, type CatalogRoutesDeps } from './routes/catalog.routes';
+import { createChatRoutes, type ChatRoutesDeps } from './routes/chat.routes';
+import { createOrderRoutes, type OrderRoutesDeps } from './routes/order.routes';
+import { createReviewRoutes, type ReviewRoutesDeps } from './routes/review.routes';
 import {
   createSellerProductRoutes,
   type SellerProductRoutesDeps,
@@ -27,6 +30,9 @@ export interface AppDeps {
   sellerVerification?: SellerVerificationRoutesDeps;
   sellerProduct?: SellerProductRoutesDeps;
   catalog?: CatalogRoutesDeps;
+  chat?: ChatRoutesDeps;
+  order?: OrderRoutesDeps;
+  review?: ReviewRoutesDeps;
   admin?: AdminRoutesDeps;
 }
 
@@ -122,6 +128,15 @@ export function createApp(deps: AppDeps = {}) {
 
   // Modul 4 — Katalog Publik (FR-04)
   api.route('/', createCatalogRoutes(deps.catalog));
+
+  // Modul 5 — Komunikasi / Chat Negosiasi (FR-05)
+  api.route('/', createChatRoutes(deps.chat));
+
+  // Modul 6 — Pemesanan & Transaksi (FR-06)
+  api.route('/', createOrderRoutes(deps.order));
+
+  // Modul 8 — Rating & Ulasan (FR-08)
+  api.route('/', createReviewRoutes(deps.review));
 
   // Modul 10a — Admin Verifikasi, Kurasi Produk & Dasbor (FR-02, FR-10)
   api.route('/', createAdminRoutes(deps.admin));
