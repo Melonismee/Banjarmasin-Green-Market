@@ -8,4 +8,13 @@ Folder ini merupakan wilayah kerja **Backend Developer (`Achmad Reihan Alfaiz`)*
 3. Seluruh endpoint, payload request, dan format JSON response wajib mengikuti [docs/API_CONTRACT.md](../docs/API_CONTRACT.md).
 4. Matriks RBAC, 5 *state machine*, dan aturan keamanan/PDP ada di [docs/RULES.md](../docs/RULES.md).
 
-> **Status saat ini**: Folder siap diinisialisasi dengan **Bun + TypeScript + Hono (`@hono/zod-openapi`) + Zod + Drizzle ORM (`postgres.js`) + PostgreSQL 16** (sesuai `CR-05` di [docs/CHANGE_LOG.md](../docs/CHANGE_LOG.md)).
+## Menjalankan di Lokal
+```bash
+Copy-Item .env.example .env   # Mac/Linux: cp .env.example .env
+bun install
+bun run dev                   # http://localhost:8000/api/v1/health
+bun run typecheck             # Cek tipe TypeScript
+bun test                      # Jalankan unit test fondasi
+```
+
+> **Status saat ini**: **Fondasi Bun + TypeScript + Hono + Zod + Drizzle ORM (`postgres.js`) + `sharp` selesai** (`src/config`, `src/lib`, `src/db/schema` 15 tabel, 4 middleware Auth/RBAC, `/storage/products/*`, `/api/v1/health`, & `tests/foundation.test.ts` — 10/10 lulus). Siap lanjut **Gelombang 1 (Modul 1 — Autentikasi & Profil)**.

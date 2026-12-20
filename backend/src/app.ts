@@ -1,0 +1,125 @@
+import { resolve } from 'node:path';
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { logger } from 'hono/logger';
+import { ZodError } from 'zod';
+import { env, getAllowedOrigins } from './config/env';
+import { checkDatabaseConnection } from './db/client';
+import { errorResponse, okResponse } from './lib/api-response';
+import { AppError } from './lib/app-error';
+import { getMimeTypeFromPath, resolveSafePath } from './lib/storage';
+import { formatZodErrors } from './lib/validation';
+import type { AppEnv } from './types/hono';
+
+export function createApp() {
+  const app = new Hono<AppEnv>();
+
+  const allowedOrigins = getAllowedOrigins();
+
+  app.use('*', logger());
+  app.use(
+    '/api/*',
+    cors({
+      origin: (origin) => {
+        if (!origin) return allowedOrigins[0] ?? '*';
+        const normalized = origin.replace(/\/$/, '');
+        return allowedOrigins.includes(normalized) ? origin : '';
+      },
+      allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowHeaders: ['Authorization', 'Content-Type', 'Accept'],
+      exposeHeaders: ['Content-Length'],
+      credentials: true,
+      maxAge: 600,
+    })
+  );
+
+  // Berkas publik (hanya folder products — dokumen verifikasi & bukti laporan tetap privat!)
+  app.get('/storage/products/:filename', async (c) => {
+    const filename = c.req.param('filename');
+    if (filename.includes('..') || filename.includes('/') || filename.includes('\\')) {
+      return errorResponse(c, 'Lokasi berkas tidak valid.', 400);
+    }
+
+    const baseDir = resolve(env.STORAGE_PUBLIC_DIR);
+    const filePath = resolveSafePath(baseDir, `products/${filename}`);
+    const file = Bun.file(filePath);
+
+    if (!(await file.exists())) {
+      return errorResponse(c, 'Berkas tidak ditemukan.', 404);
+    }
+
+    return new Response(file, {
+      status: 200,
+      headers: {
+        'Content-Type': getMimeTypeFromPath(filePath),
+        'Cache-Control': 'public, max-age=86400',
+      },
+    });
+  });
+
+  // Grup API v1
+  const api = new Hono<AppEnv>();
+
+  api.get('/health', (c) =>
+    okResponse(
+      c,
+      {
+        status: 'ok',
+        runtime: `bun ${Bun.version}`,
+        service: env.APP_NAME,
+        timezone: env.APP_TIMEZONE,
+        timestamp: new Date().toISOString(),
+      },
+      'Layanan Backend Banjarmasin Green Market berjalan normal.'
+    )
+  );
+
+  api.get('/health/db', async (c) => {
+    const dbStatus = await checkDatabaseConnection();
+    if (!dbStatus.ok) {
+      return errorResponse(
+        c,
+        'Backend berjalan, namun koneksi database PostgreSQL belum tersedia.',
+        503,
+        { database: [dbStatus.error ?? 'Koneksi database gagal.'] }
+      );
+    }
+
+    return okResponse(
+      c,
+      { status: 'ok', database: 'connected', latency_ms: dbStatus.latencyMs },
+      'Koneksi database PostgreSQL aktif.'
+    );
+  });
+
+  app.route('/api/v1', api);
+
+  app.notFound((c) => errorResponse(c, 'Endpoint atau halaman API tidak ditemukan.', 404));
+
+  app.onError((err, c) => {
+    if (err instanceof AppError) {
+      const status = err.status as 400 | 401 | 403 | 404 | 409 | 422 | 500 | 503;
+      return errorResponse(c, err.message, status, err.errors);
+    }
+
+    if (err instanceof ZodError) {
+      return errorResponse(
+        c,
+        'Data yang dikirim belum lengkap atau tidak valid.',
+        422,
+        formatZodErrors(err)
+      );
+    }
+
+    console.error('[Unhandled Error]', err);
+    return errorResponse(
+      c,
+      'Terjadi gangguan pada server. Silakan coba beberapa saat lagi.',
+      500
+    );
+  });
+
+  return app;
+}
+
+export const app = createApp();

@@ -52,12 +52,12 @@ Urutan ketergantungan Foreign Key (untuk pembuatan tabel/skema Drizzle agar tida
 Kerjakan berdasarkan **Gelombang** agar sesuai prioritas demo UAS (Tier 1 dulu baru Tier 2):
 
 ### Fondasi Bun + Hono (Hari 1–2)
-- [ ] Inisialisasi proyek **Bun + TypeScript** di `backend/` (`bun init`), pasang `hono`, `@hono/zod-openapi`, `zod`, `drizzle-orm`, `postgres`, `drizzle-kit`, dan `sharp`.
-- [ ] Konfigurasi `backend/.env` (`DATABASE_URL`, `PORT=8000`, `APP_TIMEZONE=Asia/Makassar`, `FRONTEND_URL=http://localhost:3000`) & validasi via `src/config/env.ts`.
-- [ ] Konfigurasi middleware `hono/cors` agar mengizinkan `http://localhost:3000` (dan URL staging), serta pasang Scalar / Swagger UI untuk OpenAPI 3.0.
-- [ ] Buat `src/lib/api-response.ts` (envelope `{ success, message, data, meta, errors }` sesuai [API_CONTRACT.md](./API_CONTRACT.md)) dan global error handler (`app.onError`).
-- [ ] Buat konstanta/tipe status (`src/lib/enums.ts`), utilitas token (`src/lib/token.ts`), dan 4 Middleware (`auth.middleware.ts`, `active-account.middleware.ts`, `role.middleware.ts`, `verified-seller.middleware.ts`).
-- [ ] Definisikan skema **Drizzle ORM** di `src/db/schema/*.ts` untuk 14 tabel domain + `personal_access_tokens` (gunakan nama kolom Bahasa Indonesia persis sesuai `DATABASE.md`!).
+- [x] Inisialisasi proyek **Bun + TypeScript** di `backend/`, pasang `hono`, `zod`, `drizzle-orm`, `postgres`, `drizzle-kit`, `sharp`, `@types/bun`, dan `typescript` *(OpenAPI `@hono/zod-openapi` dapat ditambahkan belakangan)*.
+- [x] Buat `backend/.env.example` (`DATABASE_URL`, `PORT=8000`, `APP_TIMEZONE=Asia/Makassar`, `FRONTEND_URL=http://localhost:3000`) & validasi via `src/config/env.ts` *(salin ke `backend/.env` lokal masing-masing)*.
+- [x] Konfigurasi middleware `hono/cors` agar mengizinkan `http://localhost:3000` (dan URL staging via `FRONTEND_URL`), route statis aman `/storage/products/*`, serta endpoint `/api/v1/health` & `/api/v1/health/db`. *(Opsional: pasang Scalar / Swagger UI untuk OpenAPI 3.0.)*
+- [x] Buat `src/lib/api-response.ts` (envelope `{ success, message, data, meta, errors }` sesuai [API_CONTRACT.md](./API_CONTRACT.md)), `src/lib/app-error.ts`, `src/lib/validation.ts` (error Zod Bahasa Indonesia), `src/lib/storage.ts`, dan global error handler (`app.onError` / `app.notFound`).
+- [x] Buat konstanta/tipe status (`src/lib/enums.ts`), utilitas token (`src/lib/token.ts`), dan 4 Middleware (`auth.middleware.ts`, `active-account.middleware.ts`, `role.middleware.ts`, `verified-seller.middleware.ts`).
+- [x] Definisikan skema **Drizzle ORM** di `src/db/schema/*.ts` untuk 14 tabel domain + `personal_access_tokens` (`src/db/client.ts` + `drizzle.config.ts`) & lolos `bun run typecheck` + `bun test` (10/10 pass).
 
 ### Gelombang 1 — Endpoint Tier 1 (Wajib Penuh untuk Demo UAS)
 Kerjakan berurutan agar bisa langsung diintegrasikan per modul dengan Frontend:
