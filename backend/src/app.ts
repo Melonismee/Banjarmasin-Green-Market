@@ -11,6 +11,11 @@ import { getMimeTypeFromPath, resolveSafePath } from './lib/storage';
 import { formatZodErrors } from './lib/validation';
 import { createAdminRoutes, type AdminRoutesDeps } from './routes/admin.routes';
 import { createAuthRoutes, type AuthRoutesDeps } from './routes/auth.routes';
+import { createCatalogRoutes, type CatalogRoutesDeps } from './routes/catalog.routes';
+import {
+  createSellerProductRoutes,
+  type SellerProductRoutesDeps,
+} from './routes/seller-product.routes';
 import {
   createSellerVerificationRoutes,
   type SellerVerificationRoutesDeps,
@@ -20,6 +25,8 @@ import type { AppEnv } from './types/hono';
 export interface AppDeps {
   auth?: AuthRoutesDeps;
   sellerVerification?: SellerVerificationRoutesDeps;
+  sellerProduct?: SellerProductRoutesDeps;
+  catalog?: CatalogRoutesDeps;
   admin?: AdminRoutesDeps;
 }
 
@@ -109,6 +116,12 @@ export function createApp(deps: AppDeps = {}) {
 
   // Modul 2 — Verifikasi Penjual (FR-02)
   api.route('/', createSellerVerificationRoutes(deps.sellerVerification));
+
+  // Modul 3 — Kelola Produk Penjual (FR-03)
+  api.route('/', createSellerProductRoutes(deps.sellerProduct));
+
+  // Modul 4 — Katalog Publik (FR-04)
+  api.route('/', createCatalogRoutes(deps.catalog));
 
   // Modul 10a — Admin Verifikasi, Kurasi Produk & Dasbor (FR-02, FR-10)
   api.route('/', createAdminRoutes(deps.admin));

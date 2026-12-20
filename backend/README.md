@@ -17,4 +17,4 @@ bun run typecheck             # Cek tipe TypeScript
 bun test                      # Jalankan unit test fondasi
 ```
 
-> **Status saat ini**: **Fondasi + Modul 1 (`FR-01`) + Modul 2 (`FR-02`) + Modul 10a (`FR-02`/`FR-10` Admin Verifikasi, Kurasi Produk & Dasbor) selesai** (lolos `bun run typecheck` & `bun test` 20/20). Siap lanjut **Modul 3 (Kelola Produk Penjual `FR-03`)** & **Modul 4 (Katalog Publik `FR-04`)**.
+> **Status saat ini**: **Fondasi + Modul 1 (`FR-01`) + Modul 2 (`FR-02`) + Modul 3 (`FR-03`) + Modul 4 (`FR-04`) + Modul 10a (`FR-02`/`FR-10`) selesai** (lolos `bun run typecheck` & `bun test` 23/23). Siap lanjut **Modul 5 (Chat `FR-05`)**, **Modul 6 (Pesanan `FR-06`)**, & **Modul 8 (Ulasan `FR-08`)**.
