@@ -14,25 +14,25 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 | Modul / Halaman | Rute Next.js | FR | Tier UAS | Figma Node | Status FE | Tersambung BE? |
 | --- | --- | --- | :---: | :---: | :---: | :---: |
-| Katalog Produk & Filter | `/` | FR-04 | Tier 1 | `1:2` | UI + Mock | Belum |
-| Detail Produk + Peta + Ulasan | `/produk/[id]` | FR-04, FR-08 | Tier 1 | `6:2` | UI + Mock | Belum |
-| Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | UI + Mock | Belum |
-| Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | UI + Mock | Belum |
+| Katalog Produk & Filter | `/` | FR-04 | Tier 1 | `1:2` | UI + Live API | Ya (API Live) |
+| Detail Produk + Peta + Ulasan | `/produk/[id]` | FR-04, FR-08 | Tier 1 | `6:2` | UI + Live API | Ya (API Live) |
+| Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | UI + Live API | Ya (API Live) |
+| Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | UI + Live API | Ya (API Live) |
 | Panduan Penggunaan | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
-| Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | UI + Mock | Belum |
-| Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | UI + Mock | Belum |
-| Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | UI + Mock | Belum |
-| Dasbor Admin | `/admin` | FR-10 | Tier 1 | `25:5298` | UI + Mock | Belum |
-| Verifikasi & Moderasi Admin | `/admin/moderasi` | FR-02, FR-10, FR-12 | Tier 1 | `25:5344`, `61:1208` | UI + Mock | Belum |
-| Chat Pembeli–Penjual | `/chat`, `/chat/[id]` | FR-05 | Tier 1 | `14:31`, `82:1610`, `82:1685` | UI + Mock | Belum |
-| Ajukan Pesanan (1 Penjual) | `/pesanan/ajukan` | FR-06 | Tier 1 | `25:4955`, `81:1675` | UI + Mock | Belum |
-| Pesanan Saya (Pembeli) | `/pesanan` | FR-06 | Tier 1 | `25:4977` | UI + Mock | Belum |
-| Detail Pesanan + Ulasan + Peta | `/pesanan/[id]` | FR-06, FR-07, FR-08 | Tier 1 | `25:4993`, `62:1309`, `62:1509` | UI + Mock | Belum |
-| Pesanan Masuk (Penjual) | `/penjual/pesanan` | FR-06 | Tier 1 | `25:5238`, `62:1726` | UI + Mock | Belum |
-| Dasbor Penjual | `/penjual/dasbor` | FR-09 | Tier 2 | `25:5066` | UI + Mock | Belum |
-| Notifikasi | `/notifikasi` | FR-11 | Tier 2 | `63:1312` | UI + Mock | Belum |
-| Laporan Saya & Form Lapor | `/laporan` + Modal | FR-12 | Tier 2 | `62:1509` | UI + Mock | Belum |
-| Panel Pembayaran Sandbox | Di `/pesanan/[id]` | FR-07 | Tier 2 | `62:1612` | UI + Mock | Belum |
+| Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | UI + Live API | Ya (API Live) |
+| Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | UI + Live API | Ya (API Live) |
+| Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | UI + Live API | Ya (API Live) |
+| Dasbor Admin | `/admin` | FR-10 | Tier 1 | `25:5298` | UI + Live API | Ya (API Live) |
+| Verifikasi & Moderasi Admin | `/admin/moderasi` | FR-02, FR-10, FR-12 | Tier 1 | `25:5344`, `61:1208` | UI + Live API | Ya (API Live) |
+| Chat Pembeli–Penjual | `/chat`, `/chat/[id]` | FR-05 | Tier 1 | `14:31`, `82:1610`, `82:1685` | UI + Live API | Ya (API Live) |
+| Ajukan Pesanan (1 Penjual) | `/pesanan/ajukan` | FR-06 | Tier 1 | `25:4955`, `81:1675` | UI + Live API | Ya (API Live) |
+| Pesanan Saya (Pembeli) | `/pesanan` | FR-06 | Tier 1 | `25:4977` | UI + Live API | Ya (API Live) |
+| Detail Pesanan + Ulasan + Peta | `/pesanan/[id]` | FR-06, FR-07, FR-08 | Tier 1 | `25:4993`, `62:1309`, `62:1509` | UI + Live API | Ya (API Live) |
+| Pesanan Masuk (Penjual) | `/penjual/pesanan` | FR-06 | Tier 1 | `25:5238`, `62:1726` | UI + Live API | Ya (API Live) |
+| Dasbor Penjual | `/penjual/dasbor` | FR-09 | Tier 2 | `25:5066` | UI + Live API | Ya (API Live) |
+| Notifikasi | `/notifikasi` | FR-11 | Tier 2 | `63:1312` | UI + Live API | Ya (API Live) |
+| Laporan Saya & Form Lapor | `/laporan` + Modal | FR-12 | Tier 2 | `62:1509` | UI + Live API | Ya (API Live) |
+| Panel Pembayaran Sandbox | Di `/pesanan/[id]` | FR-07 | Tier 2 | `62:1612` | UI + Live API | Sebagian (Webhook) |
 | Pola Responsif Seluler | Semua rute | NFR-06 | Tier 2 | `66:1506` | UI Selesai | N/A |
 
 ---

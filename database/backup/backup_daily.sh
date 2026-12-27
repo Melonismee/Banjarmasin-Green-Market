@@ -18,7 +18,7 @@ PGHOST="${PGHOST:-127.0.0.1}"
 PGPORT="${PGPORT:-5432}"
 
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/bgm}"
-MEDIA_DIR="${MEDIA_DIR:-/var/www/bgm/backend/storage/app}"
+MEDIA_DIR="${MEDIA_DIR:-/var/www/bgm/backend/storage}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"
 
 mkdir -p "${BACKUP_DIR}/db" "${BACKUP_DIR}/media"

@@ -218,8 +218,19 @@ INSERT INTO produk (
 -- 6. FOTO PRODUK (Minimal 1 Foto Utama per Produk)
 -- -----------------------------------------------------------------------------
 INSERT INTO foto_produk (id_produk, url_foto, foto_utama, urutan)
-SELECT id_produk, '/images/placeholder-product.webp', TRUE, 1
-FROM produk;
+SELECT
+    p.id_produk,
+    CASE k.nama_kategori
+        WHEN 'Kompos' THEN '/images/products/kompos-matang.jpg'
+        WHEN 'Pupuk Cair' THEN '/images/products/pupuk-cair.jpg'
+        WHEN 'Pakan Maggot' THEN '/images/products/pakan-maggot.jpg'
+        WHEN 'Media Tanam' THEN '/images/products/media-tanam.jpg'
+        ELSE '/images/placeholder-product.svg'
+    END,
+    TRUE,
+    1
+FROM produk p
+JOIN kategori_produk k ON p.id_kategori = k.id_kategori;
 
 -- -----------------------------------------------------------------------------
 -- 7. PERCAKAPAN & PESAN (Chat Terkait Produk & Chat Umum)

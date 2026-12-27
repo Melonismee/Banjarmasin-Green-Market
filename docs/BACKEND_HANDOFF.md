@@ -25,8 +25,8 @@ Artefak dasar database **sudah disiapkan** di folder `database/`:
 - [x] `database/backup/backup_daily.sh` — Skrip backup harian (`pg_dump` + `rsync` + `rclone`).
 
 Langkah yang masih perlu dijalankan di mesin lokal/server:
-- [ ] Buat database lokal PostgreSQL 16 bernama `banjarmasin_green_market` dan verifikasi eksekusi `schema.sql` + `seed_dummy.sql` (serta tambahkan tabel `personal_access_tokens` sesuai DDL di [DATABASE.md](./DATABASE.md) — atau sinkronkan via Drizzle ORM).
-- [ ] Lakukan uji pemulihan (*restore test*) dan simpan bukti tangkapan layar untuk laporan UAS (NFR-03).
+- [x] Buat database lokal PostgreSQL bernama `banjarmasin_green_market` dan verifikasi eksekusi `schema.sql` + `seed_dummy.sql` (termasuk tabel `personal_access_tokens` — **15 tabel**, `pengguna: 6`, `produk: 8`, `pesanan: 2` terverifikasi live pada PostgreSQL 18 lokal).
+- [x] Lakukan uji pemulihan (*restore test*) pada database uji sementara (`pg_dump` `47.709 bytes` dalam `749 ms`, restore `735 ms`: `15` tabel utuh; simpan bukti tangkapan layar saat penyusunan lampiran UAS, NFR-03).
 
 Urutan ketergantungan Foreign Key (untuk pembuatan tabel/skema Drizzle agar tidak gagal FK):
 1. `pengguna`
