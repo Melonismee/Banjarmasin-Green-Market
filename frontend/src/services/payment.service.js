@@ -96,11 +96,23 @@ export const paymentService = {
   },
 
   /**
-   * Simulasi callback webhook Payment Gateway khusus mode demo/mock (FR-07).
+   * Simulasi callback webhook Payment Gateway untuk mode mock maupun sandbox lokal (FR-07).
    */
-  async simulateSandboxCallback(paymentId, { status_pembayaran }) {
+  async simulateSandboxCallback(paymentId, { status_pembayaran, id_transaksi_gateway = null }) {
     if (!isMockApiEnabled()) {
-      throw new ApiError('Simulasi callback langsung hanya aktif pada mode mock.', { status: 400 });
+      if (!id_transaksi_gateway) {
+        throw new ApiError('ID transaksi gateway diperlukan untuk simulasi webhook sandbox.', { status: 422 });
+      }
+      return apiRequest('/webhooks/payment', {
+        method: 'POST',
+        skipAuth: true,
+        headers: { 'X-Signature-Key': 'demo-sandbox-signature' },
+        body: {
+          id_transaksi_gateway,
+          status_pembayaran,
+          signature_key: 'demo-sandbox-signature',
+        },
+      });
     }
 
     await mockDelay(220);

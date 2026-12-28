@@ -179,10 +179,10 @@ export default function LoginForm() {
         </Button>
       </form>
 
-      {isMockApiEnabled() && (
+      {(isMockApiEnabled() || process.env.NODE_ENV !== 'production') && (
         <div className="space-y-2.5 border-t border-border-default pt-4">
           <p className="text-xs font-medium text-ink-secondary">
-            Akun uji cepat (mode data dummy demo UAS)
+            Akun uji cepat (data dummy demo UAS)
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {DEMO_ACCOUNTS.map((acc) => (

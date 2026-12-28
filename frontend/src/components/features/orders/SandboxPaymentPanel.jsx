@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { CheckCircle2, CreditCard, RefreshCw, ShieldCheck } from 'lucide-react';
-import { isMockApiEnabled } from '@/lib/api-client';
 import { METODE_PEMBAYARAN_OPTIONS, paymentService } from '@/services/payment.service';
 import { STATUS_PEMBAYARAN_META, getStatusMeta } from '@/lib/constants';
 import { formatRupiah, formatTanggalWITA } from '@/lib/format';
@@ -62,6 +61,7 @@ export default function SandboxPaymentPanel({ order, isBuyer, onUpdated }) {
     try {
       const res = await paymentService.simulateSandboxCallback(pendingPayment.id_pembayaran, {
         status_pembayaran: status,
+        id_transaksi_gateway: pendingPayment.id_transaksi_gateway,
       });
       setInfoMsg(res.message);
       await onUpdated?.();
@@ -125,10 +125,10 @@ export default function SandboxPaymentPanel({ order, isBuyer, onUpdated }) {
             </p>
           </div>
 
-          {isBuyer && isMockApiEnabled() && (
+          {isBuyer && (
             <div className="space-y-2 border-t border-status-warning-border/60 pt-3">
               <p className="text-xs font-medium text-ink-primary">
-                Simulasi callback Payment Gateway (khusus mode demo):
+                Simulasi callback Payment Gateway (mode sandbox demo):
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button
