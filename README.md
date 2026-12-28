@@ -99,8 +99,9 @@ c:\MPTI\
 
 ## Baseline Proyek (Acuan UTS → UAS)
 
-- **Durasi Baseline**: 6 bulan / 130 hari kerja (Jalur Kritis CPM: 100 hari kerja, cadangan jadwal 30 hari kerja).
-- **Anggaran Baseline (RAB)**: `Rp200.035.000` (termasuk *contingency* 10% `Rp18.185.000`).
-- **Sponsor & Pembina**: Dinas Lingkungan Hidup (DLH) Kota Banjarmasin & Dinas Koperasi dan UMKM Kota Banjarmasin.
-- **Cakupan Produk Awal**: Produk olahan limbah organik (kompos, pupuk cair/padat, pakan maggot) di wilayah **Kota Banjarmasin**.
-- **Aturan Kelanjutan UAS**: Segala perubahan scope, fitur, teknologi, atau jadwal dibanding baseline UTS wajib dicatat dalam [docs/CHANGE_LOG.md](./docs/CHANGE_LOG.md) tanpa menghapus baseline awal.
+- **Durasi Baseline:** 6 bulan atau maksimal 130 hari kerja, dengan jalur kritis CPM selama 100 hari kerja dan cadangan jadwal 30 hari kerja.
+- **Anggaran Baseline (RAB):** `Rp199.705.000` (termasuk *contingency* 10% sebesar `Rp18.155.000`).
+- **Calon Sponsor dan Pembina:** Dinas Lingkungan Hidup (DLH) Kota Banjarmasin.
+- **Pembina Usaha:** Dinas Koperasi dan UMKM Kota Banjarmasin.
+- **Cakupan Produk Awal:** Produk olahan sampah organik berupa kompos, pupuk organik cair dan padat, serta maggot sebagai pakan ternak di wilayah Kota Banjarmasin.
+- **Pengendalian Perubahan:** Setiap perubahan ruang lingkup, fitur, teknologi, jadwal, dan biaya terhadap baseline UTS didokumentasikan dalam [docs/CHANGE_LOG.md](docs/CHANGE_LOG.md) dengan tetap mempertahankan baseline awal sebagai acuan evaluasi proyek.
