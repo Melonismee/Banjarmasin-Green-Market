@@ -11,7 +11,7 @@ import { notificationService } from '@/services/notification.service';
 function getNavItems(user) {
   if (!user) {
     return [
-      { href: '/', label: 'Katalog' },
+      { href: '/katalog', label: 'Katalog' },
       { href: '/penjual/verifikasi', label: 'Daftar sebagai penjual' },
       { href: '/panduan', label: 'Panduan' },
     ];
@@ -39,7 +39,7 @@ function getNavItems(user) {
   }
 
   return [
-    { href: '/', label: 'Katalog' },
+    { href: '/katalog', label: 'Katalog' },
     { href: '/pesanan', label: 'Pesanan Saya' },
     { href: '/chat', label: 'Chat' },
     { href: '/notifikasi', label: 'Notifikasi' },
@@ -124,7 +124,7 @@ export default function Navbar({ unreadCount = 0 }) {
             );
           })}
 
-          <div className="ml-2 flex items-center gap-2 border-l border-border-default pl-3">
+          <div data-tour="nav-account-desktop" className="ml-2 flex items-center gap-2 border-l border-border-default pl-3">
             {!isAuthenticated ? (
               <Link
                 href="/masuk"
@@ -162,6 +162,7 @@ export default function Navbar({ unreadCount = 0 }) {
 
         <button
           type="button"
+          data-tour="nav-menu-mobile"
           onClick={() => setDrawerOpen(true)}
           aria-label="Buka menu navigasi"
           aria-expanded={drawerOpen}

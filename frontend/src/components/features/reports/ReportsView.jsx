@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Flag, ImagePlus, Plus, Trash2 } from 'lucide-react';
+import { Compass, Flag, ImagePlus, Plus, Trash2 } from 'lucide-react';
 import { reportService } from '@/services/report.service';
 import { catalogService } from '@/services/catalog.service';
 import { useAuth } from '@/components/providers/AppProviders';
 import { JENIS_MASALAH_LAPORAN, STATUS_LAPORAN_META, getStatusMeta } from '@/lib/constants';
 import { formatTanggalWITA } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { REPORTS_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -30,8 +32,19 @@ export default function ReportsView() {
 
   const produkParam = searchParams.get('produk') || '';
   const pesananParam = searchParams.get('pesanan') || '';
+  const tourParam = searchParams.get('tour');
 
   const [modalOpen, setModalOpen] = useState(Boolean(produkParam));
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace('/laporan', { scroll: false });
+  };
   const [selectedProdukId, setSelectedProdukId] = useState(produkParam);
   const [selectedPesananId, setSelectedPesananId] = useState(pesananParam);
   const [jenisMasalah, setJenisMasalah] = useState(JENIS_MASALAH_LAPORAN[0].value);
@@ -178,19 +191,32 @@ export default function ReportsView() {
             Laporkan produk atau pesanan yang tidak sesuai deskripsi, foto, atau mutu agar segera ditindaklanjuti admin.
           </p>
         </div>
-        <Button
-          variant="primary"
-          onClick={() => {
-            resetForm();
-            setModalOpen(true);
-          }}
-        >
-          <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>Buat Laporan Baru</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan interaktif</span>
+          </button>
+          <Button
+            variant="primary"
+            data-tour="report-create-btn"
+            onClick={() => {
+              resetForm();
+              setModalOpen(true);
+            }}
+          >
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Buat Laporan Baru</span>
+          </Button>
+        </div>
       </div>
 
       {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
+
+      <div data-tour="report-list">
 
       {reportsQuery.isLoading ? (
         <div className="space-y-3">
@@ -256,6 +282,7 @@ export default function ReportsView() {
       )}
 
       {/* Modal Form Lapor Ketidaksesuaian (Wireframe 62:1509) */}
+      </div>
       <Modal
         open={modalOpen}
         onClose={handleCloseModal}
@@ -360,6 +387,14 @@ export default function ReportsView() {
           </div>
         </form>
       </Modal>
+
+      <SpotlightTour
+        tourKey="laporan_ketidaksesuaian"
+        steps={REPORTS_TOUR_STEPS}
+        open={tourOpen}
+        ready={!reportsQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

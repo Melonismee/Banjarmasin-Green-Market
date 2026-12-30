@@ -1,9 +1,5 @@
 'use client';
 
-<<<<<<< HEAD
-import { useState } from 'react';
-import { CheckCircle2, CreditCard, RefreshCw, ShieldCheck } from 'lucide-react';
-=======
 import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
@@ -13,7 +9,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { isMockApiEnabled } from '@/lib/api-client';
->>>>>>> 00c2684 (feat(be,fe): integrate Midtrans Snap sandbox with status sync and SHA-512 webhook verification (CR-06))
 import { METODE_PEMBAYARAN_OPTIONS, paymentService } from '@/services/payment.service';
 import { STATUS_PEMBAYARAN_META, getStatusMeta } from '@/lib/constants';
 import { formatRupiah, formatTanggalWITA } from '@/lib/format';

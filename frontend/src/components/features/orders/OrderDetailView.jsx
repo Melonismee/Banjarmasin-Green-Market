@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   CalendarClock,
   ChevronRight,
+  Compass,
   Flag,
   MapPin,
   MessageCircle,
@@ -26,6 +28,8 @@ import { LeafletMapView } from '@/components/map';
 import OrderStepper from '@/components/features/orders/OrderStepper';
 import ReviewModal from '@/components/features/orders/ReviewModal';
 import SandboxPaymentPanel from '@/components/features/orders/SandboxPaymentPanel';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { ORDER_DETAIL_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -37,14 +41,27 @@ function getMetodeLabel(val) {
 }
 
 export default function OrderDetailView({ orderId }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const { user } = useAuth();
+  const tourParam = searchParams.get('tour');
 
   const [confirmReceiveOpen, setConfirmReceiveOpen] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
   const [reviewItem, setReviewItem] = useState(null);
   const [actionLoading, setActionLoading] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace(`/pesanan/${orderId}`, { scroll: false });
+  };
 
   const orderQuery = useQuery({
     queryKey: ['order-detail', orderId],
@@ -167,6 +184,14 @@ export default function OrderDetailView({ orderId }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan halaman</span>
+          </button>
           {isBuyer && order.penjual?.id_penjual && (
             <Link
               href={`/chat?penjual=${order.penjual.id_penjual}${firstProductId ? `&produk=${firstProductId}` : ''}`}
@@ -205,17 +230,19 @@ export default function OrderDetailView({ orderId }) {
       {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
 
       {/* Stepper 4 Tahap Transaksi (Wireframe 25:4993) */}
-      <OrderStepper
-        status={order.status_pesanan}
-        createdAt={order.dibuat_pada}
-        updatedAt={order.diperbarui_pada}
-      />
+      <div data-tour="order-stepper">
+        <OrderStepper
+          status={order.status_pesanan}
+          createdAt={order.dibuat_pada}
+          updatedAt={order.diperbarui_pada}
+        />
+      </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.35fr_0.85fr]">
         {/* Kolom Kiri: Daftar Item & Ulasan + Titik Temu & Peta */}
         <div className="space-y-6">
           {/* Daftar Produk Dipesan */}
-          <Card id="ulasan" padding="lg" className="space-y-4">
+          <Card id="ulasan" data-tour="order-items" padding="lg" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-ink-primary">Daftar produk dipesan</h2>
               <span className="text-xs text-ink-secondary">Harga satuan terkunci saat pengajuan</span>
@@ -265,7 +292,7 @@ export default function OrderDetailView({ orderId }) {
           </Card>
 
           {/* Panel Titik Temu, Jadwal & Peta Leaflet (Wireframe 25:4993) */}
-          <Card padding="lg" className="space-y-4">
+          <Card data-tour="order-pickup-map" padding="lg" className="space-y-4">
             <h2 className="text-base font-semibold text-ink-primary">Titik temu dan jadwal pengambilan</h2>
 
             {order.status_pesanan === 'diajukan' ? (
@@ -383,16 +410,18 @@ export default function OrderDetailView({ orderId }) {
             </div>
           </Card>
 
-          <SandboxPaymentPanel
-            order={order}
-            isBuyer={isBuyer}
-            onUpdated={async () => {
-              await Promise.all([
-                invalidateOrderQueries(),
-                queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] }),
-              ]);
-            }}
-          />
+          <div data-tour="order-payment-panel">
+            <SandboxPaymentPanel
+              order={order}
+              isBuyer={isBuyer}
+              onUpdated={async () => {
+                await Promise.all([
+                  invalidateOrderQueries(),
+                  queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] }),
+                ]);
+              }}
+            />
+          </div>
 
           <Card padding="md" subtle className="space-y-1.5 text-xs text-ink-secondary">
             <p className="font-semibold text-ink-primary">Kontak pihak terkait</p>
@@ -440,6 +469,14 @@ export default function OrderDetailView({ orderId }) {
           setFeedback({ tone: 'success', text: msg });
           await invalidateOrderQueries();
         }}
+      />
+
+      <SpotlightTour
+        tourKey="detail_pesanan_pembayaran"
+        steps={ORDER_DETAIL_TOUR_STEPS}
+        open={tourOpen}
+        ready={!orderQuery.isLoading}
+        onClose={handleCloseTour}
       />
     </div>
   );

@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
   ClipboardList,
+  Compass,
   Package,
   Plus,
   ShieldAlert,
@@ -15,6 +17,8 @@ import { sellerService } from '@/services/seller.service';
 import { useAuth } from '@/components/providers/AppProviders';
 import { STATUS_PESANAN_META, STATUS_TAYANG_META, getStatusMeta } from '@/lib/constants';
 import { formatAngka, formatRupiah, formatTanggalWITA } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { SELLER_DASHBOARD_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import { EmptyState, Skeleton } from '@/components/ui/Feedback';
@@ -36,8 +40,21 @@ const BULAN_OPTIONS = [
 ];
 
 export default function SellerDashboardView() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { user } = useAuth();
   const [bulan, setBulan] = useState('');
+  const tourParam = searchParams.get('tour');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace('/penjual/dasbor', { scroll: false });
+  };
 
   const sellerProfile = user?.profil_penjual;
   const isVerifiedSeller = sellerProfile?.status_verifikasi === 'terverifikasi';
@@ -94,6 +111,15 @@ export default function SellerDashboardView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan</span>
+          </button>
+
           <label htmlFor="rekap-bulan" className="sr-only">
             Filter bulan rekap penjualan
           </label>
@@ -112,6 +138,7 @@ export default function SellerDashboardView() {
 
           <Link
             href="/penjual/produk/tambah"
+            data-tour="seller-add-product"
             className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-hover"
           >
             <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -128,7 +155,7 @@ export default function SellerDashboardView() {
           <Skeleton className="h-28 w-full rounded-xl" />
         </div>
       ) : (
-        <section aria-label="Rekap penjualan" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <section aria-label="Rekap penjualan" data-tour="seller-rekap" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Card padding="md" className="space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-xs font-medium text-ink-secondary">
               <span>Total penjualan selesai</span>
@@ -167,7 +194,7 @@ export default function SellerDashboardView() {
       )}
 
       {/* Bagian 1: Pesanan Perlu Direspons */}
-      <section className="space-y-3">
+      <section data-tour="seller-pending-orders" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold text-ink-primary">Pesanan perlu direspons</h2>
@@ -279,7 +306,7 @@ export default function SellerDashboardView() {
       </section>
 
       {/* Bagian 2: Persediaan Produk */}
-      <section className="space-y-3">
+      <section data-tour="seller-inventory" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold text-ink-primary">Persediaan produk</h2>
@@ -400,6 +427,15 @@ export default function SellerDashboardView() {
           </>
         )}
       </section>
+      {/* Tur Highlight Interaktif untuk Penjual (otomatis 1x + bisa diputar ulang) */}
+      <SpotlightTour
+        tourKey="penjual_dasbor"
+        steps={SELLER_DASHBOARD_TOUR_STEPS}
+        open={tourOpen}
+        autoStartFirstTime
+        ready={!dashboardQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

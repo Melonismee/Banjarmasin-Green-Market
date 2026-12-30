@@ -52,7 +52,7 @@ export function getDefaultHomeForUser(user) {
   if (user.peran === 'penjual' && user.profil_penjual?.status_verifikasi === 'terverifikasi') {
     return '/penjual/dasbor';
   }
-  return '/';
+  return '/katalog';
 }
 
 export function resolvePostAuthRedirect(redirectTo, user) {

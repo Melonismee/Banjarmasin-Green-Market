@@ -70,7 +70,7 @@ export default function ProductDetailView({ productId }) {
           description={productQuery.error?.message || 'Produk mungkin sudah dinonaktifkan oleh penjual atau belum tayang.'}
           action={
             <Link
-              href="/"
+              href="/katalog"
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-primary-hover"
             >
               Kembali ke katalog
@@ -133,11 +133,11 @@ export default function ProductDetailView({ productId }) {
     <div className="space-y-8">
       {/* Breadcrumb (Wireframe 6:2) */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-secondary">
-        <Link href="/" className="hover:text-brand-ink hover:underline">
+        <Link href="/katalog" className="hover:text-brand-ink hover:underline">
           Katalog
         </Link>
         <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-        <Link href={`/?id_kategori=${product.id_kategori}`} className="hover:text-brand-ink hover:underline">
+        <Link href={`/katalog?id_kategori=${product.id_kategori}`} className="hover:text-brand-ink hover:underline">
           {product.kategori?.nama_kategori || 'Produk organik'}
         </Link>
         <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />

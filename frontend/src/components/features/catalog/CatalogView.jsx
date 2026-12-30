@@ -1,13 +1,15 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { Search, SlidersHorizontal, Sprout, X, PackageSearch } from 'lucide-react';
+import { Compass, Search, SlidersHorizontal, Sprout, X, PackageSearch } from 'lucide-react';
 import { catalogService } from '@/services/catalog.service';
 import ProductCard from '@/components/features/catalog/ProductCard';
 import CatalogFilterPanel from '@/components/features/catalog/CatalogFilterPanel';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { CATALOG_BUYER_TOUR_STEPS } from '@/lib/tour-steps';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Modal from '@/components/ui/Modal';
@@ -46,6 +48,12 @@ export default function CatalogView() {
     max_harga: applied.max_harga,
   });
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const tourParam = searchParams.get('tour');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
 
   const categoriesQuery = useQuery({
     queryKey: ['categories'],
@@ -69,7 +77,14 @@ export default function CatalogView() {
       }
     });
     const qs = params.toString();
-    router.push(qs ? `/?${qs}` : '/', { scroll: false });
+    router.push(qs ? `/katalog?${qs}` : '/katalog', { scroll: false });
+  };
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) {
+      pushQuery(applied);
+    }
   };
 
   const handleSearchSubmit = (e) => {
@@ -90,7 +105,7 @@ export default function CatalogView() {
     setSearchInput('');
     setDraftFilters({ id_kategori: '', kecamatan: '', min_harga: '', max_harga: '' });
     setMobileFilterOpen(false);
-    router.push('/', { scroll: false });
+    router.push('/katalog', { scroll: false });
   };
 
   const handleSortChange = (nextSort) => {
@@ -119,16 +134,27 @@ export default function CatalogView() {
               Kompos, pupuk organik cair, pakan maggot, dan media tanam dari bank sampah serta UMKM terverifikasi di Kota Banjarmasin.
             </p>
           </div>
-          <Link
-            href="/penjual/verifikasi"
-            className="inline-flex items-center gap-1.5 self-start text-sm font-medium text-brand-ink hover:underline sm:self-auto"
-          >
-            <Sprout className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            <span>Daftar sebagai mitra penjual</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setTourOpen(true)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+            >
+              <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+              <span>Panduan interaktif</span>
+            </button>
+            <Link
+              href="/penjual/verifikasi"
+              data-tour="katalog-seller-cta"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-ink hover:underline"
+            >
+              <Sprout className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Daftar sebagai mitra penjual</span>
+            </Link>
+          </div>
         </div>
 
-        <search>
+        <search data-tour="katalog-search">
           <form onSubmit={handleSearchSubmit} className="flex flex-col gap-2.5 sm:flex-row">
             <div className="relative flex-1">
               <label htmlFor="katalog-search" className="sr-only">
@@ -156,6 +182,7 @@ export default function CatalogView() {
               <Button
                 type="button"
                 variant="secondary"
+                data-tour="katalog-filter-mobile"
                 onClick={() => {
                   setDraftFilters({
                     id_kategori: applied.id_kategori,
@@ -181,7 +208,7 @@ export default function CatalogView() {
       {/* Layout 2 kolom sesuai Wireframe 1:2: Filter kiri 248px + Grid hasil kanan */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[252px_minmax(0,1fr)]">
         <aside aria-label="Filter katalog produk" className="hidden lg:block">
-          <Card padding="md" className="sticky top-24">
+          <Card padding="md" className="sticky top-24" data-tour="katalog-filter-desktop">
             <CatalogFilterPanel
               categories={categories}
               draft={draftFilters}
@@ -309,7 +336,7 @@ export default function CatalogView() {
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div data-tour="katalog-grid" className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard key={product.id_produk} product={product} />
                 ))}
@@ -341,6 +368,15 @@ export default function CatalogView() {
           hasActiveFilters={hasActiveFilters}
         />
       </Modal>
+      {/* Tur Highlight Interaktif untuk Pengunjung & Pembeli (1x otomatis + bisa diputar ulang) */}
+      <SpotlightTour
+        tourKey="katalog_pembeli"
+        steps={CATALOG_BUYER_TOUR_STEPS}
+        open={tourOpen}
+        autoStartFirstTime
+        ready={!productsQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

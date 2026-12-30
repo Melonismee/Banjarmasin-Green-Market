@@ -63,11 +63,12 @@ frontend/
 │   │   │
 │   │   ├── (public)/                     # Dapat diakses Guest & Login
 │   │   │   ├── layout.jsx                # Layout Navbar kontekstual + Footer
-│   │   │   ├── page.jsx                  # [WF 2.21] Katalog Produk (Landing utama)
+│   │   │   ├── page.jsx                  # [CR-07] Landing Page pengenalan, 4 kategori, alur cara kerja & cuplikan produk
+│   │   │   ├── katalog/page.jsx          # [WF 2.21] Katalog Produk, Filter 5 Kecamatan & Tur Highlight Pembeli
 │   │   │   ├── produk/
 │   │   │   │   └── [id]/page.jsx         # [WF 2.22] Detail Produk + Peta + Ulasan
 │   │   │   └── panduan/
-│   │   │       └── page.jsx              # [WF 2.36] Panduan Penggunaan & Onboarding
+│   │   │       └── page.jsx              # [WF 2.36] Panduan Penggunaan & Pemicu Tur Highlight 4 Topik
 │   │   │
 │   │   ├── (auth)/                       # Khusus Guest (redirect jika sudah login)
 │   │   │   ├── layout.jsx                # Layout terpusat (Centered Auth Card)
@@ -105,10 +106,11 @@ frontend/
 │   │           └── moderasi/page.jsx     # [WF 2.34] Verifikasi & Moderasi (Tab: Penjual, Produk, Laporan)
 │   │
 │   ├── components/
-│   │   ├── ui/                           # Primitif Design System (Button, Input, Select, Badge, Modal, Card, Skeleton, EmptyState, Pagination, Tabs, ConfirmDialog)
+│   │   ├── ui/                           # Primitif Design System (Button, Input, Select, Badge, Modal, Card, Skeleton, EmptyState, Pagination, Tabs, ConfirmDialog, SpotlightTour)
 │   │   ├── layout/                       # Navbar (4 varian peran), MobileDrawer, Footer, Breadcrumb, AuthGuard
 │   │   ├── map/                          # LeafletMapView.jsx & LeafletMapPicker.jsx (di-import via next/dynamic ssr:false)
 │   │   └── features/                     # Komponen khusus domain (ringkas & terisolasi)
+│   │       ├── landing/                  # LandingView (Hero split, 4 kategori, 5 kecamatan, alur cara kerja, cuplikan produk)
 │   │       ├── catalog/                  # ProductCard, CatalogFilterSidebar, ProductGallery, ShareProductButton
 │   │       ├── auth/                     # AuthTabs, LoginForm, RegisterForm
 │   │       ├── chat/                     # ConversationList, ChatThread, ProductContextCard, MessageInput
@@ -136,6 +138,7 @@ frontend/
 │   │   ├── auth-storage.js               # Penyimpanan token & sesi pengguna yang aman
 │   │   ├── format.js                     # formatRupiah, formatTanggalWITA, label status
 │   │   ├── constants.js                  # Daftar 5 Kecamatan Banjarmasin, enum status, kategori default
+│   │   ├── tour-steps.js                 # Definisi langkah Spotlight Highlight Tour untuk 4 topik panduan + status 1x onboarding
 │   │   └── validators/                   # Skema Zod (auth.schema.js, product.schema.js, order.schema.js, dll.)
 │   │
 │   ├── hooks/                            # Custom hooks (useAuth, useDebounce, useUnreadCount, useChatPolling)

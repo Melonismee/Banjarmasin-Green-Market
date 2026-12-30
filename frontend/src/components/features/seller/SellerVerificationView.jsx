@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowRight, CheckCircle2, Clock, FileText, ShieldCheck, Upload, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Compass, FileText, ShieldCheck, Upload, XCircle } from 'lucide-react';
 import { sellerVerificationSchema } from '@/lib/validators/seller.schema';
 import { sellerService } from '@/services/seller.service';
 import { useAuth } from '@/components/providers/AppProviders';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { SELLER_VERIFICATION_TOUR_STEPS } from '@/lib/tour-steps';
 import {
   DEFAULT_MAP_CENTER,
   JENIS_USAHA_OPTIONS,
@@ -30,8 +33,21 @@ const MAX_DOC_BYTES = 5 * 1024 * 1024;
 const ALLOWED_DOC_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
 
 export default function SellerVerificationView() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const { refreshUser } = useAuth();
+  const tourParam = searchParams.get('tour');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace('/penjual/verifikasi', { scroll: false });
+  };
   const [coords, setCoords] = useState({
     latitude: DEFAULT_MAP_CENTER.lat,
     longitude: DEFAULT_MAP_CENTER.lng,
@@ -147,20 +163,30 @@ export default function SellerVerificationView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-ink-primary sm:text-[26px]">
-          Pendaftaran dan verifikasi penjual
-        </h1>
-        <p className="mt-1 text-sm text-ink-secondary">
-          Lengkapi identitas bank sampah, KSM, atau UMKM pengolah limbah organik di Kota Banjarmasin untuk mulai menjual produk.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-ink-primary sm:text-[26px]">
+            Pendaftaran dan verifikasi penjual
+          </h1>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Lengkapi identitas bank sampah, KSM, atau UMKM pengolah limbah organik di Kota Banjarmasin untuk mulai menjual produk.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTourOpen(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+        >
+          <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+          <span>Panduan interaktif</span>
+        </button>
       </div>
 
       {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.4fr_0.95fr]">
         {/* Kolom kiri: Formulir Identitas Mitra (Figma 25:5033) */}
-        <Card padding="lg" className="space-y-6">
+        <Card padding="lg" className="space-y-6" data-tour="verif-identity">
           <div className="border-b border-border-default pb-4">
             <h2 className="text-lg font-semibold text-ink-primary">Identitas mitra</h2>
             <p className="mt-1 text-xs text-ink-secondary">
@@ -220,7 +246,7 @@ export default function SellerVerificationView() {
               {...register('deskripsi_usaha')}
             />
 
-            <div className="space-y-2">
+            <div className="space-y-2" data-tour="verif-map">
               <p className="text-sm font-medium text-ink-primary">Titik lokasi pengambilan pada peta</p>
               <LeafletMapPicker
                 latitude={coords.latitude}
@@ -233,7 +259,7 @@ export default function SellerVerificationView() {
             </div>
 
             {/* Unggah Dokumen Identitas Mitra */}
-            <div className="space-y-2">
+            <div className="space-y-2" data-tour="verif-doc">
               <label htmlFor="dokumen-identitas" className="block text-sm font-medium text-ink-primary">
                 Dokumen identitas mitra
                 <span className="ml-0.5 text-status-danger-text" aria-hidden="true">
@@ -296,7 +322,7 @@ export default function SellerVerificationView() {
         </Card>
 
         {/* Kolom kanan: Panel Status Verifikasi (4 state sesuai Figma 49:578) */}
-        <aside className="space-y-4 lg:sticky lg:top-24">
+        <aside className="space-y-4 lg:sticky lg:top-24" data-tour="verif-status">
           <Card padding="lg" subtle className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-ink-primary">Status verifikasi</h2>
@@ -403,6 +429,13 @@ export default function SellerVerificationView() {
           )}
         </aside>
       </div>
+      <SpotlightTour
+        tourKey="penjual_verifikasi"
+        steps={SELLER_VERIFICATION_TOUR_STEPS}
+        open={tourOpen}
+        ready={!verifQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

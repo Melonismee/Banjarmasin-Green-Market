@@ -86,7 +86,7 @@ export default function OrderRequestView() {
           description="Pengajuan pesanan dibuat langsung dari halaman detail produk milik satu mitra penjual yang sama."
           action={
             <Link
-              href="/"
+              href="/katalog"
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-primary-hover"
             >
               Jelajahi katalog produk
@@ -118,7 +118,7 @@ export default function OrderRequestView() {
           description={catalogQuery.error?.message || 'Mitra penjual tidak tersedia atau belum terverifikasi.'}
           action={
             <Link
-              href="/"
+              href="/katalog"
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-primary-hover"
             >
               Kembali ke katalog
@@ -225,7 +225,7 @@ export default function OrderRequestView() {
     <div className="space-y-6">
       <div>
         <Link
-          href={initialProductId ? `/produk/${initialProductId}` : '/'}
+          href={initialProductId ? `/produk/${initialProductId}` : '/katalog'}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink-primary"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />

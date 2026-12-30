@@ -108,7 +108,7 @@ Pemerintah kota mendorong pengaktifan **435 bank sampah terdaftar**, namun kuran
 | **FR-10** | Dashboard admin (verifikasi akun & produk, moderasi, statistik) | Admin | **Must** | Modul Moderasi | - Menampilkan ringkasan antrean yang perlu ditindaklanjuti (verifikasi penjual, pemeriksaan produk, laporan pembeli) dengan penanda pengajuan terlama.<br>- Tab verifikasi Penjual, Produk, dan Laporan.<br>- Statistik platform per periode (mitra terverifikasi, produk tayang, transaksi selesai) untuk pelaporan ke DLH & Dinas Koperasi/UMKM. |
 | **FR-11** | Notifikasi perubahan status pesanan, pesan, verifikasi, & laporan | Pembeli, Penjual | **Should** | Modul Notifikasi | - Menampilkan daftar notifikasi dengan filter *Semua* dan *Belum Dibaca* serta aksi *Tandai Semua Dibaca*.<br>- Klik notifikasi menavigasi langsung ke objek terkait (pesanan, chat, produk, status verifikasi, atau laporan) dan menandainya terbaca.<br>- Memicu pengiriman email transaksional via Brevo (opsional/pelengkap; notifikasi *in-app* tetap berjalan mandiri). |
 | **FR-12** | Pelaporan ketidaksesuaian produk oleh pembeli | Pembeli, Admin | **Should** | Modul Moderasi | - Dapat dimulai dari *Detail Pesanan* (otomatis mengaitkan pesanan) atau *Detail Produk* (opsional pilih pesanan atau Tanpa Pesanan).<br>- Input: jenis masalah, uraian wajib, foto bukti opsional.<br>- Admin dapat mengubah status: `baru` → `diproses` → `selesai` / `ditolak` beserta `catatan_admin`. |
-| **FR-13** | Panduan penggunaan & onboarding pengguna baru | Semua | **Could** | Modul Bantuan | - Halaman panduan terstruktur per topik (*Mulai sebagai pembeli*, *Mulai menjual*, *Pembayaran dan pengambilan*, *Melaporkan ketidaksesuaian*) dengan tombol aksi langsung menuju halaman terkait. |
+| **FR-13** | Panduan penggunaan & onboarding pengguna baru | Semua | **Could** | Modul Bantuan | - Halaman **Landing Page (`/`)** mengenalkan platform, 4 kategori, cakupan 5 kecamatan, dan alur cara kerja Pembeli/Penjual sebelum masuk ke `/katalog`.<br>- Halaman panduan (`/panduan`) terstruktur per 4 topik (*Mulai sebagai pembeli*, *Mulai menjual*, *Pembayaran dan pengambilan*, *Melaporkan ketidaksesuaian*) lengkap dengan **Tur Highlight Interaktif (*Spotlight Tour*)** langsung di halaman terkait (otomatis 1× pertama kali di Katalog & Dasbor Penjual, serta dapat diputar ulang kapan saja). |
 
 ---
 
@@ -155,7 +155,8 @@ Mengacu pada Gambar 2.21 – 2.36 `Makalah Analisis & Desain` (wireframe Figma K
 
 | No | Wireframe (Makalah) | Rute Next.js | Aktor | FR Terkait |
 | --- | --- | --- | --- | --- |
-| 1 | Gambar 2.21 — Halaman Katalog | `/` atau `/katalog` | Semua | FR-04 |
+| 0 | Landing Page Pengenalan & Alur Cara Kerja *(CR-07)* | `/` | Semua | FR-04, FR-13 |
+| 1 | Gambar 2.21 — Halaman Katalog | `/katalog` | Semua | FR-04, FR-13 |
 | 2 | Gambar 2.22 — Halaman Detail Produk | `/produk/[id]` | Semua | FR-04, FR-08, FR-12 |
 | 3 | Gambar 2.23 — Halaman Daftar / Masuk Akun | `/masuk` & `/daftar` | Guest | FR-01 |
 | 4 | Gambar 2.24 — Halaman Chat Pembeli & Penjual | `/chat` & `/chat/[id]` | Pembeli, Penjual | FR-05 |

@@ -14,11 +14,12 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 
 | Modul / Halaman | Rute Next.js | FR | Tier UAS | Figma Node | Status FE | Tersambung BE? |
 | --- | --- | --- | :---: | :---: | :---: | :---: |
-| Katalog Produk & Filter | `/` | FR-04 | Tier 1 | `1:2` | UI + Live API | Ya (API Live) |
+| Landing Page & Alur Cara Kerja | `/` | FR-04, FR-13 | Tier 1 | `CR-07` | UI + Live API | Ya (API Live) |
+| Katalog Produk, Filter & Tur Highlight | `/katalog` | FR-04, FR-13 | Tier 1 | `1:2` | UI + Live API | Ya (API Live) |
 | Detail Produk + Peta + Ulasan | `/produk/[id]` | FR-04, FR-08 | Tier 1 | `6:2` | UI + Live API | Ya (API Live) |
 | Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | UI + Live API | Ya (API Live) |
 | Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | UI + Live API | Ya (API Live) |
-| Panduan Penggunaan | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
+| Panduan Penggunaan & Tur 4 Topik | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
 | Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | UI + Live API | Ya (API Live) |
 | Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | UI + Live API | Ya (API Live) |
 | Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | UI + Live API | Ya (API Live) |
@@ -32,7 +33,7 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 | Dasbor Penjual | `/penjual/dasbor` | FR-09 | Tier 2 | `25:5066` | UI + Live API | Ya (API Live) |
 | Notifikasi | `/notifikasi` | FR-11 | Tier 2 | `63:1312` | UI + Live API | Ya (API Live) |
 | Laporan Saya & Form Lapor | `/laporan` + Modal | FR-12 | Tier 2 | `62:1509` | UI + Live API | Ya (API Live) |
-| Panel Pembayaran Sandbox | Di `/pesanan/[id]` | FR-07 | Tier 2 | `62:1612` | UI + Live API | Sebagian (Webhook) |
+| Panel Pembayaran Midtrans Sandbox | Di `/pesanan/[id]` | FR-07 | Tier 2 | `62:1612` | UI + Live API | Ya (Midtrans Sandbox) |
 | Pola Responsif Seluler | Semua rute | NFR-06 | Tier 2 | `66:1506` | UI Selesai | N/A |
 
 ---

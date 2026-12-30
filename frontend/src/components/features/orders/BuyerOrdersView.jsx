@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { Search, ShoppingBag, Star } from 'lucide-react';
+import { Compass, Search, ShoppingBag, Star } from 'lucide-react';
 import { orderService } from '@/services/order.service';
 import { STATUS_PESANAN_META, getStatusMeta } from '@/lib/constants';
 import { formatAngka, formatRupiah, formatTanggalWITA, resolveMediaUrl } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { ORDERS_LIST_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -28,9 +30,15 @@ export default function BuyerOrdersView() {
 
   const statusParam = searchParams.get('status') || 'semua';
   const pageParam = Number(searchParams.get('page') || 1);
+  const tourParam = searchParams.get('tour');
 
   const [searchInput, setSearchInput] = useState(searchParams.get('q') || '');
   const [appliedQ, setAppliedQ] = useState(searchParams.get('q') || '');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
 
   const ordersQuery = useQuery({
     queryKey: ['buyer-orders', { status: statusParam, q: appliedQ, page: pageParam }],
@@ -59,6 +67,13 @@ export default function BuyerOrdersView() {
     router.push(qs ? `/pesanan?${qs}` : '/pesanan', { scroll: false });
   };
 
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) {
+      updateParams({ tour: '' });
+    }
+  };
+
   const tabItems = ORDER_TABS.map((t) => ({
     ...t,
     count: typeof meta.counts?.[t.key] === 'number' ? meta.counts[t.key] : undefined,
@@ -73,12 +88,22 @@ export default function BuyerOrdersView() {
             Pantau pengajuan, kesepakatan titik temu, penerimaan barang, hingga ulasan produk.
           </p>
         </div>
-        <Link
-          href="/"
-          className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
-        >
-          Belanja lagi di katalog
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan interaktif</span>
+          </button>
+          <Link
+            href="/katalog"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            Belanja lagi di katalog
+          </Link>
+        </div>
       </div>
 
       {/* Pencarian + Tab Status (Wireframe 25:4977) */}
@@ -125,14 +150,17 @@ export default function BuyerOrdersView() {
           )}
         </form>
 
-        <Tabs
-          items={tabItems}
-          activeKey={statusParam}
-          onChange={(nextStatus) => updateParams({ status: nextStatus, page: 1 })}
-        />
+        <div data-tour="orders-tabs">
+          <Tabs
+            items={tabItems}
+            activeKey={statusParam}
+            onChange={(nextStatus) => updateParams({ status: nextStatus, page: 1 })}
+          />
+        </div>
       </div>
 
       {/* Daftar Pesanan */}
+      <div data-tour="orders-list">
       {ordersQuery.isLoading ? (
         <div className="space-y-4">
           <Skeleton className="h-36 w-full rounded-xl" />
@@ -149,7 +177,7 @@ export default function BuyerOrdersView() {
           }
           action={
             <Link
-              href="/"
+              href="/katalog"
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-primary-hover"
             >
               Lihat katalog produk
@@ -242,6 +270,15 @@ export default function BuyerOrdersView() {
           />
         </div>
       )}
+      </div>
+
+      <SpotlightTour
+        tourKey="pesanan_pembayaran"
+        steps={ORDERS_LIST_TOUR_STEPS}
+        open={tourOpen}
+        ready={!ordersQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

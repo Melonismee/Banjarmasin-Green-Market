@@ -114,7 +114,8 @@ Palet dibangun dari **satu tangga netral hangat bernuansa kertas daur ulang & ta
 
 | Pola Layout | Halaman yang Menggunakan | Struktur Responsif |
 | --- | --- | --- |
-| **Filter Sidebar + Product Grid** | Katalog (`/`) | Desktop: Sidebar filter `260px` kiri + grid 3 kolom kanan. Mobile: Filter dalam drawer/sheet + grid 1–2 kolom. |
+| **Editorial Split Hero + Guided Flow** | Landing Page (`/`) | Desktop: Split hero asimetris (teks kiri + foto organik kanan), 4 kartu kategori, tab alur 4 langkah Pembeli/Penjual, 3 cuplikan produk, & blok mitra. Mobile: bertumpuk vertikal. |
+| **Filter Sidebar + Product Grid** | Katalog (`/katalog`) | Desktop: Sidebar filter `260px` kiri + grid 3 kolom kanan + *Spotlight Highlight Tour*. Mobile: Filter dalam drawer/sheet + grid 1–2 kolom. |
 | **Split 2-Kolom (Media + Ringkasan)** | Detail Produk (`/produk/[id]`) | Desktop: Galeri foto (kiri 55%) + info harga/penjual/CTA (kanan 45%), di bawahnya Info Produk (kiri) + Ulasan Pembeli (kanan). Mobile: bertumpuk vertikal. |
 | **Form + Summary Sticky Card** | Ajukan Pesanan (`/pesanan/ajukan`), Detail Pesanan (`/pesanan/[id]`), Verifikasi Penjual (`/penjual/verifikasi`) | Desktop: Konten utama kiri (`~65%`) + kartu Ringkasan/Status kanan (`~35%`). Mobile: bertumpuk vertikal. |
 | **Master-Detail Split Pane** | Chat (`/chat`), Pesanan Masuk Penjual (`/penjual/pesanan`), Moderasi Admin (`/admin/moderasi`) | Desktop: Daftar item di kiri (`340px`–`380px`) + panel detail/obrolan aktif di kanan. Mobile: berpindah antar daftar & detail. |

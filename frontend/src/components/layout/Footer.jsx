@@ -12,6 +12,9 @@ export default function Footer() {
         </div>
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <Link href="/" className="transition-colors hover:text-brand-ink">
+            Beranda
+          </Link>
+          <Link href="/katalog" className="transition-colors hover:text-brand-ink">
             Katalog
           </Link>
           <Link href="/panduan" className="transition-colors hover:text-brand-ink">
