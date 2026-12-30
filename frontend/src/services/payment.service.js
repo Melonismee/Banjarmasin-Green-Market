@@ -21,6 +21,23 @@ function requireCurrentUser(db) {
 }
 
 export const paymentService = {
+  async getGatewayConfig() {
+    if (isMockApiEnabled()) {
+      return {
+        success: true,
+        message: 'Mode mock aktif.',
+        data: {
+          provider: 'mock',
+          mode: 'mock',
+          midtrans_configured: false,
+          midtrans_client_key: '',
+        },
+      };
+    }
+
+    return apiRequest('/payments/config', { skipAuth: true });
+  },
+
   async getPayments(orderId) {
     if (!isMockApiEnabled()) {
       return apiRequest(`/orders/${orderId}/payments`);
@@ -93,6 +110,16 @@ export const paymentService = {
       message: 'Transaksi pembayaran sandbox berhasil dibuat. Selesaikan simulasi pembayaran di panel ini.',
       data: created,
     };
+  },
+
+  async syncPaymentStatus(orderId) {
+    if (isMockApiEnabled()) {
+      throw new ApiError('Sinkronisasi status langsung hanya tersedia pada mode API live.', { status: 400 });
+    }
+
+    return apiRequest(`/orders/${orderId}/payments/sync`, {
+      method: 'POST',
+    });
   },
 
   /**

@@ -11,7 +11,7 @@ export const initiatePaymentSchema = z.object({
 
 export type InitiatePaymentInput = z.infer<typeof initiatePaymentSchema>;
 
-export const paymentWebhookSchema = z.object({
+export const internalWebhookSchema = z.object({
   id_transaksi_gateway: z
     .string({ error: 'ID transaksi gateway wajib disertakan.' })
     .trim()
@@ -22,4 +22,27 @@ export const paymentWebhookSchema = z.object({
   signature_key: z.string().optional(),
 });
 
-export type PaymentWebhookInput = z.infer<typeof paymentWebhookSchema>;
+export type InternalWebhookInput = z.infer<typeof internalWebhookSchema>;
+
+/**
+ * Skema notifikasi resmi Midtrans HTTP Notification Webhook.
+ * Ref: https://docs.midtrans.com/docs/https-notification-webhooks
+ */
+export const midtransWebhookSchema = z.object({
+  order_id: z.string().trim().min(3),
+  status_code: z.string().trim().min(1),
+  gross_amount: z.union([z.string(), z.number()]).transform((v) => String(v)),
+  signature_key: z.string().trim().min(1),
+  transaction_status: z.string().trim().min(1),
+  fraud_status: z.string().trim().optional(),
+  payment_type: z.string().trim().optional(),
+  transaction_id: z.string().trim().optional(),
+  settlement_time: z.string().trim().optional(),
+  transaction_time: z.string().trim().optional(),
+});
+
+export type MidtransWebhookInput = z.infer<typeof midtransWebhookSchema>;
+
+export type PaymentWebhookPayload =
+  | { kind: 'midtrans'; data: MidtransWebhookInput }
+  | { kind: 'internal'; data: InternalWebhookInput };

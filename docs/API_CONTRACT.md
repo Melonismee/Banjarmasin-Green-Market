@@ -211,9 +211,11 @@ Dokumen ini menjadi **kesepakatan kontrak API bersama** antara **Frontend Develo
 
 | Method | Endpoint | Akses | Keterangan |
 | --- | --- | --- | --- |
-| `POST` | `/orders/{id}/payments` | Pembeli pemilik | Inisiasi pembayaran baru untuk pesanan `disepakati` (`metode_pembayaran`). Mengembalikan data pembayaran + `payment_url` / `snap_token` dari sandbox. Percobaan baru diizinkan bila transaksi sebelumnya `gagal` / `kedaluwarsa`. |
-| `GET` | `/orders/{id}/payments` | Pembeli pemilik / Penjual terkait | Riwayat seluruh percobaan pembayaran pada pesanan. |
-| `POST` | `/webhooks/payment` | Payment Gateway (Publik + Verifikasi Signature) | Menerima callback status (`berhasil`, `gagal`, `kedaluwarsa`) secara asinkron, memvalidasi signature key, memperbarui tabel `pembayaran`, dan mengirim notifikasi ke pembeli & penjual. |
+| `GET` | `/payments/config` | Publik | Mengembalikan mode gateway (`midtrans_sandbox` / `midtrans_production` / `local_sandbox`), status `midtrans_configured`, dan `midtrans_client_key` publik (tanpa `server_key`). |
+| `POST` | `/orders/{id}/payments` | Pembeli pemilik | Inisiasi pembayaran baru untuk pesanan `disepakati` (`metode_pembayaran`). Jika `PAYMENT_GATEWAY_SERVER_KEY` terisi, backend memanggil **Midtrans Snap Sandbox** (`/snap/v1/transactions`) dan mengembalikan `snap_token` + `payment_url` asli; bila kosong, berjalan pada mode sandbox lokal. Percobaan baru diizinkan bila transaksi sebelumnya `gagal` / `kedaluwarsa`. |
+| `POST` | `/orders/{id}/payments/sync` | Pembeli pemilik / Penjual terkait / Admin | Cek & verifikasi status langsung ke **Midtrans Core Status API** (`GET /v2/{order_id}/status`), memperbarui tabel `pembayaran`, mengirim notifikasi bila `berhasil`, serta mengembalikan objek bukti `verification` (`transaction_id`, `transaction_status`, `payment_type`, `va_numbers`, `settlement_time`). |
+| `GET` | `/orders/{id}/payments` | Pembeli pemilik / Penjual terkait / Admin | Riwayat seluruh percobaan pembayaran pada pesanan beserta bukti verifikasi bila tersedia. |
+| `POST` | `/webhooks/payment` | Payment Gateway (Publik + Verifikasi Signature) | Mendukung notifikasi resmi **Midtrans** (`order_id`, `status_code`, `gross_amount`, `signature_key` SHA-512) maupun payload internal (`id_transaksi_gateway`, `status_pembayaran`, header `x-signature-key`). |
 
 ---
 

@@ -74,7 +74,7 @@ Kerjakan berurutan agar bisa langsung diintegrasikan per modul dengan Frontend:
 - [x] **Modul 9 — Dashboard Penjual (`FR-09`)**: `GET /seller/dashboard` *(lolos `bun test`)*.
 - [x] **Modul 11 — Notifikasi (`FR-11`)**: `GET /notifications`, `GET /notifications/unread-count`, `PATCH /notifications/{id}/read`, `PATCH /notifications/read-all` *(pemicu in-app otomatis aktif pada transaksi Verifikasi, Kurasi Produk, Chat, Pesanan, Laporan & Pembayaran; email Brevo opsional pakai `MAIL_MODE=log` saat dev lokal)*.
 - [x] **Modul 10b — Laporan Ketidaksesuaian (`FR-12`)**: `POST/GET /reports`, `GET /reports/{id}/evidence` *(disk privat `backend/storage/private/reports/`)*, `GET /admin/reports`, `PATCH /admin/reports/{id}` *(lolos `bun test`)*.
-- [x] **Modul 7 — Pembayaran Sandbox (`FR-07`)**: `POST/GET /orders/{id}/payments`, `POST /webhooks/payment` *(verifikasi signature key constant-time, retry setelah gagal/kedaluwarsa, lolos `bun test`)*.
+- [x] **Modul 7 — Pembayaran Sandbox (`FR-07`)**: `GET /payments/config`, `POST/GET /orders/{id}/payments`, `POST /orders/{id}/payments/sync` *(verifikasi langsung ke Midtrans Core Status API)*, & `POST /webhooks/payment` *(mendukung webhook resmi Midtrans SHA-512 dan fallback internal, retry setelah gagal/kedaluwarsa, lolos `bun test` 32/32)*.
 
 ---
 

@@ -8,7 +8,11 @@ import {
   type PaymentService,
 } from '../services/payment.service';
 import type { AppEnv } from '../types/hono';
-import { initiatePaymentSchema, paymentWebhookSchema } from '../validators/payment.schema';
+import {
+  initiatePaymentSchema,
+  internalWebhookSchema,
+  midtransWebhookSchema,
+} from '../validators/payment.schema';
 
 async function readJsonSafely(req: Request, allowEmpty = false): Promise<unknown> {
   const raw = await req.text();
@@ -40,6 +44,11 @@ export function createPaymentRoutes(deps: PaymentRoutesDeps = {}) {
 
   const router = new Hono<AppEnv>();
 
+  // GET /api/v1/payments/config (Publik — hanya mengembalikan mode & client key publik, tanpa server key)
+  router.get('/payments/config', (c) => {
+    return okResponse(c, service.getGatewayConfig(), 'Konfigurasi gateway pembayaran.');
+  });
+
   // GET /api/v1/orders/:id/payments
   router.get('/orders/:id/payments', authMw, async (c) => {
     const user = c.get('user');
@@ -67,17 +76,55 @@ export function createPaymentRoutes(deps: PaymentRoutesDeps = {}) {
     const body = await readJsonSafely(c.req.raw, true);
     const input = parseWithIndonesianErrors(initiatePaymentSchema, body);
     const created = await service.initiatePayment(user, id, input);
-    return createdResponse(
-      c,
-      created,
-      'Transaksi pembayaran sandbox berhasil dibuat. Selesaikan pembayaran melalui gateway.'
-    );
+    const message =
+      created.mode === 'midtrans_sandbox' || created.mode === 'midtrans_production'
+        ? 'Transaksi Midtrans berhasil dibuat. Buka halaman pembayaran untuk menyelesaikan simulasi.'
+        : 'Transaksi pembayaran sandbox berhasil dibuat. Selesaikan pembayaran melalui gateway.';
+
+    return createdResponse(c, created, message);
   });
 
-  // POST /api/v1/webhooks/payment (Publik + verifikasi signature key)
+  // POST /api/v1/orders/:id/payments/sync — Cek & verifikasi status langsung ke Midtrans Core API
+  router.post('/orders/:id/payments/sync', authMw, async (c) => {
+    const user = c.get('user');
+    if (!user) throw new UnauthorizedError();
+
+    const id = Number(c.req.param('id'));
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new NotFoundError('Pesanan tidak ditemukan.');
+    }
+
+    const result = await service.syncPaymentStatus(user, id);
+    const message =
+      result.payment.status_pembayaran === 'berhasil'
+        ? 'Pembayaran telah diverifikasi lunas langsung dari Midtrans.'
+        : result.payment.status_pembayaran === 'menunggu'
+          ? 'Pembayaran masih menunggu penyelesaian di halaman Midtrans.'
+          : `Status pembayaran diperbarui menjadi ${result.payment.status_pembayaran}.`;
+
+    return okResponse(c, result, message);
+  });
+
+  // POST /api/v1/webhooks/payment — Mendukung payload resmi Midtrans (SHA-512) & format internal
   router.post('/webhooks/payment', async (c) => {
     const body = await readJsonSafely(c.req.raw);
-    const input = parseWithIndonesianErrors(paymentWebhookSchema, body);
+    const isMidtransPayload =
+      typeof body === 'object' &&
+      body !== null &&
+      'order_id' in body &&
+      'transaction_status' in body;
+
+    if (isMidtransPayload) {
+      const input = parseWithIndonesianErrors(midtransWebhookSchema, body);
+      const result = await service.handleMidtransWebhook(input);
+      return okResponse(
+        c,
+        result.payment,
+        'Notifikasi webhook Midtrans berhasil diverifikasi dan diproses.'
+      );
+    }
+
+    const input = parseWithIndonesianErrors(internalWebhookSchema, body);
     const headerSignature =
       c.req.header('x-signature-key') || c.req.header('x-callback-token') || null;
 
