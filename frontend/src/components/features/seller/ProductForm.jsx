@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Compass } from 'lucide-react';
 import { productFormSchema } from '@/lib/validators/seller.schema';
 import { catalogService } from '@/services/catalog.service';
 import { productService } from '@/services/product.service';
 import { useAuth } from '@/components/providers/AppProviders';
 import { KECAMATAN_BANJARMASIN, SATUAN_PRODUK_OPTIONS } from '@/lib/constants';
 import PhotoUploader from '@/components/features/seller/PhotoUploader';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { PRODUCT_FORM_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
@@ -22,14 +24,30 @@ import { Alert, Skeleton } from '@/components/ui/Feedback';
 
 export default function ProductForm({ mode = 'create', productId = null }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const sellerProfile = user?.profil_penjual;
+  const tourParam = searchParams.get('tour');
 
   const [fotos, setFotos] = useState([]);
   const [primaryIndex, setPrimaryIndex] = useState(0);
   const [photoError, setPhotoError] = useState('');
   const [serverError, setServerError] = useState('');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) {
+      router.replace(mode === 'edit' && productId ? `/penjual/produk/${productId}/edit` : '/penjual/produk/tambah', {
+        scroll: false,
+      });
+    }
+  };
 
   const categoriesQuery = useQuery({
     queryKey: ['categories'],
@@ -154,13 +172,23 @@ export default function ProductForm({ mode = 'create', productId = null }) {
             Lengkapi informasi produk dengan jelas agar pembeli dapat menilai mutu, stok, dan lokasi pengambilan.
           </p>
         </div>
-        <Link
-          href="/penjual/produk"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-brand-ink"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-          <span>Kembali ke Produk Saya</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan isi formulir</span>
+          </button>
+          <Link
+            href="/penjual/produk"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-brand-ink"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            <span>Kembali ke Produk Saya</span>
+          </Link>
+        </div>
       </div>
 
       {mode === 'edit' && existing?.catatan_verifikasi && (
@@ -173,7 +201,7 @@ export default function ProductForm({ mode = 'create', productId = null }) {
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
         {/* Blok 1: Identitas dan foto produk (Figma 25:5181) */}
-        <Card padding="lg" className="space-y-5">
+        <Card padding="lg" data-tour="prod-form-identity" className="space-y-5">
           <h2 className="border-b border-border-default pb-3 text-base font-semibold text-ink-primary">
             1. Identitas dan foto produk
           </h2>
@@ -212,7 +240,7 @@ export default function ProductForm({ mode = 'create', productId = null }) {
         </Card>
 
         {/* Blok 2: Harga dan stok */}
-        <Card padding="lg" className="space-y-5">
+        <Card padding="lg" data-tour="prod-form-pricing" className="space-y-5">
           <h2 className="border-b border-border-default pb-3 text-base font-semibold text-ink-primary">
             2. Harga dan stok
           </h2>
@@ -254,7 +282,7 @@ export default function ProductForm({ mode = 'create', productId = null }) {
         </Card>
 
         {/* Blok 3: Kondisi, mutu, dan lokasi */}
-        <Card padding="lg" className="space-y-5">
+        <Card padding="lg" data-tour="prod-form-quality" className="space-y-5">
           <h2 className="border-b border-border-default pb-3 text-base font-semibold text-ink-primary">
             3. Kondisi, mutu, dan lokasi
           </h2>
@@ -316,7 +344,7 @@ export default function ProductForm({ mode = 'create', productId = null }) {
           </div>
         </Card>
 
-        <div className="flex flex-wrap items-center gap-4 pt-1">
+        <div data-tour="prod-form-submit" className="flex flex-wrap items-center gap-4 pt-1">
           <Button
             type="submit"
             variant="primary"
@@ -337,6 +365,14 @@ export default function ProductForm({ mode = 'create', productId = null }) {
           </span>
         </div>
       </form>
+
+      <SpotlightTour
+        tourKey="penjual_tambah_produk"
+        steps={PRODUCT_FORM_TOUR_STEPS}
+        open={tourOpen}
+        ready={!categoriesQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

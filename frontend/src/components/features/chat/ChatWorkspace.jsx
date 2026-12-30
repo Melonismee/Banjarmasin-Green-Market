@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Check,
   CheckCheck,
+  Compass,
   ExternalLink,
   MessageCircle,
   Plus,
@@ -20,6 +21,8 @@ import { chatService } from '@/services/chat.service';
 import { useChatPolling } from '@/hooks/useChatPolling';
 import { useAuth } from '@/components/providers/AppProviders';
 import { formatAngka, formatRupiah, formatTanggalWITA, resolveMediaUrl } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { CHAT_TOUR_STEPS } from '@/lib/tour-steps';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import Modal from '@/components/ui/Modal';
@@ -33,6 +36,7 @@ export default function ChatWorkspace({ initialConversationId = null }) {
 
   const sellerParam = searchParams.get('penjual');
   const productParam = searchParams.get('produk');
+  const tourParam = searchParams.get('tour');
 
   const [searchInput, setSearchInput] = useState('');
   const [appliedSearch, setAppliedSearch] = useState('');
@@ -42,6 +46,18 @@ export default function ChatWorkspace({ initialConversationId = null }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [startModalOpen, setStartModalOpen] = useState(false);
   const [startingSellerId, setStartingSellerId] = useState(null);
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) {
+      router.replace(activeId ? `/chat/${activeId}` : '/chat', { scroll: false });
+    }
+  };
 
   const initParamHandledRef = useRef('');
   const messagesEndRef = useRef(null);
@@ -206,10 +222,20 @@ export default function ChatWorkspace({ initialConversationId = null }) {
             Tanyakan stok, mutu produk, serta kesepakatan titik temu dan jadwal pengambilan di Banjarmasin.
           </p>
         </div>
-        <Button variant="secondary" onClick={() => setStartModalOpen(true)}>
-          <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>Mulai Chat</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan interaktif</span>
+          </button>
+          <Button variant="secondary" data-tour="chat-start-btn" onClick={() => setStartModalOpen(true)}>
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Mulai Chat</span>
+          </Button>
+        </div>
       </div>
 
       {errorMsg && <Alert tone="danger">{errorMsg}</Alert>}
@@ -219,6 +245,7 @@ export default function ChatWorkspace({ initialConversationId = null }) {
         {/* Panel Kiri: Daftar Percakapan */}
         <aside
           aria-label="Daftar percakapan"
+          data-tour="chat-list"
           className={[
             'flex flex-col border-b border-border-default lg:border-b-0 lg:border-r',
             activeId ? 'hidden lg:flex' : 'flex',
@@ -314,6 +341,7 @@ export default function ChatWorkspace({ initialConversationId = null }) {
         {/* Panel Kanan: Ruang Pesan Aktif */}
         <section
           aria-label="Ruang percakapan"
+          data-tour="chat-room"
           className={[
             'flex min-h-[540px] flex-col bg-surface-page/55',
             activeId ? 'flex' : 'hidden lg:flex',
@@ -532,6 +560,14 @@ export default function ChatWorkspace({ initialConversationId = null }) {
           </div>
         )}
       </Modal>
+
+      <SpotlightTour
+        tourKey="chat_negosiasi"
+        steps={CHAT_TOUR_STEPS}
+        open={tourOpen}
+        ready={!conversationsQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

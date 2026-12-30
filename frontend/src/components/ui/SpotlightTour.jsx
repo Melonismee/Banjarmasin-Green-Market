@@ -1,9 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, Check, Compass, X } from 'lucide-react';
 import { hasSeenTour, markTourSeen } from '@/lib/tour-steps';
+
+const EDGE_MARGIN = 16;
+const HEADER_SAFE_TOP = 88;
+const POPOVER_GAP = 14;
 
 function findVisibleElement(target) {
   if (typeof document === 'undefined' || !target) return null;
@@ -20,6 +24,114 @@ function findVisibleElement(target) {
   return null;
 }
 
+function measureTargetBox(el) {
+  if (!el || typeof window === 'undefined') return null;
+  const r = el.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0) return null;
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const pad = 8;
+
+  const top = Math.max(8, r.top - pad);
+  const left = Math.max(8, r.left - pad);
+  const right = Math.min(vw - 8, r.right + pad);
+  const bottom = Math.min(vh - 8, r.bottom + pad);
+
+  return {
+    top,
+    left,
+    right,
+    bottom,
+    width: Math.max(24, right - left),
+    height: Math.max(24, bottom - top),
+    rawTop: r.top,
+    rawBottom: r.bottom,
+    rawHeight: r.height,
+  };
+}
+
+function scrollTargetIntoSafeView(el) {
+  if (!el || typeof window === 'undefined') return;
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+
+  // Jangan gulir ulang jika elemen sudah nyaman terlihat di dalam viewport
+  const comfortablyVisible = r.top >= HEADER_SAFE_TOP && r.bottom <= vh - 24;
+  if (comfortablyVisible) return;
+
+  const maxScrollY = Math.max(0, document.documentElement.scrollHeight - vh);
+  let nextScrollY;
+
+  if (r.height > vh * 0.52) {
+    // Elemen tinggi (tabel, panel detail, peta): sejajarkan tepi atasnya tepat di bawah header
+    nextScrollY = window.scrollY + r.top - HEADER_SAFE_TOP;
+  } else {
+    // Elemen ringkas: posisikan sedikit di atas tengah agar ada ruang untuk kartu panduan
+    const desiredTop = Math.max(HEADER_SAFE_TOP, Math.round((vh - r.height) * 0.36));
+    nextScrollY = window.scrollY + r.top - desiredTop;
+  }
+
+  const clampedScrollY = Math.min(maxScrollY, Math.max(0, Math.round(nextScrollY)));
+  if (Math.abs(clampedScrollY - window.scrollY) > 4) {
+    window.scrollTo({ top: clampedScrollY, behavior: 'instant' });
+  }
+}
+
+function computePopoverStyle({ viewport, targetRect, popoverSize }) {
+  const isMobile = viewport.width < 640;
+  if (isMobile || !targetRect) {
+    return {
+      left: EDGE_MARGIN,
+      right: EDGE_MARGIN,
+      bottom: EDGE_MARGIN,
+    };
+  }
+
+  const cardWidth = Math.min(368, viewport.width - EDGE_MARGIN * 2);
+  const cardHeight = Math.min(popoverSize.height || 268, viewport.height - EDGE_MARGIN * 2);
+
+  const spaceBelow = viewport.height - targetRect.bottom - POPOVER_GAP - EDGE_MARGIN;
+  const spaceAbove = targetRect.top - POPOVER_GAP - EDGE_MARGIN;
+  const spaceRight = viewport.width - targetRect.right - POPOVER_GAP - EDGE_MARGIN;
+  const spaceLeft = targetRect.left - POPOVER_GAP - EDGE_MARGIN;
+
+  let top;
+  let left;
+
+  if (spaceBelow >= cardHeight) {
+    // 1. Di bawah elemen target
+    top = targetRect.bottom + POPOVER_GAP;
+    left = targetRect.left;
+  } else if (spaceAbove >= cardHeight) {
+    // 2. Di atas elemen target
+    top = targetRect.top - cardHeight - POPOVER_GAP;
+    left = targetRect.left;
+  } else if (spaceRight >= cardWidth) {
+    // 3. Di sisi kanan elemen tinggi di kolom kiri (mis. sidebar filter, galeri, peta, antrean kiri)
+    top = Math.max(HEADER_SAFE_TOP, targetRect.top);
+    left = targetRect.right + POPOVER_GAP;
+  } else if (spaceLeft >= cardWidth) {
+    // 4. Di sisi kiri elemen tinggi di kolom kanan (mis. detail pesanan penjual, panel moderasi admin)
+    top = Math.max(HEADER_SAFE_TOP, targetRect.top);
+    left = targetRect.left - cardWidth - POPOVER_GAP;
+  } else {
+    // 5. Area penuh (tabel penuh / grid katalog): sematkan rapi di sudut kanan bawah viewport
+    top = viewport.height - cardHeight - 20;
+    left = viewport.width - cardWidth - 20;
+  }
+
+  // Jamin kartu panduan selalu 100% berada di dalam batas viewport (tidak pernah terpotong)
+  const maxTop = Math.max(EDGE_MARGIN, viewport.height - cardHeight - EDGE_MARGIN);
+  const maxLeft = Math.max(EDGE_MARGIN, viewport.width - cardWidth - EDGE_MARGIN);
+
+  return {
+    top: Math.round(Math.min(Math.max(EDGE_MARGIN, top), maxTop)),
+    left: Math.round(Math.min(Math.max(EDGE_MARGIN, left), maxLeft)),
+    width: cardWidth,
+  };
+}
+
 export default function SpotlightTour({
   tourKey,
   steps = [],
@@ -33,6 +145,8 @@ export default function SpotlightTour({
   const [stepIndex, setStepIndex] = useState(0);
   const [targetRect, setTargetRect] = useState(null);
   const [viewport, setViewport] = useState({ width: 1280, height: 800 });
+  const [popoverSize, setPopoverSize] = useState({ width: 368, height: 268 });
+  const popoverRef = useRef(null);
 
   useEffect(() => {
     setMounted(true);
@@ -70,7 +184,8 @@ export default function SpotlightTour({
     return available.length > 0 ? available : steps;
   }, [active, mounted, steps]);
 
-  const currentStep = resolvedSteps[stepIndex] || null;
+  const safeIndex = Math.min(stepIndex, Math.max(0, resolvedSteps.length - 1));
+  const currentStep = resolvedSteps[safeIndex] || null;
 
   const handleDismiss = useCallback(() => {
     if (tourKey) markTourSeen(tourKey);
@@ -80,54 +195,80 @@ export default function SpotlightTour({
   }, [tourKey, onClose]);
 
   const handleNext = useCallback(() => {
-    if (stepIndex + 1 >= resolvedSteps.length) {
+    if (safeIndex + 1 >= resolvedSteps.length) {
       handleDismiss();
     } else {
-      setStepIndex((prev) => prev + 1);
+      setStepIndex(safeIndex + 1);
     }
-  }, [stepIndex, resolvedSteps.length, handleDismiss]);
+  }, [safeIndex, resolvedSteps.length, handleDismiss]);
 
   const handlePrev = useCallback(() => {
     setStepIndex((prev) => Math.max(0, prev - 1));
   }, []);
 
-  // Posisi highlight mengikuti scroll & resize
-  useEffect(() => {
+  // Ukur ulang tinggi aktual kartu popover agar posisi tidak pernah terpotong
+  useLayoutEffect(() => {
+    if (!active || !currentStep || !popoverRef.current) return undefined;
+
+    const syncSize = () => {
+      const node = popoverRef.current;
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setPopoverSize((prev) =>
+          Math.abs(prev.width - rect.width) > 1 || Math.abs(prev.height - rect.height) > 1
+            ? { width: Math.ceil(rect.width), height: Math.ceil(rect.height) }
+            : prev,
+        );
+      }
+    };
+
+    syncSize();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(syncSize);
+    observer.observe(popoverRef.current);
+    return () => observer.disconnect();
+  }, [active, currentStep]);
+
+  // Gulir instan ke target & sinkronkan kotak sorotan seketika (tanpa jeda lag)
+  useLayoutEffect(() => {
     if (!active || !currentStep) return undefined;
 
     const updateRect = () => {
       setViewport({ width: window.innerWidth, height: window.innerHeight });
       const el = findVisibleElement(currentStep.target);
-      if (!el) {
-        setTargetRect(null);
-        return;
-      }
-      const r = el.getBoundingClientRect();
-      const pad = 8;
-      setTargetRect({
-        top: Math.max(8, r.top - pad),
-        left: Math.max(8, r.left - pad),
-        width: Math.min(window.innerWidth - 16, r.width + pad * 2),
-        height: r.height + pad * 2,
-        bottom: r.bottom + pad,
-        right: r.right + pad,
-      });
+      setTargetRect(measureTargetBox(el));
     };
 
     const el = findVisibleElement(currentStep.target);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollTargetIntoSafeView(el);
     }
 
-    const initialTimer = window.setTimeout(updateRect, 180);
-    const rafUpdate = () => window.requestAnimationFrame(updateRect);
-    window.addEventListener('resize', rafUpdate);
-    window.addEventListener('scroll', rafUpdate, true);
+    updateRect();
+    const rafId = window.requestAnimationFrame(updateRect);
+
+    let scrollRaf = 0;
+    const onViewportChange = () => {
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      scrollRaf = window.requestAnimationFrame(updateRect);
+    };
+
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('scroll', onViewportChange, true);
+
+    let resizeObserver = null;
+    if (el && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(onViewportChange);
+      resizeObserver.observe(el);
+    }
 
     return () => {
-      window.clearTimeout(initialTimer);
-      window.removeEventListener('resize', rafUpdate);
-      window.removeEventListener('scroll', rafUpdate, true);
+      window.cancelAnimationFrame(rafId);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('resize', onViewportChange);
+      window.removeEventListener('scroll', onViewportChange, true);
+      resizeObserver?.disconnect();
     };
   }, [active, currentStep]);
 
@@ -145,45 +286,10 @@ export default function SpotlightTour({
 
   if (!mounted || !active || !currentStep) return null;
 
-  const isMobile = viewport.width < 640;
-  const isFirst = stepIndex === 0;
-  const isLast = stepIndex === resolvedSteps.length - 1;
-  const progressPct = Math.round(((stepIndex + 1) / resolvedSteps.length) * 100);
-
-  // Hitung posisi kartu popover yang selalu aman di dalam viewport
-  let popoverStyle = {};
-  if (isMobile || !targetRect) {
-    popoverStyle = {
-      left: 16,
-      right: 16,
-      bottom: 16,
-    };
-  } else {
-    const cardWidth = Math.min(368, viewport.width - 32);
-    const estimatedCardHeight = 235;
-    const spaceBelow = viewport.height - targetRect.bottom;
-    const spaceAbove = targetRect.top;
-
-    let top;
-    if (spaceBelow >= estimatedCardHeight + 16) {
-      top = targetRect.bottom + 14;
-    } else if (spaceAbove >= estimatedCardHeight + 16) {
-      top = Math.max(16, targetRect.top - estimatedCardHeight - 14);
-    } else {
-      top = Math.max(16, viewport.height - estimatedCardHeight - 20);
-    }
-
-    const left = Math.min(
-      Math.max(16, targetRect.left),
-      Math.max(16, viewport.width - cardWidth - 16),
-    );
-
-    popoverStyle = {
-      top,
-      left,
-      width: cardWidth,
-    };
-  }
+  const isFirst = safeIndex === 0;
+  const isLast = safeIndex === resolvedSteps.length - 1;
+  const progressPct = Math.round(((safeIndex + 1) / resolvedSteps.length) * 100);
+  const popoverStyle = computePopoverStyle({ viewport, targetRect, popoverSize });
 
   return createPortal(
     <div
@@ -192,19 +298,18 @@ export default function SpotlightTour({
       aria-labelledby="spotlight-tour-title"
       className="fixed inset-0 z-50"
     >
-      {/* Overlay klik luar untuk menutup */}
+      {/* Lapisan penahan klik latar belakang agar tur tidak tertutup tidak sengaja saat beralih langkah */}
       <div
         aria-hidden="true"
-        onClick={handleDismiss}
         className="fixed inset-0"
         style={!targetRect ? { backgroundColor: 'rgba(28, 36, 30, 0.54)' } : undefined}
       />
 
-      {/* Kotak sorotan (spotlight cutout) mengelilingi elemen target asli */}
+      {/* Kotak sorotan (spotlight cutout) mengelilingi elemen target asli tanpa lag animasi layout */}
       {targetRect && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed rounded-xl border-2 border-brand-primary transition-[top,left,width,height] duration-200"
+          className="pointer-events-none fixed rounded-xl border-2 border-brand-primary"
           style={{
             top: targetRect.top,
             left: targetRect.left,
@@ -217,14 +322,16 @@ export default function SpotlightTour({
 
       {/* Kartu teks urutan langkah */}
       <div
+        ref={popoverRef}
         style={popoverStyle}
-        className="fixed z-[51] rounded-2xl border border-border-default bg-surface p-5 text-ink-primary shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+        className="fixed z-[51] max-h-[calc(100svh-32px)] overflow-y-auto rounded-2xl border border-border-default bg-surface p-5 text-ink-primary shadow-xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-ink">
             <Compass className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span className="tabular-nums">
-              Langkah {stepIndex + 1} dari {resolvedSteps.length}
+              Langkah {safeIndex + 1} dari {resolvedSteps.length}
             </span>
           </div>
           <button
@@ -240,7 +347,7 @@ export default function SpotlightTour({
         {/* Garis progres urutan */}
         <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle">
           <div
-            className="h-full rounded-full bg-brand-primary transition-[width] duration-200"
+            className="h-full rounded-full bg-brand-primary"
             style={{ width: `${progressPct}%` }}
           />
         </div>

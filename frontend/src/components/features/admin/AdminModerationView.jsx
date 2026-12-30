@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, FileText, Search } from 'lucide-react';
+import { CheckCircle2, Compass, FileText, Search } from 'lucide-react';
 import { adminService } from '@/services/admin.service';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { ADMIN_MODERATION_TOUR_STEPS } from '@/lib/tour-steps';
 import {
   JENIS_MASALAH_LAPORAN,
   JENIS_USAHA_OPTIONS,
@@ -35,6 +37,7 @@ export default function AdminModerationView() {
 
   const tabParam = searchParams.get('tab');
   const activeTab = ['penjual', 'produk', 'laporan'].includes(tabParam) ? tabParam : 'penjual';
+  const tourParam = searchParams.get('tour');
 
   const [searchInput, setSearchInput] = useState('');
   const [appliedQ, setAppliedQ] = useState('');
@@ -43,6 +46,16 @@ export default function AdminModerationView() {
   const [noteInput, setNoteInput] = useState('');
   const [submittingAction, setSubmittingAction] = useState('');
   const [feedback, setFeedback] = useState(null);
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace(`/admin/moderasi?tab=${activeTab}`, { scroll: false });
+  };
 
   const verifsQuery = useQuery({
     queryKey: ['admin-verifications', { status: showAllStatus ? 'semua' : 'menunggu', q: appliedQ }],
@@ -164,23 +177,35 @@ export default function AdminModerationView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-ink-primary sm:text-[26px]">Verifikasi dan moderasi</h1>
-        <p className="mt-1 text-sm text-ink-secondary">
-          Periksa pengajuan identitas penjual, kelayakan tayang produk, dan tindak lanjuti laporan ketidaksesuaian dari pembeli.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-ink-primary sm:text-[26px]">Verifikasi dan moderasi</h1>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Periksa pengajuan identitas penjual, kelayakan tayang produk, dan tindak lanjuti laporan ketidaksesuaian dari pembeli.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTourOpen(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+        >
+          <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+          <span>Panduan moderasi</span>
+        </button>
       </div>
 
       {/* 3 Tab Moderasi sesuai Figma 25:5344 & 61:1208 */}
-      <Tabs
-        activeKey={activeTab}
-        onChange={handleTabChange}
-        items={[
-          { key: 'penjual', label: 'Penjual', count: verifs.length },
-          { key: 'produk', label: 'Produk', count: products.length },
-          { key: 'laporan', label: 'Laporan', count: reports.length },
-        ]}
-      />
+      <div data-tour="admin-mod-tabs">
+        <Tabs
+          activeKey={activeTab}
+          onChange={handleTabChange}
+          items={[
+            { key: 'penjual', label: 'Penjual', count: verifs.length },
+            { key: 'produk', label: 'Produk', count: products.length },
+            { key: 'laporan', label: 'Laporan', count: reports.length },
+          ]}
+        />
+      </div>
 
       {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
 
@@ -248,7 +273,7 @@ export default function AdminModerationView() {
       ) : (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
           {/* Daftar antrean kiri (FIFO) */}
-          <div className="space-y-2.5">
+          <div data-tour="admin-mod-queue" className="space-y-2.5">
             <p className="text-xs font-medium text-ink-secondary">
               {showAllStatus ? 'Semua data' : 'Menunggu pemeriksaan'} ({currentList.length})
             </p>
@@ -305,7 +330,7 @@ export default function AdminModerationView() {
 
           {/* Panel detail & keputusan kanan */}
           {selectedItem && (
-            <Card padding="lg" subtle className="space-y-5">
+            <Card padding="lg" subtle data-tour="admin-mod-detail" className="space-y-5">
               {activeTab === 'penjual' && (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default pb-4">
@@ -523,6 +548,14 @@ export default function AdminModerationView() {
           )}
         </div>
       )}
+
+      <SpotlightTour
+        tourKey="admin_moderasi"
+        steps={ADMIN_MODERATION_TOUR_STEPS}
+        open={tourOpen}
+        ready={!isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

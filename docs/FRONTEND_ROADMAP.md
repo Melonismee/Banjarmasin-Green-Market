@@ -19,7 +19,7 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 | Detail Produk + Peta + Ulasan | `/produk/[id]` | FR-04, FR-08 | Tier 1 | `6:2` | UI + Live API | Ya (API Live) |
 | Masuk & Daftar Akun | `/masuk`, `/daftar` | FR-01 | Tier 1 | `11:2`, `11:27` | UI + Live API | Ya (API Live) |
 | Profil Saya | `/akun` | FR-01 | Tier 1 | `14:2` | UI + Live API | Ya (API Live) |
-| Panduan Penggunaan & Tur 4 Topik | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
+| Panduan Penggunaan & Tur 7 Topik | `/panduan` | FR-13 | Tier 1 | `63:1396`, `63:1490` | UI Selesai | Statis FE |
 | Pendaftaran & Verifikasi Penjual | `/penjual/verifikasi` | FR-02 | Tier 1 | `25:5033`, `49:578` | UI + Live API | Ya (API Live) |
 | Produk Saya & Penonaktifan | `/penjual/produk` | FR-03 | Tier 1 | `25:5119`, `82:1878` | UI + Live API | Ya (API Live) |
 | Tambah / Edit Produk | `/penjual/produk/tambah`, `[id]/edit` | FR-03 | Tier 1 | `25:5181`, `55:842` | UI + Live API | Ya (API Live) |
@@ -71,7 +71,7 @@ Keterangan status: `Belum` · `UI + Mock` · `Tersambung API` · `Lulus QA`
 - [x] **Halaman Profil Saya (`/akun`)** — Figma `14:2`:
   - Form edit data akun (`nama`, `no_telepon`, `kecamatan`) & tombol pintasan **Ajukan Verifikasi Penjual** bagi pembeli yang ingin menjadi mitra.
 - [x] **Halaman Panduan Penggunaan (`/panduan`)** — Figma `63:1396`, `63:1490`:
-  - Sidebar 4 topik (*Mulai sebagai pembeli*, *Mulai menjual*, *Pembayaran dan pengambilan*, *Melaporkan ketidaksesuaian*) + langkah bernomor + tombol pintasan ke halaman terkait.
+  - Sidebar 7 topik panduan berbasis peran (*Mulai sebagai pembeli*, *Chat negosiasi & pesan*, *Pembayaran & pengambilan*, *Melaporkan ketidaksesuaian*, *Mulai menjual & verifikasi*, *Kelola produk & pesanan*, *Moderasi & kurasi Admin*) + langkah bernomor + tombol pemicu **Tur Highlight Interaktif** ke 12 halaman inti.
 
 **Definition of Done (Fase 1)**: Guest bisa filter katalog, lihat detail + peta, login/register, edit profil, dan buka panduan dengan validasi lengkap.
 

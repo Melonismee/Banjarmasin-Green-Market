@@ -67,6 +67,22 @@
   }
 }
 
+/* Sembunyikan panah bawaan browser pada select kustom agar tidak tampil ganda */
+select.bgm-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+select.bgm-select::-ms-expand {
+  display: none;
+}
+
+select.bgm-select::picker-icon {
+  display: none;
+}
+
 /* Native modal <dialog> scroll containment (Modern Web Guidance) */
 dialog:modal {
   overscroll-behavior: contain;

@@ -323,7 +323,7 @@ export default function LandingView() {
             href="/panduan"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary"
           >
-            <span>Lihat semua 4 topik panduan</span>
+            <span>Lihat semua 7 topik panduan</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>

@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import {
   ChevronRight,
+  Compass,
   Flag,
   MapPin,
   MessageCircle,
@@ -20,6 +21,8 @@ import { catalogService } from '@/services/catalog.service';
 import { useAuth } from '@/components/providers/AppProviders';
 import ProductGallery from '@/components/features/catalog/ProductGallery';
 import { LeafletMapView } from '@/components/map';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { PRODUCT_DETAIL_TOUR_STEPS } from '@/lib/tour-steps';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
@@ -28,8 +31,20 @@ import { formatAngka, formatRupiah, formatTanggalWITA } from '@/lib/format';
 
 export default function ProductDetailView({ productId }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, isAuthenticated } = useAuth();
   const [copiedLink, setCopiedLink] = useState(false);
+  const tourParam = searchParams.get('tour');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace(`/produk/${productId}`, { scroll: false });
+  };
 
   const productQuery = useQuery({
     queryKey: ['product-detail', productId],
@@ -132,55 +147,70 @@ export default function ProductDetailView({ productId }) {
   return (
     <div className="space-y-8">
       {/* Breadcrumb (Wireframe 6:2) */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-secondary">
-        <Link href="/katalog" className="hover:text-brand-ink hover:underline">
-          Katalog
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-        <Link href={`/katalog?id_kategori=${product.id_kategori}`} className="hover:text-brand-ink hover:underline">
-          {product.kategori?.nama_kategori || 'Produk organik'}
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-        <span className="truncate font-medium text-ink-primary">{product.nama_produk}</span>
-      </nav>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-secondary">
+          <Link href="/katalog" className="hover:text-brand-ink hover:underline">
+            Katalog
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+          <Link href={`/katalog?id_kategori=${product.id_kategori}`} className="hover:text-brand-ink hover:underline">
+            {product.kategori?.nama_kategori || 'Produk organik'}
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+          <span className="truncate font-medium text-ink-primary">{product.nama_produk}</span>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setTourOpen(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+        >
+          <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+          <span>Panduan halaman</span>
+        </button>
+      </div>
 
       {/* Bagian atas: Galeri kiri + Ringkasan & Aksi kanan */}
       <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.08fr_0.92fr]">
-        <ProductGallery fotos={product.fotos} productName={product.nama_produk} />
+        <div data-tour="detail-gallery">
+          <ProductGallery fotos={product.fotos} productName={product.nama_produk} />
+        </div>
 
         <div className="space-y-5">
-          <div>
-            <p className="text-xs font-medium text-brand-ink">{product.kategori?.nama_kategori}</p>
-            <h1 className="mt-1 text-2xl font-semibold leading-snug text-ink-primary sm:text-[26px]">
-              {product.nama_produk}
-            </h1>
-            <p className="mt-3 text-2xl font-semibold tabular-nums text-ink-primary">
-              {formatRupiah(product.harga)}{' '}
-              <span className="text-sm font-normal text-ink-secondary">/ {product.satuan}</span>
-            </p>
-            <p className="mt-1.5 text-sm text-ink-secondary">
-              Stok tersedia{' '}
-              <span className="font-medium tabular-nums text-ink-primary">
-                {formatAngka(product.stok)} {product.satuan}
-              </span>
-            </p>
-          </div>
-
-          {/* Kartu identitas penjual terverifikasi */}
-          <Card padding="sm" subtle className="space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-ink-primary">{product.penjual?.nama_usaha}</p>
-              <Badge tone="success" dot>
-                Penjual terverifikasi
-              </Badge>
+          <div data-tour="detail-summary" className="space-y-4">
+            <div>
+              <p className="text-xs font-medium text-brand-ink">{product.kategori?.nama_kategori}</p>
+              <h1 className="mt-1 text-2xl font-semibold leading-snug text-ink-primary sm:text-[26px]">
+                {product.nama_produk}
+              </h1>
+              <p className="mt-3 text-2xl font-semibold tabular-nums text-ink-primary">
+                {formatRupiah(product.harga)}{' '}
+                <span className="text-sm font-normal text-ink-secondary">/ {product.satuan}</span>
+              </p>
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                Stok tersedia{' '}
+                <span className="font-medium tabular-nums text-ink-primary">
+                  {formatAngka(product.stok)} {product.satuan}
+                </span>
+              </p>
             </div>
-            <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-secondary">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-              <span>
-                Lokasi pengambilan · {product.kecamatan} — {product.alamat_pengambilan}
-              </span>
-            </p>
-          </Card>
+
+            {/* Kartu identitas penjual terverifikasi */}
+            <Card padding="sm" subtle className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-ink-primary">{product.penjual?.nama_usaha}</p>
+                <Badge tone="success" dot>
+                  Penjual terverifikasi
+                </Badge>
+              </div>
+              <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-secondary">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+                <span>
+                  Lokasi pengambilan · {product.kecamatan} — {product.alamat_pengambilan}
+                </span>
+              </p>
+            </Card>
+          </div>
 
           <p className="text-xs leading-relaxed text-ink-secondary">
             Jumlah pesanan, titik temu, dan jadwal pengambilan disepakati bersama penjual sebelum pembayaran atau serah terima.
@@ -193,7 +223,7 @@ export default function ProductDetailView({ productId }) {
                 : 'Akun admin hanya dapat meninjau halaman katalog dan tidak mengajukan pesanan.'}
             </Alert>
           ) : (
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div data-tour="detail-actions" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <Button
                 variant="primary"
                 size="md"
@@ -248,7 +278,7 @@ export default function ProductDetailView({ productId }) {
 
       {/* Bagian bawah: Informasi produk & peta (kiri) + Ulasan pembeli (kanan) */}
       <section className="grid grid-cols-1 items-start gap-8 border-t border-border-default pt-8 lg:grid-cols-[1.08fr_0.92fr]">
-        <div className="space-y-6">
+        <div data-tour="detail-info-map" className="space-y-6">
           <Card padding="lg" className="space-y-4">
             <h2 className="text-lg font-semibold text-ink-primary">Informasi produk</h2>
 
@@ -289,7 +319,7 @@ export default function ProductDetailView({ productId }) {
         </div>
 
         {/* Kolom ulasan pembeli */}
-        <div className="space-y-4">
+        <div data-tour="detail-reviews" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-semibold text-ink-primary">Ulasan pembeli</h2>
             {product.jumlah_ulasan > 0 ? (
@@ -347,6 +377,14 @@ export default function ProductDetailView({ productId }) {
           )}
         </div>
       </section>
+
+      <SpotlightTour
+        tourKey="detail_produk"
+        steps={PRODUCT_DETAIL_TOUR_STEPS}
+        open={tourOpen}
+        ready={!productQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

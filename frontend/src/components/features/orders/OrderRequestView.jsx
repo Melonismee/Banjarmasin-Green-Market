@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, MapPin, Minus, Plus, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowLeft, Compass, MapPin, Minus, Plus, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { orderService } from '@/services/order.service';
+import { catalogService } from '@/services/catalog.service';
 import { useAuth } from '@/components/providers/AppProviders';
 import { formatAngka, formatRupiah, resolveMediaUrl } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { ORDER_REQUEST_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -21,8 +24,9 @@ export default function OrderRequestView() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
-  const sellerId = searchParams.get('penjual');
-  const initialProductId = searchParams.get('produk');
+  const sellerIdParam = searchParams.get('penjual');
+  const initialProductId = searchParams.get('produk') || searchParams.get('produk_id');
+  const tourParam = searchParams.get('tour');
 
   const [selectedItems, setSelectedItems] = useState([]);
   const [initialized, setInitialized] = useState(false);
@@ -30,6 +34,32 @@ export default function OrderRequestView() {
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  // Jika hanya ?produk=... / ?produk_id=... yang dikirim tanpa ?penjual=..., ambil id_penjual otomatis
+  const productLookupQuery = useQuery({
+    queryKey: ['order-request-product-lookup', initialProductId],
+    queryFn: () => catalogService.getProductById(initialProductId),
+    enabled: Boolean(!sellerIdParam && initialProductId),
+  });
+
+  const sellerId =
+    sellerIdParam || (productLookupQuery.data?.data?.id_penjual ? String(productLookupQuery.data.data.id_penjual) : '');
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) {
+      const nextParams = new URLSearchParams();
+      if (sellerId) nextParams.set('penjual', sellerId);
+      if (initialProductId) nextParams.set('produk', initialProductId);
+      const qs = nextParams.toString();
+      router.replace(qs ? `/pesanan/ajukan?${qs}` : '/pesanan/ajukan', { scroll: false });
+    }
+  };
 
   const catalogQuery = useQuery({
     queryKey: ['seller-order-catalog', sellerId],
@@ -77,6 +107,18 @@ export default function OrderRequestView() {
     );
   }
 
+  if (productLookupQuery.isLoading || (Boolean(sellerId) && catalogQuery.isLoading)) {
+    return (
+      <div className="space-y-6">
+        <Skeleton className="h-8 w-64" />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_0.85fr]">
+          <Skeleton className="h-80 w-full rounded-xl" />
+          <Skeleton className="h-64 w-full rounded-xl" />
+        </div>
+      </div>
+    );
+  }
+
   if (!sellerId) {
     return (
       <div className="mx-auto max-w-xl py-8">
@@ -93,18 +135,6 @@ export default function OrderRequestView() {
             </Link>
           }
         />
-      </div>
-    );
-  }
-
-  if (catalogQuery.isLoading) {
-    return (
-      <div className="space-y-6">
-        <Skeleton className="h-8 w-64" />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_0.85fr]">
-          <Skeleton className="h-80 w-full rounded-xl" />
-          <Skeleton className="h-64 w-full rounded-xl" />
-        </div>
       </div>
     );
   }
@@ -223,19 +253,29 @@ export default function OrderRequestView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <Link
-          href={initialProductId ? `/produk/${initialProductId}` : '/katalog'}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink-primary"
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <Link
+            href={initialProductId ? `/produk/${initialProductId}` : '/katalog'}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink-primary"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Kembali</span>
+          </Link>
+          <h1 className="mt-2 text-2xl font-semibold text-ink-primary">Ajukan Pesanan</h1>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Satu pengajuan pesanan hanya untuk produk dari satu penjual agar serah terima dan titik temu lebih mudah
+            disepakati.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTourOpen(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>Kembali</span>
-        </Link>
-        <h1 className="mt-2 text-2xl font-semibold text-ink-primary">Ajukan Pesanan</h1>
-        <p className="mt-1 text-sm text-ink-secondary">
-          Satu pengajuan pesanan hanya untuk produk dari satu penjual agar serah terima dan titik temu lebih mudah
-          disepakati.
-        </p>
+          <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+          <span>Panduan halaman</span>
+        </button>
       </div>
 
       {isOwnShop && (
@@ -250,7 +290,7 @@ export default function OrderRequestView() {
         {/* Kolom Kiri: Info Penjual, Daftar Produk, Catatan */}
         <div className="space-y-5">
           {/* Kartu Penjual */}
-          <Card padding="md" subtle className="space-y-1.5">
+          <Card padding="md" subtle data-tour="order-req-seller" className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-semibold text-ink-primary">{seller.nama_usaha}</p>
               <Badge tone="success" dot>
@@ -267,7 +307,7 @@ export default function OrderRequestView() {
           </Card>
 
           {/* Daftar Produk Dipilih */}
-          <Card padding="lg" className="space-y-4">
+          <Card padding="lg" data-tour="order-req-items" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-ink-primary">Produk yang diajukan</h2>
@@ -397,7 +437,7 @@ export default function OrderRequestView() {
         </div>
 
         {/* Kolom Kanan: Ringkasan Sticky (Wireframe 25:4955) */}
-        <Card padding="lg" className="space-y-4 lg:sticky lg:top-24">
+        <Card padding="lg" data-tour="order-req-summary" className="space-y-4 lg:sticky lg:top-24">
           <h2 className="text-base font-semibold text-ink-primary">Ringkasan pengajuan</h2>
 
           <dl className="space-y-2.5 border-y border-border-default py-4 text-sm">
@@ -469,6 +509,14 @@ export default function OrderRequestView() {
           </div>
         )}
       </Modal>
+
+      <SpotlightTour
+        tourKey="ajukan_pesanan"
+        steps={ORDER_REQUEST_TOUR_STEPS}
+        open={tourOpen}
+        ready={!catalogQuery.isLoading && !productLookupQuery.isLoading}
+        onClose={handleCloseTour}
+      />
     </div>
   );
 }

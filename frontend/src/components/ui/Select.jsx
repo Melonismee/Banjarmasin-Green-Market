@@ -42,7 +42,7 @@ export default function Select({
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
           className={[
-            'min-h-11 w-full appearance-none rounded-lg border bg-surface py-2.5 pr-10 pl-3.5 text-sm text-ink-primary transition-colors',
+            'bgm-select min-h-11 w-full appearance-none rounded-lg border bg-surface py-2.5 pr-10 pl-3.5 text-sm text-ink-primary transition-colors',
             error
               ? 'border-status-danger-text focus:border-status-danger-text'
               : 'border-border-strong hover:border-ink-muted focus:border-brand-primary',

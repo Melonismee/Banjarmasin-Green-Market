@@ -174,3 +174,168 @@ export const REPORTS_TOUR_STEPS = [
       'Setiap laporan menampilkan status Baru, Ditindaklanjuti, hingga Selesai lengkap dengan tanggapan resmi dari admin pengelola.',
   },
 ];
+
+export const PRODUCT_DETAIL_TOUR_STEPS = [
+  {
+    target: '[data-tour="detail-gallery"]',
+    title: 'Periksa foto asli produk',
+    description:
+      'Klik gambar kecil di bawah galeri untuk melihat kondisi tekstur dan kemasan asli produk yang diunggah penjual.',
+  },
+  {
+    target: '[data-tour="detail-summary"]',
+    title: 'Cek harga, stok, dan lencana penjual',
+    description:
+      'Pastikan lencana Penjual Terverifikasi, ketersediaan stok, serta alamat kecamatan pengambilan sebelum memesan.',
+  },
+  {
+    target: '[data-tour="detail-actions"]',
+    title: 'Ajukan pesanan atau chat penjual',
+    description:
+      'Gunakan Chat Penjual untuk menanyakan detail mutu atau jumlah besar, lalu klik Ajukan Pesanan jika sudah sesuai.',
+  },
+  {
+    target: '[data-tour="detail-info-map"]',
+    title: 'Baca informasi mutu dan peta lokasi',
+    description:
+      'Bagian ini menjelaskan kondisi, mutu olahan, nomor pendaftaran bila ada, serta titik lokasi pengambilan pada peta OpenStreetMap.',
+  },
+  {
+    target: '[data-tour="detail-reviews"]',
+    title: 'Lihat ulasan pembeli sebelumnya',
+    description:
+      'Ulasan berasal dari pembeli yang benar-benar telah menyelesaikan pesanan pada produk ini.',
+  },
+];
+
+export const CHAT_TOUR_STEPS = [
+  {
+    target: '[data-tour="chat-start-btn"]',
+    title: 'Mulai obrolan dengan mitra mana saja',
+    description:
+      'Klik Mulai Chat untuk memilih salah satu bank sampah, KSM, atau UMKM terverifikasi tanpa harus membuka halaman produk terlebih dahulu.',
+  },
+  {
+    target: '[data-tour="chat-list"]',
+    title: 'Cari dan pilih percakapan',
+    description:
+      'Daftar ini menampilkan seluruh obrolan beserta cuplikan pesan terakhir dan penanda angka pesan yang belum dibaca.',
+  },
+  {
+    target: '[data-tour="chat-room"]',
+    title: 'Ruang pesan dan kartu konteks produk',
+    description:
+      'Jika obrolan dimulai dari halaman produk, kartu ringkasan produk tampil otomatis di atas agar negosiasi stok dan jadwal lebih jelas.',
+  },
+];
+
+export const ORDER_REQUEST_TOUR_STEPS = [
+  {
+    target: '[data-tour="order-req-seller"]',
+    title: 'Terikat satu mitra penjual',
+    description:
+      'Satu pengajuan pesanan khusus untuk satu penjual agar jadwal dan titik temu pengambilan di Banjarmasin lebih mudah disepakati.',
+  },
+  {
+    target: '[data-tour="order-req-items"]',
+    title: 'Atur jumlah atau tambah produk lain',
+    description:
+      'Sesuaikan jumlah dengan validasi stok otomatis, atau klik Tambah Produk dari Penjual Ini untuk menggabungkan beberapa produk dari toko yang sama.',
+  },
+  {
+    target: '[data-tour="order-req-summary"]',
+    title: 'Periksa ringkasan dan kirim pengajuan',
+    description:
+      'Harga satuan dikunci saat pengajuan dikirim. Setelah itu penjual akan menyepakati titik temu serta jadwal pengambilan.',
+  },
+];
+
+export const SELLER_PRODUCTS_TOUR_STEPS = [
+  {
+    target: '[data-tour="seller-prod-add"]',
+    title: 'Tambah produk baru',
+    description:
+      'Klik tombol ini untuk mengunggah kompos, pupuk cair, pakan maggot, atau media tanam baru ke antrean kurasi admin.',
+  },
+  {
+    target: '[data-tour="seller-prod-filter"]',
+    title: 'Cari dan saring status tayang',
+    description:
+      'Saring produk berdasarkan status Tayang, Menunggu pemeriksaan, Perlu perbaikan, Ditolak, atau Nonaktif.',
+  },
+  {
+    target: '[data-tour="seller-prod-list"]',
+    title: 'Edit, cek catatan admin, atau nonaktifkan',
+    description:
+      'Bila ada catatan perbaikan dari admin, kotak kuning tampil di bawah produk. Menonaktifkan produk menyembunyikannya dari katalog tanpa menghapus riwayat pesanan.',
+  },
+];
+
+export const PRODUCT_FORM_TOUR_STEPS = [
+  {
+    target: '[data-tour="prod-form-identity"]',
+    title: '1. Isi nama, jenis, dan minimal 1 foto asli',
+    description:
+      'Gunakan foto asli produk yang dijual dan pilih salah satu sebagai Foto Utama agar tampil menarik di katalog.',
+  },
+  {
+    target: '[data-tour="prod-form-pricing"]',
+    title: '2. Tentukan harga, satuan, dan stok',
+    description:
+      'Masukkan harga dalam Rupiah, satuan penjualan seperti karung, kg, atau botol, serta jumlah stok yang benar-benar siap diambil.',
+  },
+  {
+    target: '[data-tour="prod-form-quality"]',
+    title: '3. Jelaskan mutu dan lokasi pengambilan',
+    description:
+      'Tulis kondisi, karakteristik mutu (aroma, tekstur, lama fermentasi), kecamatan, dan alamat pengambilan. Nomor pendaftaran bersifat opsional.',
+  },
+  {
+    target: '[data-tour="prod-form-submit"]',
+    title: 'Ajukan untuk diperiksa admin',
+    description:
+      'Setelah dikirim, admin memeriksa kelengkapan data dan foto asli sebelum produk resmi ditayangkan di katalog publik.',
+  },
+];
+
+export const SELLER_ORDERS_TOUR_STEPS = [
+  {
+    target: '[data-tour="seller-orders-tabs"]',
+    title: 'Saring pesanan berdasarkan tahapnya',
+    description:
+      'Pantau pesanan yang Perlu Direspons, sudah Disepakati, sedang Diambil / Dikirim, hingga Selesai.',
+  },
+  {
+    target: '[data-tour="seller-orders-list"]',
+    title: 'Pilih pesanan dan cek tanda Lunas',
+    description:
+      'Daftar kiri menampilkan kode pesanan, nama pembeli, nominal, serta penanda cepat apakah pembayaran sudah Lunas atau Belum bayar.',
+  },
+  {
+    target: '[data-tour="seller-orders-detail"]',
+    title: 'Sepakati titik temu, cek bayar, dan serahkan barang',
+    description:
+      'Isi metode serah, alamat titik temu, dan jadwal WITA saat menyepakati. Setelah pembeli melunasi pembayaran, klik Tandai Diambil / Dikirim.',
+  },
+];
+
+export const ADMIN_MODERATION_TOUR_STEPS = [
+  {
+    target: '[data-tour="admin-mod-tabs"]',
+    title: 'Pilih antrean Penjual, Produk, atau Laporan',
+    description:
+      'Gunakan tiga tab ini untuk berpindah antara verifikasi identitas mitra, kurasi kelayakan produk, dan tindak lanjut laporan pembeli.',
+  },
+  {
+    target: '[data-tour="admin-mod-queue"]',
+    title: 'Antrean terurut dari pengajuan terlama',
+    description:
+      'Daftar kiri diurutkan FIFO (terlama dulu) agar pengajuan yang paling lama menunggu diproses terlebih dahulu.',
+  },
+  {
+    target: '[data-tour="admin-mod-detail"]',
+    title: 'Periksa berkas dan kirim keputusan beserta catatan',
+    description:
+      'Tinjau identitas, dokumen privat, foto asli, atau bukti laporan. Saat menolak atau meminta perbaikan, wajib isi catatan agar mitra tahu apa yang harus diperbaiki.',
+  },
+];

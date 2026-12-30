@@ -83,7 +83,7 @@ export default function Navbar({ unreadCount = 0 }) {
   };
 
   const isActiveLink = (href) => {
-    if (href === '/') return pathname === '/';
+    if (href === '/' || href === '/admin') return pathname === href;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 

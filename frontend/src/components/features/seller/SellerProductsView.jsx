@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, Search, Package } from 'lucide-react';
+import { Compass, Plus, Search, Package } from 'lucide-react';
 import { productService } from '@/services/product.service';
 import { STATUS_TAYANG_META, getStatusMeta } from '@/lib/constants';
 import { formatAngka, formatRupiah, resolveMediaUrl } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { SELLER_PRODUCTS_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -24,8 +26,10 @@ const STATUS_FILTER_OPTIONS = [
 ];
 
 export default function SellerProductsView() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
+  const tourParam = searchParams.get('tour');
 
   const [searchInput, setSearchInput] = useState('');
   const [appliedQ, setAppliedQ] = useState('');
@@ -33,6 +37,16 @@ export default function SellerProductsView() {
   const [page, setPage] = useState(1);
   const [deactivateTarget, setDeactivateTarget] = useState(null);
   const [deactivating, setDeactivating] = useState(false);
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) router.replace('/penjual/produk', { scroll: false });
+  };
   const [banner, setBanner] = useState(
     searchParams.get('saved') === '1'
       ? { tone: 'success', text: 'Data produk berhasil disimpan dan masuk antrean pemeriksaan admin.' }
@@ -78,19 +92,30 @@ export default function SellerProductsView() {
             Kelola stok, pantau hasil pemeriksaan admin, atau nonaktifkan produk yang sementara tidak tersedia.
           </p>
         </div>
-        <Link
-          href="/penjual/produk/tambah"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-hover"
-        >
-          <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>Tambah Produk</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+          >
+            <Compass className="h-4 w-4 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+            <span>Panduan interaktif</span>
+          </button>
+          <Link
+            href="/penjual/produk/tambah"
+            data-tour="seller-prod-add"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-hover"
+          >
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Tambah Produk</span>
+          </Link>
+        </div>
       </div>
 
       {banner && <Alert tone={banner.tone}>{banner.text}</Alert>}
 
       {/* Bar pencarian & filter status (Figma 25:5119) */}
-      <search>
+      <search data-tour="seller-prod-filter">
         <form onSubmit={handleSearch} className="flex flex-col gap-2.5 sm:flex-row">
           <div className="relative flex-1">
             <label htmlFor="seller-product-search" className="sr-only">
@@ -160,7 +185,7 @@ export default function SellerProductsView() {
         />
       ) : (
         <>
-          <Card padding="none" className="overflow-hidden">
+          <Card padding="none" data-tour="seller-prod-list" className="overflow-hidden">
             {/* Header kolom desktop */}
             <div className="hidden grid-cols-[minmax(0,2.2fr)_1fr_0.8fr_1.1fr_1fr] items-center gap-4 border-b border-border-default bg-surface-subtle px-5 py-3 text-xs font-medium text-ink-secondary md:grid">
               <span>Produk</span>
@@ -256,6 +281,14 @@ export default function SellerProductsView() {
         cancelLabel="Batal"
         danger
         loading={deactivating}
+      />
+
+      <SpotlightTour
+        tourKey="penjual_produk"
+        steps={SELLER_PRODUCTS_TOUR_STEPS}
+        open={tourOpen}
+        ready={!productsQuery.isLoading}
+        onClose={handleCloseTour}
       />
     </div>
   );

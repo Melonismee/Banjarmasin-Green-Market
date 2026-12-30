@@ -100,17 +100,18 @@ export default function SandboxPaymentPanel({ order, isBuyer, onUpdated }) {
   const activePayment = successPayment || pendingPayment || latestPayment;
 
   const cachedMeta = activePayment ? loadGatewayMeta(activePayment.id_transaksi_gateway) : null;
+  const matchesPendingGateway = Boolean(
+    lastPaymentMeta?.gatewayId &&
+      pendingPayment?.id_transaksi_gateway &&
+      lastPaymentMeta.gatewayId === pendingPayment.id_transaksi_gateway
+  );
   const effectivePaymentUrl =
     pendingPayment?.payment_url ||
-    (lastPaymentMeta?.gatewayId === pendingPayment?.id_transaksi_gateway
-      ? lastPaymentMeta.payment_url
-      : cachedMeta?.payment_url) ||
+    (matchesPendingGateway ? lastPaymentMeta.payment_url : cachedMeta?.payment_url) ||
     '';
   const effectiveSnapToken =
     pendingPayment?.snap_token ||
-    (lastPaymentMeta?.gatewayId === pendingPayment?.id_transaksi_gateway
-      ? lastPaymentMeta.snap_token
-      : cachedMeta?.snap_token) ||
+    (matchesPendingGateway ? lastPaymentMeta.snap_token : cachedMeta?.snap_token) ||
     '';
   const effectiveVerification =
     verificationProof || activePayment?.verification || cachedMeta?.verification || null;

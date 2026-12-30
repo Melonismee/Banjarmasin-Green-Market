@@ -10,6 +10,7 @@ import {
   CalendarClock,
   CheckCircle2,
   ClipboardList,
+  Compass,
   CreditCard,
   MapPin,
   Search,
@@ -28,6 +29,8 @@ import {
   getStatusMeta,
 } from '@/lib/constants';
 import { formatAngka, formatRupiah, formatTanggalWITA, resolveMediaUrl } from '@/lib/format';
+import SpotlightTour from '@/components/ui/SpotlightTour';
+import { SELLER_ORDERS_TOUR_STEPS } from '@/lib/tour-steps';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -71,6 +74,7 @@ export default function SellerOrdersView() {
 
   const statusParam = searchParams.get('status') || 'semua';
   const orderIdParam = searchParams.get('id');
+  const tourParam = searchParams.get('tour');
 
   const [searchInput, setSearchInput] = useState('');
   const [appliedQ, setAppliedQ] = useState('');
@@ -79,6 +83,19 @@ export default function SellerOrdersView() {
   const [cancelConfirmOpen, setCancelConfirmOpen] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [tourOpen, setTourOpen] = useState(Boolean(tourParam));
+
+  useEffect(() => {
+    if (tourParam) setTourOpen(true);
+  }, [tourParam]);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    if (tourParam) {
+      const qs = statusParam === 'semua' ? '' : `?status=${statusParam}`;
+      router.replace(`/penjual/pesanan${qs}`, { scroll: false });
+    }
+  };
 
   const sellerProfile = user?.profil_penjual;
   const isVerifiedSeller = sellerProfile?.status_verifikasi === 'terverifikasi';
@@ -206,11 +223,21 @@ export default function SellerOrdersView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-ink-primary">Pesanan Masuk</h1>
-        <p className="mt-1 text-sm text-ink-secondary">
-          Tinjau pengajuan pembeli, tentukan titik temu serta jadwal pengambilan, lalu tandai saat barang diserahkan.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-ink-primary">Pesanan Masuk</h1>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Tinjau pengajuan pembeli, tentukan titik temu serta jadwal pengambilan, lalu tandai saat barang diserahkan.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTourOpen(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+        >
+          <Compass className="h-3.5 w-3.5 text-brand-ink" strokeWidth={1.75} aria-hidden="true" />
+          <span>Panduan interaktif</span>
+        </button>
       </div>
 
       {/* Filter & Pencarian */}
@@ -254,15 +281,17 @@ export default function SellerOrdersView() {
           )}
         </form>
 
-        <Tabs
-          items={tabItems}
-          activeKey={statusParam}
-          onChange={(nextStatus) => {
-            setSelectedId(null);
-            const qs = nextStatus === 'semua' ? '' : `?status=${nextStatus}`;
-            router.replace(`/penjual/pesanan${qs}`, { scroll: false });
-          }}
-        />
+        <div data-tour="seller-orders-tabs">
+          <Tabs
+            items={tabItems}
+            activeKey={statusParam}
+            onChange={(nextStatus) => {
+              setSelectedId(null);
+              const qs = nextStatus === 'semua' ? '' : `?status=${nextStatus}`;
+              router.replace(`/penjual/pesanan${qs}`, { scroll: false });
+            }}
+          />
+        </div>
       </div>
 
       {/* Master-Detail Split Pane (Wireframe 25:5238 & 62:1726) */}
@@ -280,7 +309,7 @@ export default function SellerOrdersView() {
       ) : (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
           {/* Panel Kiri: Daftar Pesanan */}
-          <div className="space-y-2.5">
+          <div data-tour="seller-orders-list" className="space-y-2.5">
             {orders.map((order) => {
               const meta = getStatusMeta(STATUS_PESANAN_META, order.status_pesanan);
               const isSelected = Number(order.id_pesanan) === Number(selectedOrder?.id_pesanan);
@@ -328,7 +357,7 @@ export default function SellerOrdersView() {
 
           {/* Panel Kanan: Detail & Aksi per Status */}
           {selectedOrder && (
-            <Card padding="lg" className="space-y-6">
+            <Card padding="lg" data-tour="seller-orders-detail" className="space-y-6">
               {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
 
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border-default pb-4">
@@ -606,6 +635,14 @@ export default function SellerOrdersView() {
         title="Batalkan pesanan masuk ini"
         description="Stok produk pada pesanan ini akan dikembalikan otomatis ke persediaan Anda dan pembeli akan diberi tahu."
         confirmLabel="Ya, Batalkan Pesanan"
+      />
+
+      <SpotlightTour
+        tourKey="penjual_pesanan"
+        steps={SELLER_ORDERS_TOUR_STEPS}
+        open={tourOpen}
+        ready={!ordersQuery.isLoading}
+        onClose={handleCloseTour}
       />
     </div>
   );

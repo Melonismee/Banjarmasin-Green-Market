@@ -68,7 +68,7 @@ frontend/
 │   │   │   ├── produk/
 │   │   │   │   └── [id]/page.jsx         # [WF 2.22] Detail Produk + Peta + Ulasan
 │   │   │   └── panduan/
-│   │   │       └── page.jsx              # [WF 2.36] Panduan Penggunaan & Pemicu Tur Highlight 4 Topik
+│   │   │       └── page.jsx              # [WF 2.36] Panduan Penggunaan & Pemicu Tur Highlight 7 Topik (12 Halaman)
 │   │   │
 │   │   ├── (auth)/                       # Khusus Guest (redirect jika sudah login)
 │   │   │   ├── layout.jsx                # Layout terpusat (Centered Auth Card)
@@ -138,7 +138,7 @@ frontend/
 │   │   ├── auth-storage.js               # Penyimpanan token & sesi pengguna yang aman
 │   │   ├── format.js                     # formatRupiah, formatTanggalWITA, label status
 │   │   ├── constants.js                  # Daftar 5 Kecamatan Banjarmasin, enum status, kategori default
-│   │   ├── tour-steps.js                 # Definisi langkah Spotlight Highlight Tour untuk 4 topik panduan + status 1x onboarding
+│   │   ├── tour-steps.js                 # Definisi langkah Spotlight Highlight Tour untuk 7 topik panduan (12 halaman) + status 1x onboarding
 │   │   └── validators/                   # Skema Zod (auth.schema.js, product.schema.js, order.schema.js, dll.)
 │   │
 │   ├── hooks/                            # Custom hooks (useAuth, useDebounce, useUnreadCount, useChatPolling)
