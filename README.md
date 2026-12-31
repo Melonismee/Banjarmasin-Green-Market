@@ -137,7 +137,7 @@ Banjarmasin-Green-Market/
 │   ├── QA_TEST_PLAN.md       # 14 Test Case QA (TC-01..TC-14), Defect Log & Traceability UAS
 │   ├── QA_TEST_REPORT.md     # Hasil pengujian QA, UAT & daftar temuan defect
 │   ├── CHANGE_LOG.md         # Catatan Change Request CR-01..CR-07 terhadap baseline UTS
-│   ├── Laporan_Akhir.pdf     # Laporan akhir proyek Banjarmasin Green Market (UAS MPTI Kelompok 5)
+│   ├── Laporan_Akhir.pdf     # Laporan akhir proyek Banjarmasin Green Market
 │   ├── postman/              # Koleksi Postman siap impor untuk seluruh endpoint /api/v1
 │   └── screenshots/          # 8 tangkapan layar antarmuka terbaru (semua peran + mobile)
 ├── frontend/                 # Aplikasi Next.js 15 App Router (Wilayah Frontend Developer)
