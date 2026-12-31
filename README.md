@@ -137,6 +137,7 @@ Banjarmasin-Green-Market/
 │   ├── QA_TEST_PLAN.md       # 14 Test Case QA (TC-01..TC-14), Defect Log & Traceability UAS
 │   ├── QA_TEST_REPORT.md     # Hasil pengujian QA, UAT & daftar temuan defect
 │   ├── CHANGE_LOG.md         # Catatan Change Request CR-01..CR-07 terhadap baseline UTS
+│   ├── Laporan_Akhir.pdf     # Laporan akhir proyek Banjarmasin Green Market (UAS MPTI Kelompok 5)
 │   ├── postman/              # Koleksi Postman siap impor untuk seluruh endpoint /api/v1
 │   └── screenshots/          # 8 tangkapan layar antarmuka terbaru (semua peran + mobile)
 ├── frontend/                 # Aplikasi Next.js 15 App Router (Wilayah Frontend Developer)
@@ -165,6 +166,7 @@ Banjarmasin-Green-Market/
 | [docs/QA_TEST_REPORT.md](./docs/QA_TEST_REPORT.md) | Laporan hasil eksekusi pengujian QA, skor UAT, & status defect | QA, PM & Seluruh Tim |
 | [docs/RULES.md](./docs/RULES.md) | Matriks RBAC, 5 *state machine*, keamanan/PDP (UU 27/2022, PP 80/2019, Permentan 01/2019) | Seluruh Tim |
 | [docs/CHANGE_LOG.md](./docs/CHANGE_LOG.md) | Catatan formal Change Request (`CR-01`–`CR-07`) terhadap baseline UTS | PM & Seluruh Tim |
+| [docs/Laporan_Akhir.pdf](./docs/Laporan_Akhir.pdf) | Laporan akhir UAS MPTI Kelompok 5 tentang perencanaan, implementasi, pengujian, pengendalian, dan evaluasi proyek Banjarmasin Green Market | Seluruh Tim & Dosen Pengampu |
 
 ---
 
@@ -172,7 +174,7 @@ Banjarmasin-Green-Market/
 
 | Nama | NIM | Peran Proyek | Fokus Deliverable |
 | --- | --- | --- | --- |
-| **Amanda Arva Safaraya** | `2410817220022` | Project Manager | Jadwal, biaya, risiko, Change Log, koordinasi mitra/sponsor, serah terima |
+| **Amanda Arva Safaraya** | `2410817220022` | Project Manager | Project Charter, WBS dan daftar aktivitas, Gantt Chart aktual, RAB dan realisasi biaya, Cost Baseline, Risk Register, Issue Log, Change Log, dasbor KPI, koordinasi dengan mitra dan sponsor, Lessons Learned, serta dokumen serah terima |
 | **Ahmad Alif Pratama Putra** | `2410817310013` | System Analyst & QA | SRS, alur bisnis, arsitektur, 14 test case, UAT, laporan pengujian QA |
 | **Nadya Ramadhani** | `2410817120019` | Database Engineer | ERD, skema PostgreSQL (`database/`), seed dummy, backup & uji pemulihan |
 | **Muhammad Ibnu Sina** | `2410817210024` | Frontend Developer | Wireframe Figma (32 frame), Next.js web app (`frontend/`), peta Leaflet, panduan & Tur Highlight |
